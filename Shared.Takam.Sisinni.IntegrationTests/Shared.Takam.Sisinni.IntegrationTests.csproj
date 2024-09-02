@@ -23,7 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Shard.Takam.Sisinni.api\Shard.Takam.Sisinni.api\Shard.Takam.Sisinni.Api.csproj" />
+    <ProjectReference Include="..\Shard.Takam.Sisinni.api\Shard.Takam.Sisinni.Api.csproj" />
     <ProjectReference Include="..\Shard.Shared.Web.IntegrationTests\Shard.Shared.Web.IntegrationTests.csproj" />
   </ItemGroup>
 
