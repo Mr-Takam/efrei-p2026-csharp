@@ -6,7 +6,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shard.Shared.Web.Integratio
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shard.Shared.Core", "Shard.Shared.Core\Shard.Shared.Core.csproj", "{7D73D8F4-7CA6-443D-AC94-5881C4C935FA}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shard.Takam.Sisinni.Api", "..\Shard.Takam.Sisinni.api\Shard.Takam.Sisinni.api\Shard.Takam.Sisinni.Api.csproj", "{F2B58E98-FB09-4BEB-AEEA-2985103DB8C6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shard.Takam.Sisinni.Api", "Shard.Takam.Sisinni.api\Shard.Takam.Sisinni.Api.csproj", "{F2B58E98-FB09-4BEB-AEEA-2985103DB8C6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared.Takam.Sisinni.IntegrationTests", "Shared.Takam.Sisinni.IntegrationTests\Shared.Takam.Sisinni.IntegrationTests.csproj", "{F76064CA-1F41-437D-B398-27C483AF15F1}"
 EndProject
