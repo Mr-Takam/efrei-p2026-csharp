@@ -1,4 +1,6 @@
 using Shard.Shared.Core;
+using Shard.Takam.Sisini.Api.Services.Interfaces;
+using Shard.Takam.Sisinni.Api.Services.Implementations;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,9 +9,10 @@ var sectorspecification = new MapGenerator(new MapGeneratorOptions()
 {
     Seed = "Enzo"
 }).Generate();
+builder.Services.AddSingleton(sectorspecification);
 
-
-
+// On Ajoute cette ligne pour enregistrer notre service et son impl�mentation
+builder.Services.AddScoped<ISystemService, SystemService>();
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
