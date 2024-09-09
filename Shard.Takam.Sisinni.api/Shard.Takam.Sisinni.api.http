@@ -1,0 +1,6 @@
+@Shard.Takam.Sisinni.api_HostAddress = http://localhost:5270
+
+GET {{Shard.Takam.Sisinni.api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

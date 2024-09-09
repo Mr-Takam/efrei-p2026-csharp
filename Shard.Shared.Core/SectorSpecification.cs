@@ -1,9 +1,11 @@
-﻿namespace Shard.Shared.Core;
+﻿
+namespace Shard.Shared.Core;
 
 public class SectorSpecification
 {
     public IReadOnlyList<SystemSpecification> Systems { get; }
 
+    
     internal SectorSpecification(Random random)
     {
         Systems = Generate(10, random);

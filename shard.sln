@@ -1,4 +1,3 @@
-
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.2.32616.157
@@ -6,6 +5,12 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shard.Shared.Web.IntegrationTests", "Shard.Shared.Web.IntegrationTests\Shard.Shared.Web.IntegrationTests.csproj", "{2BF7FDA4-BBCA-415B-8310-BC26B7C3F20B}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shard.Shared.Core", "Shard.Shared.Core\Shard.Shared.Core.csproj", "{7D73D8F4-7CA6-443D-AC94-5881C4C935FA}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shard.Takam.Sisinni.Api", "Shard.Takam.Sisinni.api\Shard.Takam.Sisinni.Api.csproj", "{F2B58E98-FB09-4BEB-AEEA-2985103DB8C6}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shard.Takam.Sisinni.UnitTests", "Shard.Takam.Sisinni.UnitTests\Shard.Takam.Sisinni.UnitTests.csproj", "{5095D5D2-02A4-46D4-8AED-ECA1E46D2602}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared.Takam.Sisinni.IntegrationTests", "Shared.Takam.Sisinni.IntegrationTests\Shared.Takam.Sisinni.IntegrationTests.csproj", "{16099103-73FF-4706-B574-4706EA4F282B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +26,18 @@ Global
 		{7D73D8F4-7CA6-443D-AC94-5881C4C935FA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7D73D8F4-7CA6-443D-AC94-5881C4C935FA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7D73D8F4-7CA6-443D-AC94-5881C4C935FA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F2B58E98-FB09-4BEB-AEEA-2985103DB8C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F2B58E98-FB09-4BEB-AEEA-2985103DB8C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F2B58E98-FB09-4BEB-AEEA-2985103DB8C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F2B58E98-FB09-4BEB-AEEA-2985103DB8C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5095D5D2-02A4-46D4-8AED-ECA1E46D2602}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5095D5D2-02A4-46D4-8AED-ECA1E46D2602}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5095D5D2-02A4-46D4-8AED-ECA1E46D2602}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5095D5D2-02A4-46D4-8AED-ECA1E46D2602}.Release|Any CPU.Build.0 = Release|Any CPU
+		{16099103-73FF-4706-B574-4706EA4F282B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{16099103-73FF-4706-B574-4706EA4F282B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{16099103-73FF-4706-B574-4706EA4F282B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{16099103-73FF-4706-B574-4706EA4F282B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
