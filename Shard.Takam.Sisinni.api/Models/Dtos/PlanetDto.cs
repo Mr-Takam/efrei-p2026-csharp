@@ -1,8 +1,7 @@
-﻿namespace Shard.Takam.Sisinni.Api.Models.Dtos
+﻿namespace Shard.Takam.Sisinni.Api.Models.Dtos;
+
+public class PlanetDto
 {
-    public class PlanetDto
-    {
-        public string Name { get; set; }  // Nom de la planète
-        public int Size { get; set; }  // Taille de la planète
-    }
+    public string Name { get; init; }  
+    public int Size { get; init; }  
 }

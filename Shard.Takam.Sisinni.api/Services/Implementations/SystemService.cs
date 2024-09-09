@@ -2,67 +2,70 @@
 using Shard.Shared.Core;
 using Shard.Takam.Sisini.Api.Services.Interfaces;
 
-namespace Shard.Takam.Sisinni.Api.Services.Implementations
+namespace Shard.Takam.Sisinni.Api.Services.Implementations;
+
+public class SystemService : ISystemService
 {
-    public class SystemService : ISystemService
+    private readonly SectorSpecification _sectorSpecification;
+
+    public SystemService(SectorSpecification sectorSpecification)
     {
-        private readonly SectorSpecification sectorSpecification;
+        this._sectorSpecification = sectorSpecification;
+    }
 
-        public SystemService(SectorSpecification sectorSpecification)
+    // Méthode auxiliaire pour transformer un objet planète en PlanetDto
+    private List<PlanetDto> ConvertToPlanetDtos(IEnumerable<PlanetSpecification> planets)
+    {
+        return planets?.Select(planet => new PlanetDto
         {
-            this.sectorSpecification = sectorSpecification ?? throw new ArgumentNullException(nameof(sectorSpecification));
+            Name = planet.Name,
+            Size = planet.Size
+        }).ToList() ?? new List<PlanetDto>();
+    }
+
+    // Méthode auxiliaire pour transformer un objet système en SystemDto
+    public SystemDto ConvertToSystemDto(SystemSpecification system)
+    {
+        return new SystemDto
+        {
+            Name = system.Name,
+            Planets = ConvertToPlanetDtos(system.Planets)
+        };
+    }
+
+    public IEnumerable<SystemDto> GetAllSystems()
+    {
+        return _sectorSpecification.Systems.Select(ConvertToSystemDto);
+    }
+
+    public SystemDto GetSystemByName(string systemName)
+    {
+        if (_sectorSpecification?.Systems == null)
+        {
+            return null;
         }
 
-        public IEnumerable<SystemDto> GetAllSystems()
-        {
-            return sectorSpecification.Systems.Select(system => new SystemDto
-            {
-                Name = system.Name,
-                Planets = system.Planets?.Select(planet => new PlanetDto
-                {
-                    Name = planet.Name,
-                    Size = planet.Size
-                }).ToList() ?? new List<PlanetDto>()
-            });
-        }
+        var system = _sectorSpecification.Systems
+            .FirstOrDefault(s => s.Name.Equals(systemName, StringComparison.OrdinalIgnoreCase));
 
-        public SystemDto GetSystemByName(string systemName)
-        {
-            // Ajoutez une vérification de nullité ici
-            if (sectorSpecification?.Systems == null)
-            {
-                return null;
-            }
+        return system != null ? ConvertToSystemDto(system) : null;
+    }
 
-            var system = sectorSpecification.Systems.FirstOrDefault(s => s.Name.Equals(systemName, StringComparison.OrdinalIgnoreCase));
+    public IEnumerable<PlanetDto> GetPlanetsBySystemName(string systemName)
+    {
+        var system = GetSystemByName(systemName);
 
-            // Vérifiez également si 'system' ou 'system.Planets' est null
-            if (system == null)
-            {
-                return null;
-            }
+        if (system == null) { return null; }
 
-            return new SystemDto
-            {
-                Name = system.Name,
-                Planets = system.Planets?.Select(planet => new PlanetDto
-                {
-                    Name = planet.Name,
-                    Size = planet.Size
-                }).ToList() ?? new List<PlanetDto>()
-            };
-        }
+        return system?.Planets;
+    }
 
-        public IEnumerable<PlanetDto> GetPlanetsBySystemName(string systemName)
-        {
-            var system = GetSystemByName(systemName);
-            return system?.Planets;
-        }
+    public PlanetDto GetPlanetByName(string systemName, string planetName)
+    {
+        var system = GetSystemByName(systemName);
 
-        public PlanetDto GetPlanetByName(string systemName, string planetName)
-        {
-            var system = GetSystemByName(systemName);
-            return system?.Planets.Find(planet => planet.Name.Equals(planetName, StringComparison.OrdinalIgnoreCase));
-        }
+        if (system == null) { return null; }
+
+        return system?.Planets.Find(planet => planet.Name.Equals(planetName, StringComparison.OrdinalIgnoreCase));
     }
 }

@@ -3,109 +3,107 @@ using Microsoft.AspNetCore.Mvc;
 using Shard.Takam.Sisini.Api.Services.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 using Shard.Takam.Sisinni.Api.Models;
-namespace Shard.Takam.Sisinni.Api.Controllers
+
+namespace Shard.Takam.Sisinni.Api.Controllers;
+
+[Route("[controller]")]
+[ApiController]
+
+public class SystemsController : ControllerBase
 {
-    [Route("[controller]")]
-    [ApiController]
+    private readonly ISystemService _systemService;
 
-    public class SystemsController : ControllerBase
+    public SystemsController(ISystemService systemService)
     {
-        private readonly ISystemService _systemService;
+        _systemService = systemService;
+    }
 
-        // Le service est injecté via le constructeur
-        public SystemsController(ISystemService systemService)
+    [HttpGet]
+    public ActionResult<IEnumerable<SystemDto>> GetAllSystems()
+    {
+        
+        IEnumerable<SystemDto> systems = _systemService.GetAllSystems();
+
+        if (systems == null)
         {
-            _systemService = systemService;
-        }
-
-        [HttpGet]
-        public IActionResult GetAllSystems()
-        {
-            // Appel de la nouvelle méthode GetAllSystems pour récupérer tous les systèmes
-            IEnumerable<SystemDto> systems = _systemService.GetAllSystems();
-
-            // Vérification que des systèmes ont été retournés
-            if (systems == null)
+            return NotFound(new ErrorResponse
             {
-                return NotFound(new ErrorResponse
-                {
-                    Type = "string",
-                    Title = "string",
-                    Status = 0,
-                    Detail = "string",
-                    Instance = "string",
-                    AdditionalProp1 = "string",
-                    AdditionalProp2 = "string",
-                    AdditionalProp3 = "string"
-                });
-            }
-
-            // Retourner la liste des systèmes avec le statut 200 OK
-            return Ok(systems);
+                Type = "ResourceNotFound",
+                Title = "Planet Not Found",
+                Status = 404,
+                Detail = "No systems were found in the database.",
+                Instance = HttpContext.Request.Path, // Instance de la requête en cours
+                AdditionalProp1 = "Consider verifying the system and planet names.",
+                AdditionalProp2 = "Ensure the system exists and has the specified planet.",
+                AdditionalProp3 = "If the problem persists, contact support."
+            });
         }
 
-        [HttpGet("{systemName}")]
-        public IActionResult GetSystemByName(string systemName)
+       
+        return systems.ToList();
+    }
+
+    [HttpGet("{systemName}")]
+    public ActionResult<SystemDto> GetSystemByName(string systemName)
+    {
+        
+        var system = _systemService.GetSystemByName(systemName);
+        if (system == null)
         {
-            // Utilisation de la méthode existante pour obtenir un système par nom
-            var system = _systemService.GetSystemByName(systemName);
-            if (system == null)
+            return NotFound(new ErrorResponse
             {
-                return NotFound(new ErrorResponse
-                {
-                    Type = "string",
-                    Title = "string",
-                    Status = 0,
-                    Detail = "string",
-                    Instance = "string",
-                    AdditionalProp1 = "string",
-                    AdditionalProp2 = "string",
-                    AdditionalProp3 = "string"
-                });
-            }
-            return Ok(system);
+                Type = "ResourceNotFound",
+                Title = "Planet Not Found",
+                Status = 404,
+                Detail = $"The system '{systemName}' could not be found.",
+                Instance = HttpContext.Request.Path, // Instance de la requête en cours
+                AdditionalProp1 = "Consider verifying the system and planet names.",
+                AdditionalProp2 = "Ensure the system exists and has the specified planet.",
+                AdditionalProp3 = "If the problem persists, contact support."
+            });
         }
+        return system;
+    }
 
-        [HttpGet("{systemName}/planets")]
-        public IActionResult GetPlanetsBySystemName(string systemName)
+    [HttpGet("{systemName}/planets")]
+    public ActionResult<IEnumerable<PlanetDto>> GetPlanetsBySystemName(string systemName)
+    {
+        var planets = _systemService.GetPlanetsBySystemName(systemName);
+        if (planets == null)
         {
-            var planets = _systemService.GetPlanetsBySystemName(systemName);
-            if (planets == null)
+            return NotFound(new ErrorResponse
             {
-                return NotFound(new ErrorResponse
-                {
-                    Type = "string",
-                    Title = "string",
-                    Status = 0,
-                    Detail = "string",
-                    Instance = "string",
-                    AdditionalProp1 = "string",
-                    AdditionalProp2 = "string",
-                    AdditionalProp3 = "string"
-                });
-            }
-            return Ok(planets);
+                Type = "ResourceNotFound",
+                Title = "Planet Not Found",
+                Status = 404,
+                Detail = $"No planets were found in the system '{systemName}'.",
+                Instance = HttpContext.Request.Path, // Instance de la requête en cours
+                AdditionalProp1 = "Consider verifying the system and planet names.",
+                AdditionalProp2 = "Ensure the system exists and has the specified planet.",
+                AdditionalProp3 = "If the problem persists, contact support."
+            });
         }
+        return planets.ToList();
+    }
 
-        [HttpGet("{systemName}/planets/{planetName}")]
-        public IActionResult GetPlanetByName(string systemName, string planetName)
+    [HttpGet("{systemName}/planets/{planetName}")]
+    public ActionResult<PlanetDto> GetPlanetByName(string systemName, string planetName)
+    {
+        var planet = _systemService.GetPlanetByName(systemName, planetName);
+        if (planet == null)
         {
-            var planet = _systemService.GetPlanetByName(systemName, planetName);
-            if (planet == null)
+            return NotFound(new ErrorResponse
             {
-                return NotFound(new ErrorResponse
-                {
-                    Type = "string",
-                    Title = "string",
-                    Status = 0,
-                    Detail = "string",
-                    Instance = "string",
-                    AdditionalProp1 = "string",
-                    AdditionalProp2 = "string",
-                    AdditionalProp3 = "string"
-                });
-            }
-            return Ok(planet);
+                Type = "ResourceNotFound",
+                Title = "Planet Not Found",
+                Status = 404,
+                Detail = $"The planet '{planetName}' in the system '{systemName}' could not be found.",
+                Instance = HttpContext.Request.Path, // Instance de la requête en cours
+                AdditionalProp1 = "Consider verifying the system and planet names.",
+                AdditionalProp2 = "Ensure the system exists and has the specified planet.",
+                AdditionalProp3 = "If the problem persists, contact support."
+            });
         }
+        return planet;
     }
 }
