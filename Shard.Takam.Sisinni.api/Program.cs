@@ -1,6 +1,8 @@
+using Microsoft.OpenApi.Models;
 using Shard.Shared.Core;
 using Shard.Takam.Sisini.Api.Services.Interfaces;
 using Shard.Takam.Sisinni.Api.Services.Implementations;
+using Shard.Takam.Sisinni.Api.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,12 +14,20 @@ var sectorspecification = new MapGenerator(new MapGeneratorOptions()
 builder.Services.AddSingleton(sectorspecification);
 
 builder.Services.AddSingleton<ISystemService, SystemService>();
+<<<<<<< HEAD
 //builder.Services.AddScoped<ISystemService, SystemService>();
+=======
+builder.Services.AddSingleton<IUserService, UserService>();
+builder.Services.AddSingleton<MapGenerator>();   
+builder.Services.AddSingleton<IUnitService, UnitService>();
+>>>>>>> origin/v2
 builder.Services.AddControllers();
+
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
 
+builder.Services.AddSwaggerGen();
 var app = builder.Build();
 
 
@@ -26,6 +36,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
 
 app.UseHttpsRedirection();
 
