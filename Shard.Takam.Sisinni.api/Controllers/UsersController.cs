@@ -20,25 +20,21 @@ public class UsersController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> CreateUser(string id, [FromBody] UserDto userDto)
     {
-        // Validate that the ID in the URL matches the ID in the body
         if (id != userDto.Id)
         {
             return BadRequest("Inconsistent user ID.");
         }
 
-        // Call the user service to create the user asynchronously
         var user = await _userService.CreateUserAsync(userDto);
 
-        // If the user is null, return BadRequest (either invalid ID or user already exists)
         if (user == null)
         {
             return BadRequest("Invalid user ID or user already exists.");
         }
 
-        // Return a 201 Created response with the new user's details
         return CreatedAtAction(nameof(GetUser), new { id = user.Id }, user);
     }
-
+    
     [HttpGet("{id}")]
     public async Task<IActionResult> GetUser(string id)
     {

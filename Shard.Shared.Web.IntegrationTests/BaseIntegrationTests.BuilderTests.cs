@@ -195,7 +195,7 @@ public partial class BaseIntegrationTests<TEntryPoint, TWebApplicationFactory>
     public async Task BuildingWithUnitNotOverPlanetSends404()
     {
         using var client = CreateClient();
-
+ 
         var userPath = await CreateNewUserPath();
         var builder = await GetBuilder(userPath);
 

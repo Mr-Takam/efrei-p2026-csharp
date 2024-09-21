@@ -6,5 +6,6 @@
         public string Pseudo { get; set; }
         public DateTime DateOfCreation { get; set; }
         public List<UnitDto> Units { get; set; } = new();
+        public List<BuildingDto> Buildings { get; set; } = new();
     }
 }
