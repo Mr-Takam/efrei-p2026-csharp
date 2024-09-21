@@ -1,13 +1,7 @@
-﻿namespace Shard.Takam.Sisinni.Api.Models.Dtos
-{
-    public class SystemDto
-    {
-        public string Name { get; set; }  // Nom du système stellaire
-        public List<PlanetDto> Planets { get; set; }  // Liste des planètes dans le système
+﻿namespace Shard.Takam.Sisinni.Api.Models.Dtos;
 
-        public SystemDto()
-        {
-            Planets = new List<PlanetDto>();
-        }
-    }
+public class SystemDto
+{
+    public string Name { get; init; }
+    public List<PlanetDto> Planets { get; init; } = new();
 }
