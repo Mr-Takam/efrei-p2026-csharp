@@ -49,13 +49,27 @@ public class UnitService : IUnitService
             return unit; 
         }
         
+
         if (timeUntilArrival <= TimeSpan.FromSeconds(2))
         {
-            await _clock.Delay((int)timeUntilArrival.Value.TotalMilliseconds); 
+            await _clock.Delay((int)timeUntilArrival.Value.TotalMilliseconds);
             unit.Planet = unit.DestinationPlanet;
             unit.DestinationPlanet = null;
             await _userService.UpdateUserAsync(userId, unitId, unit);
+        
+            int retryCount = 5; 
+            for (int i = 0; i < retryCount; i++)
+            {
+                var updatedUnit = await GetUnitForUserAsync(userId, unitId);
+                if (updatedUnit?.Planet != null)
+                {
+                    return updatedUnit;
+                }
+                await Task.Delay(500);
+            }
+            throw new Exception("Unit failed to update after move.");
         }
+
         
         return unit; 
     }
