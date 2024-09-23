@@ -27,54 +27,48 @@ public class UnitService : IUnitService
         var user = await _userService.GetUserById(userId);
         return user?.Units.FirstOrDefault(u => u.Id == unitId);
     }
-
+    
+    
     public async Task<UnitDto?> GetUnitForUserWithArrivalCheckAsync(string userId, string unitId)
     {
         var unit = await GetUnitForUserAsync(userId, unitId);
-    
+
         if (unit == null)
         {
-            return null; 
+            return null;
         }
-        
+
         if (unit.estimatedTimeOfArrival <= _clock.Now || unit.estimatedTimeOfArrival == null)
         {
-            return unit; 
+            return unit;
         }
-        
+
         var timeUntilArrival = unit.estimatedTimeOfArrival - _clock.Now;
 
+        // Si l'arrivée est dans plus de 2 secondes, retourner l'unité immédiatement
         if (timeUntilArrival > TimeSpan.FromSeconds(2))
         {
-            return unit; 
+            return unit;
         }
-        
 
-        if (timeUntilArrival <= TimeSpan.FromSeconds(2))
+        // Si l'arrivée est dans 2 secondes ou moins, lancer une tâche asynchrone
+        return await Task.Run(async () =>
         {
             await _clock.Delay((int)timeUntilArrival.Value.TotalMilliseconds);
+        
             unit.Planet = unit.DestinationPlanet;
             unit.DestinationPlanet = null;
-            await _userService.UpdateUserAsync(userId, unitId, unit);
-        
-            int retryCount = 5; 
-            for (int i = 0; i < retryCount; i++)
+
+            if (unit.System != unit.DestinationSystem && unit.DestinationSystem != null)
             {
-                var updatedUnit = await GetUnitForUserAsync(userId, unitId);
-                if (updatedUnit?.Planet != null)
-                {
-                    return updatedUnit;
-                }
-                await Task.Delay(500);
+                unit.System = unit.DestinationSystem;
+                unit.DestinationSystem = null;
             }
-            throw new Exception("Unit failed to update after move.");
-        }
 
-        
-        return unit; 
+            await _userService.UpdateUserAsync(userId, unitId, unit);
+            return unit;
+        });
     }
-
-
     
     public async Task<UnitLocationDto?> GetUnitLocationAsync(string userId, string unitId)
     {
@@ -163,11 +157,10 @@ public class UnitService : IUnitService
 
             }, null, planetEntryDuration, TimeSpan.FromMilliseconds(-1));
         }
-
-        // Assurez-vous que l'unité arrive à destination
         return await _userService.UpdateUserAsync(userId, unitId, unit);
     }
 
 
 }
+
 

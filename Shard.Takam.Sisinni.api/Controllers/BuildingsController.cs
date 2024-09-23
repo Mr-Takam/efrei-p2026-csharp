@@ -24,7 +24,7 @@ namespace Shard.Takam.Sisinni.Api.Controllers
             var userExists = await _userService.GetUserById(userId);
             if (userExists == null)
             {
-                return NotFound($"User with ID {userId} not found.");
+                return NotFound("User not found."); 
             }
 
             var createdBuilding = await _buildingService.CreateBuildingAsync(userId, buildingDto);

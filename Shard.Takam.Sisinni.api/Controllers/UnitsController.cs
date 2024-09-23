@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿﻿using Microsoft.AspNetCore.Http;
 using Shard.Takam.Sisini.Api.Services.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 using Microsoft.AspNetCore.Mvc;
@@ -30,19 +30,24 @@ public class UnitsController : ControllerBase
         }
         return Ok(units);
     }
-
+    
+    
     [HttpGet("Units/{unitId}")]
-    public async Task<IActionResult> GetUnit(string userId, string unitId)
+    public Task<IActionResult> GetUnit(string userId, string unitId)
     {
-        var unit = await _unitService.GetUnitForUserWithArrivalCheckAsync(userId, unitId);
+        // Retourner la tâche sans attendre, cela permet au contrôleur d'attendre que la tâche soit terminée
+        return _unitService.GetUnitForUserWithArrivalCheckAsync(userId, unitId)
+            .ContinueWith(task =>
+            {
+                if (task.Result == null)
+                {
+                    return (IActionResult)NotFound("Unit not found.");
+                }
 
-        if (unit == null)
-        {
-            return NotFound("Unit not found.");
-        }
-
-        return Ok(unit);
+                return Ok(task.Result);
+            });
     }
+
 
     [HttpPut("Units/{unitId}")]
     public async Task<IActionResult> UpdateUnitLocationAsync(string userId, string unitId, [FromBody] UnitDto newUnit)
@@ -99,5 +104,8 @@ public class UnitsController : ControllerBase
     }
     
 }
+
+
+
 
 

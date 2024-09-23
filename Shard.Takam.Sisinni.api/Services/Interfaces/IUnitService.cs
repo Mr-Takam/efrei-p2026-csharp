@@ -10,6 +10,7 @@ public interface IUnitService
     Task<bool> UpdateUnitLocationAsync(string userId, string unitId, UnitDto newUnit);
     Task<UnitLocationDto?> GetUnitLocationAsync(string userId, string unitId);
     Task<UnitDto?> GetUnitForUserWithArrivalCheckAsync(string userId, string unitId);
-
 }
+
+
 
