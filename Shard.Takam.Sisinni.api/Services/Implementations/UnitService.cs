@@ -22,7 +22,7 @@ public class UnitService : IUnitService
     public async Task<UnitDto?> GetUnitForUserWithArrivalCheckAsync(string userId, string unitId)
     {
         var unit = GetUnitForUser(userId, unitId);
-        if (unit == null) return null;
+        if (unit == null || unit.estimatedTimeOfArrival == null) return unit;
 
         var timeUntilArrival = unit.estimatedTimeOfArrival.Value - _clock.Now;
 
