@@ -6,16 +6,12 @@ using Shard.Takam.Sisinni.Api.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
-
-var sectorspecification = new MapGenerator(new MapGeneratorOptions()
-{
-    Seed = "Enzo"
-}).Generate();
-builder.Services.AddSingleton(sectorspecification);
-
+var configuration = new ConfigurationManager();
+builder.Services.Configure<MapGeneratorOptions>(configuration.GetSection("shard:MapGenerator")); //revoir...
+builder.Services.AddSingleton<MapGenerator>();
+builder.Services.AddSingleton<SectorSpecification>(provider => provider.GetRequiredService<MapGenerator>().Generate());
 builder.Services.AddSingleton<ISystemService, SystemService>();
 builder.Services.AddSingleton<IUserService, UserService>();
-builder.Services.AddSingleton<MapGenerator>();
 builder.Services.AddSingleton<IClock, SystemClock>();
 builder.Services.AddSingleton<IUnitService, UnitService>();
 builder.Services.AddSingleton<IBuildingService, BuildingService>();

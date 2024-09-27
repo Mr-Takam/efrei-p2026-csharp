@@ -1,42 +1,62 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Shard.Takam.Sisinni.Api.Models;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 using Shard.Takam.Sisinni.Api.Services.Interfaces;
 
-namespace Shard.Takam.Sisinni.Api.Controllers
+namespace Shard.Takam.Sisinni.Api.Controllers;
+
+[Route("/users/{userId}/buildings")]
+[ApiController]
+public class BuildingsController : ControllerBase
 {
-    [Route("/users/{userId}")]
-    [ApiController]
-    public class BuildingsController : ControllerBase
+    private readonly IBuildingService _buildingService;
+    private readonly IUserService _userService;
+
+    public BuildingsController(IBuildingService buildingService, IUserService userService)
     {
-        private readonly IBuildingService _buildingService;
-        private readonly IUserService _userService;
+        _buildingService = buildingService;
+        _userService = userService;
+    }
 
-        public BuildingsController(IBuildingService buildingService, IUserService userService)
+    [HttpPost]
+    public async Task<IActionResult> CreateBuilding(string userId, [FromBody] CreateBuildingRequest request)
+    {
+        var building = await _buildingService.CreateBuildingAsync(userId, request);
+
+        if (building == null && _userService.GetUserById(userId) == null)
+            return NotFound(new { message = "User not found." });
+
+        if (building == null)
+            return BadRequest(new { message = "Invalid request. Check builder or building type." });
+
+        return CreatedAtAction(nameof(GetBuilding), new { userId, buildingId = building.Id }, building);
+    }
+
+
+    [HttpGet]
+    public async Task<IActionResult> GetAllBuildingsForUser(string userId)
+    {
+        var buildings = await _buildingService.GetBuildingsForUserAsync(userId);
+    
+        if (buildings == null)
         {
-            _buildingService = buildingService;
-            _userService = userService;
+            return NotFound(new { message = "User not found." });
+        }
+        
+        return Ok(buildings);
+    }
+
+    [HttpGet("{buildingId}")]
+    public async Task<IActionResult> GetBuilding(string userId, string buildingId)
+    {
+        var building = await _buildingService.GetBuildingByIdAsync(userId, buildingId);
+
+        if (building == null)
+        {
+            return NotFound(new { message = "Building not found." });
         }
 
-        [HttpPost("buildings")]
-        public async Task<IActionResult> CreateBuilding(string userId, [FromBody] BuildingDto buildingDto)
-        {
-            var userExists = await _userService.GetUserById(userId);
-            if (userExists == null)
-            {
-                return NotFound("User not found."); 
-            }
-
-            var createdBuilding = await _buildingService.CreateBuildingAsync(userId, buildingDto);
-
-            if (createdBuilding == null)
-            {
-                // If the builder is not found or the builder is not on a planet, return BadRequest
-                return BadRequest("Invalid builder or the builder is not over a planet.");
-            }
-
-            return StatusCode(201, createdBuilding);
-        }
-
+        return Ok(building);
     }
 }

@@ -1,4 +1,4 @@
-﻿﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Http;
 using Shard.Takam.Sisini.Api.Services.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 using Microsoft.AspNetCore.Mvc;
@@ -25,7 +25,7 @@ public class UsersController : ControllerBase
             return BadRequest("Inconsistent user ID.");
         }
 
-        var user = await _userService.CreateUserAsync(userDto);
+        var user = _userService.CreateUser(userDto);
 
         if (user == null)
         {
@@ -36,14 +36,13 @@ public class UsersController : ControllerBase
     }
     
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetUser(string id)
+    public async Task<ActionResult<UserDto>> GetUser(string id)
     {
-        var user = await _userService.GetUserById(id);
+        var user = _userService.GetUserById(id);
         if (user == null)
         {
             return NotFound();
         }
-
-        return Ok(user);
+        return user; 
     }
 }

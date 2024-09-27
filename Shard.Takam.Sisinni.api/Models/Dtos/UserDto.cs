@@ -1,11 +1,82 @@
-﻿namespace Shard.Takam.Sisinni.Api.Models.Dtos
+﻿namespace Shard.Takam.Sisinni.Api.Models.Dtos;
+
+public class UserDto
 {
-    public class UserDto
+    public string Id { get; private set; }
+    public string Pseudo { get; private set; }
+    public DateTime DateOfCreation { get; private set; }
+    private readonly List<UnitDto> _units = new();
+    private readonly List<BuildingDto> _buildings = new();
+    public Dictionary<string, int>? resourcesQuantity { get; private set; }
+    
+    public IReadOnlyList<UnitDto> Units => _units.AsReadOnly();
+    public IReadOnlyList<BuildingDto> Buildings => _buildings.AsReadOnly();
+
+    
+    public UserDto(string id, string pseudo)
     {
-        public string Id { get; set; }
-        public string Pseudo { get; set; }
-        public DateTime DateOfCreation { get; set; }
-        public List<UnitDto> Units { get; set; } = new();
-        public List<BuildingDto> Buildings { get; set; } = new();
+        if (string.IsNullOrEmpty(id))
+            throw new ArgumentException("ID cannot be null or empty", nameof(id));
+
+        if (string.IsNullOrEmpty(pseudo))
+            throw new ArgumentException("Pseudo cannot be null or empty", nameof(pseudo));
+
+        Id = id;
+        Pseudo = pseudo;
+        DateOfCreation = DateTime.UtcNow;
+        resourcesQuantity = new Dictionary<string, int>
+        {
+            { "carbon", 20 },
+            { "iron", 10 },
+            { "gold", 0 },
+            { "aluminium", 0 },
+            { "titanium", 0 },
+            { "water", 50 },
+            { "oxygen", 50 }
+        };
+    }
+
+    
+    public void UpdateResource(string resourceName)
+    {
+        if (string.IsNullOrEmpty(resourceName))
+            throw new ArgumentException("Resource name cannot be null or empty", nameof(resourceName));
+
+        if (!resourcesQuantity.ContainsKey(resourceName))
+            throw new ArgumentException($"Resource '{resourceName}' does not exist.");
+
+        resourcesQuantity[resourceName] += 1;
+    }
+    public void AddBuilding(BuildingDto building)
+    {
+        if (building == null)
+            throw new ArgumentNullException(nameof(building));
+        _buildings.Add(building);
+    }
+    public void RemoveBuildingById(string buildingId)
+    {
+        if (string.IsNullOrEmpty(buildingId))
+            throw new ArgumentException("Building ID cannot be null or empty", nameof(buildingId));
+    
+        var buildingToRemove = _buildings.FirstOrDefault(b => b.Id == buildingId);
+        if (buildingToRemove != null)
+        {
+            _buildings.Remove(buildingToRemove);
+        }
+        else
+        {
+            throw new InvalidOperationException($"No building with ID '{buildingId}' found.");
+        }
+    }
+    public void InitializeUnits(SystemDto system)
+    {
+        if (system == null)
+            throw new ArgumentNullException(nameof(system));
+        
+        _units.Clear(); 
+        
+        _units.Add(new UnitDto(Guid.NewGuid().ToString(), system.Name)); 
+        _units.Add(new UnitDto(Guid.NewGuid().ToString(), system.Name, "builder"));
     }
 }
+
