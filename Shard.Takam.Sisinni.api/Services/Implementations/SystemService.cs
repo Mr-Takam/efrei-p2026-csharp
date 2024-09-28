@@ -16,6 +16,8 @@ public class SystemService : ISystemService
         _memoryCache = memoryCache;
     }
     
+    //crée un service destiner a la gestion des ressource car le service a trop de reponsibilité mais la flemme a la v5
+    //+ voir a optimiser le code également (v5 ajouter : SystemManagementService/SystemManager
     
     public void ConsumePlanetResource(BuildingDto building, ref Dictionary<string, int> resourcesInventory)
     {
@@ -23,7 +25,7 @@ public class SystemService : ISystemService
         int elapsedTime = building.GetElapsedTime(); //overflow pour le nombre de minutes au dela de 995 (environs 16h30 --> créer une fonction qui décomposer et sommes les minutes)
                                             //Ojd pas grv car occune ressource n'atteint ces quantité mais attention
         
-        while(planet == null || planet.ResourcesDepleted(building.ResourceCategory))
+        if(elapsedTime < 1 || planet.ResourcesDepleted(building.ResourceCategory))
             return; 
         
         var resource  = ConsumedResource(planet, building.ResourceCategory, elapsedTime);
@@ -66,12 +68,12 @@ public class SystemService : ISystemService
 
     private void UpdateUnivers(BuildingDto building, string resourceSelected, int resourceQuantity)
     {
-        var univers = GetUniversFromCache();
-        var system = univers.FirstOrDefault(s => s.Name == building.System);
-        var planet = system.Planets.FirstOrDefault(p => p.Name == building.Planet);
+        var univers = GetUniversFromCache().ToList();
+        var systemIndex = univers.FindIndex(s => s.Name == building.System);
+        var planetIndex = univers.ElementAt(systemIndex).Planets.ToList().FindIndex(p => p.Name == building.Planet);
         
-        if (planet != null && planet.ResourceQuantity.ContainsKey(resourceSelected))
-            planet.ResourceQuantity[resourceSelected] -= resourceQuantity;
+        var planet = univers[systemIndex].Planets[planetIndex];
+        planet.ResourceQuantity[resourceSelected] -= resourceQuantity;
         
         UpdateUniversInCache(univers);
     }
