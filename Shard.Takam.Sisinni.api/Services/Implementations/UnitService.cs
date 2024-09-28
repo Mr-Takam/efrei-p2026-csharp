@@ -79,7 +79,7 @@ public class UnitService : IUnitService
              return user?.Units ?? Enumerable.Empty<UnitDto>();
          }
      
-         public  UnitDto? GetUnitForUser(string userId, string unitId)
+    public  UnitDto? GetUnitForUser(string userId, string unitId)
          {
              var user = _userService.GetUserById(userId);
              return user?.Units.FirstOrDefault(u => u.Id == unitId);
@@ -109,8 +109,15 @@ public class UnitService : IUnitService
         }
         if (timeUntilArrival >= TimeSpan.FromMinutes(1))
         {
-            await Task.Delay(TimeSpan.FromMinutes(1));
-            unit.EnterNewSystem();
+            // section critique du code
+            await Task.Run(async () =>
+            {
+                Task.Delay(TimeSpan.FromMinutes(1));
+                unit.EnterNewSystem();
+
+                if (timeUntilArrival == TimeSpan.FromMinutes(1)) // change uniquement de système
+                    return;
+            });
         }
         await Task.Delay(TimeSpan.FromSeconds(15));
         unit.LandOnPlanet();

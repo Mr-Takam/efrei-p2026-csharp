@@ -14,9 +14,12 @@ public class BuildingDto
     public string? System { get; private set; }
     public string? Planet { get; private set; }
     public DateTime? EstimatedBuildTime { get; set; }
-    public bool IsBuilt => EstimatedBuildTime == null || EstimatedBuildTime <= _clock.Now; 
+    public bool IsBuilt => EstimatedBuildTime == null || EstimatedBuildTime <= _clock.Now;
+
+    [JsonIgnore]
+    public DateTime? LastCollect { get; set; }
     
-    
+
     public BuildingDto(string id, string type, string resourceCategory, string system, string planet, DateTime estimatedBuildTime, IClock clock)
     {
         Id = id;
@@ -25,7 +28,18 @@ public class BuildingDto
         System = system;
         Planet = planet;
         EstimatedBuildTime = estimatedBuildTime;
+        LastCollect = estimatedBuildTime;
         _clock = clock;
+    }
+
+    public int GetElapsedTime()
+    {
+        return (int)(_clock.Now - LastCollect.Value).TotalMinutes;
+    }
+    
+    public void UpdateLastCollect(int quantity)
+    {
+        LastCollect = LastCollect.Value.AddMinutes(quantity);
     }
 }
 

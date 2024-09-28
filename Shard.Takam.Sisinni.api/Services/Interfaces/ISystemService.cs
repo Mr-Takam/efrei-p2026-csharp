@@ -10,5 +10,6 @@ public interface ISystemService
     IEnumerable<PlanetDto> GetPlanetsBySystemName(string systemName);
     PlanetDto GetPlanetByName(string systemName, string planetName);
     Dictionary<string, int>? GetResourcesByPlanetName(string systemName, string planetName);
-    Dictionary<string, Dictionary<string, PlanetDto>> Univers { get; }
+    void ConsumePlanetResource(BuildingDto building, ref Dictionary<string, int> resourcesConsumed);
+    IEnumerable<SystemDto> GetUniversFromCache();
 }

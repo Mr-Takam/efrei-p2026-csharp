@@ -35,21 +35,31 @@ public class UserService : IUserService
     
     private SystemDto SelectRandomSystem()
     {
-        var allSystems = _systemService.Univers;
+        var allSystems = _systemService.GetUniversFromCache().ToList();
 
         if (!allSystems.Any())
             throw new InvalidOperationException("No systems are available to assign to the user.");
 
-        var randomSystemName = allSystems.Keys.ElementAt(Random.Shared.Next(allSystems.Count));
-        var planets = allSystems[randomSystemName].Values.ToList();
+        var randomIndex = Random.Shared.Next(allSystems.Count);
+        var randomSystem = allSystems[randomIndex];
 
-        return new SystemDto(randomSystemName, planets);
+        return new SystemDto(randomSystem.Name, randomSystem.Planets);
     }
 
     
     private void AddUser(UserDto user) => _users.Add(user);
-    public UserDto? GetUserById(string userId) => _users.FirstOrDefault(u => u.Id == userId);
-    
+
+    public UserDto? GetUserById(string userId)
+    {
+        Dictionary<string, int> resourcesInventory = new();
+        var user = _users.Find(user => user.Id == userId);
+        if (user == null) return null;
+        
+        user.AvailableBuilding().ForEach(b => _systemService.ConsumePlanetResource(b, ref resourcesInventory)); //passage par référenc e+ élégeant
+        user.CollectResources(resourcesInventory);
+        return user;
+    }
+
     public bool UpdateUserUnit(string userId, string unitId, UnitDto updatedUnit)
     {
         var user = GetUserById(userId);

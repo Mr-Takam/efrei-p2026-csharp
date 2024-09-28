@@ -22,6 +22,7 @@ public class SystemsController : ControllerBase
     public ActionResult<IEnumerable<SystemDto>> GetAllSystems() // peut-être retourner le distionnaire dans une version futur (pour avoir les données temps réelle de l'univers et non son état initial)
     {
         IEnumerable<SystemDto> systems = _systemService.GetAllSystems();
+        
         if (systems == null)
         {
             return NotFound(new ErrorResponse

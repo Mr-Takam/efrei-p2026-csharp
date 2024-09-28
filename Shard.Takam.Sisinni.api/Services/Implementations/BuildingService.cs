@@ -52,11 +52,9 @@ public class BuildingService : IBuildingService
 
         if (building == null) return null;
         
-        
+        var remainingTime = (building.EstimatedBuildTime - _clock.Now);
         if (!building.IsBuilt)
         {
-            var remainingTime = (building.EstimatedBuildTime - _clock.Now);
-            
             if (remainingTime > TimeSpan.FromSeconds(2))
             {
                 if (_unitService.IsUnitMoving(user)) // en mouvement ou a quitté la planet
@@ -66,7 +64,9 @@ public class BuildingService : IBuildingService
                 }
                 return building;
             }
-            await _clock.Delay(remainingTime.Value); 
+            await _clock.Delay(remainingTime.Value);
+            if (_unitService.IsUnitMoving(user))
+                return null;
         }
 
         building.EstimatedBuildTime = null;

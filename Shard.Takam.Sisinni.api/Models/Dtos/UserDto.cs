@@ -35,18 +35,19 @@ public class UserDto
             { "oxygen", 50 }
         };
     }
-
     
-    public void UpdateResource(string resourceName)
-    {
-        if (string.IsNullOrEmpty(resourceName))
-            throw new ArgumentException("Resource name cannot be null or empty", nameof(resourceName));
-
-        if (!resourcesQuantity.ContainsKey(resourceName))
-            throw new ArgumentException($"Resource '{resourceName}' does not exist.");
-
-        resourcesQuantity[resourceName] += 1;
-    }
+    
+    public void InitializeUnits(SystemDto system)
+     {
+         if (system == null)
+             throw new ArgumentNullException(nameof(system));
+         
+         _units.Clear(); 
+         
+         _units.Add(new UnitDto(Guid.NewGuid().ToString(), system.Name)); 
+         _units.Add(new UnitDto(Guid.NewGuid().ToString(), system.Name, "builder"));
+     }   
+    
     public void AddBuilding(BuildingDto building)
     {
         if (building == null)
@@ -68,15 +69,25 @@ public class UserDto
             throw new InvalidOperationException($"No building with ID '{buildingId}' found.");
         }
     }
-    public void InitializeUnits(SystemDto system)
+
+    
+    public List<BuildingDto> AvailableBuilding() => Buildings.Where(b => b.IsBuilt).ToList();
+    
+    
+    public void CollectResources(Dictionary<string, int> resourcesInventory)
     {
-        if (system == null)
-            throw new ArgumentNullException(nameof(system));
-        
-        _units.Clear(); 
-        
-        _units.Add(new UnitDto(Guid.NewGuid().ToString(), system.Name)); 
-        _units.Add(new UnitDto(Guid.NewGuid().ToString(), system.Name, "builder"));
+        foreach (var resource in resourcesInventory)
+        {
+            if (resourcesQuantity.ContainsKey(resource.Key))
+            {
+                resourcesQuantity[resource.Key] += resource.Value;
+            }
+            else
+            {
+                resourcesQuantity[resource.Key] = resource.Value;
+            }
+        }
     }
+
 }
 

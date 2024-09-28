@@ -7,7 +7,11 @@ using Shard.Takam.Sisinni.Api.Services.Interfaces;
 var builder = WebApplication.CreateBuilder(args);
 
 var configuration = new ConfigurationManager();
+
 builder.Services.Configure<MapGeneratorOptions>(configuration.GetSection("shard:MapGenerator")); //revoir...
+
+builder.Services.AddMemoryCache();
+
 builder.Services.AddSingleton<MapGenerator>();
 builder.Services.AddSingleton<SectorSpecification>(provider => provider.GetRequiredService<MapGenerator>().Generate());
 builder.Services.AddSingleton<ISystemService, SystemService>();

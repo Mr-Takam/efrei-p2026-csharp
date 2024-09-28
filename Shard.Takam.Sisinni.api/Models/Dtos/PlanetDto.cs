@@ -7,10 +7,10 @@ public class PlanetDto
 {
     public string Name { get; init; }  
     public int Size { get; init; }
+    
     [JsonIgnore]
     public Dictionary<string, int> ResourceQuantity { get; private set; }
-    
-    private static readonly List<string> resourcesByRarity = new List<string> { "titane", "or", "aluminium", "fer", "carbone" };
+    private static readonly List<string> resourcesByRarity = new List<string> { "titanium", "gold", "aluminium", "iron", "carbon" };
     
     
     public PlanetDto(string name, int size, IReadOnlyDictionary<ResourceKind, int> resourceQuantity)
@@ -27,18 +27,17 @@ public class PlanetDto
             kvp => kvp.Key.ToString().ToLower(),   
             kvp => kvp.Value);
     }
-    
     public bool ResourcesDepleted(string resourceCategory)
     {
-        if (resourceCategory.Equals("gazeux"))
+        if (resourceCategory.Equals("gaseous"))
         {
-            return !ResourceQuantity.ContainsKey("oxygène") || ResourceQuantity["oxygène"] == 0;
+            return !ResourceQuantity.ContainsKey("oxygen") || ResourceQuantity["oxygen"] == 0;
         }
-        if (resourceCategory.Equals("liquide"))
+        if (resourceCategory.Equals("liquid"))
         {
-            return !ResourceQuantity.ContainsKey("eau") || ResourceQuantity["eau"] == 0;
+            return !ResourceQuantity.ContainsKey("water") || ResourceQuantity["water"] == 0;
         }
-        if (resourceCategory.Equals("solide"))
+        if (resourceCategory.Equals("solid"))
         {
             return ResourceQuantity
                 .Where(kvp => resourcesByRarity.Contains(kvp.Key.ToLower()))
@@ -46,28 +45,7 @@ public class PlanetDto
         }
         return true; 
     }
-    public string ConsumeResource(string resourceCategory)
-    {
-        string? selectedResource = null;
-        
-        if (resourceCategory.Equals("gazeux"))
-            selectedResource = "oxygène";
-        
-        else if (resourceCategory.Equals("liquide"))
-            selectedResource = "eau";
-        
-        else if (resourceCategory.Equals("solide"))
-            selectedResource = SelectSolidResource();
-        
-
-        if (selectedResource != null && ResourceQuantity.ContainsKey(selectedResource) && ResourceQuantity[selectedResource] > 0)
-            ResourceQuantity[selectedResource]--;
-
-        return selectedResource;
-    }
-    
-    
-    private string SelectSolidResource()
+    public string GetSolidResource()
     {
         var availableSolidResources = ResourceQuantity
             .Where(kvp => resourcesByRarity.Contains(kvp.Key.ToLower()) && kvp.Value > 0)
@@ -86,5 +64,18 @@ public class PlanetDto
         }
 
         return equalMaxResources.First();
+    }
+    public int SafeConsume(string? selectedResource, int amount)
+    {
+        int quantityAvailable = 0;
+        
+        if (selectedResource != null && ResourceQuantity.ContainsKey(selectedResource)) 
+        {
+            int availableResource = ResourceQuantity[selectedResource];
+            quantityAvailable = Math.Min(availableResource, amount);
+            ResourceQuantity[selectedResource] = availableResource - quantityAvailable;
+        }
+
+        return quantityAvailable;
     }
 }
