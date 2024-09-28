@@ -92,7 +92,7 @@ public class UnitService : IUnitService
             ? TimeSpan.FromMinutes(1) 
             : TimeSpan.Zero;
 
-        TimeSpan planetEntryDuration = unit.Planet != (newUnit.DestinationPlanet ?? unit.Planet) || unit.Planet == null 
+        TimeSpan planetEntryDuration = unit.Planet != newUnit.DestinationPlanet && newUnit.DestinationPlanet != null
             ? TimeSpan.FromSeconds(15)
             : TimeSpan.Zero;
         
@@ -114,11 +114,12 @@ public class UnitService : IUnitService
             {
                 Task.Delay(TimeSpan.FromMinutes(1));
                 unit.EnterNewSystem();
-
-                if (timeUntilArrival == TimeSpan.FromMinutes(1)) // change uniquement de système
-                    return;
             });
+            
+            if (timeUntilArrival == TimeSpan.FromMinutes(1))
+                return;
         }
+        
         await Task.Delay(TimeSpan.FromSeconds(15));
         unit.LandOnPlanet();
     }
