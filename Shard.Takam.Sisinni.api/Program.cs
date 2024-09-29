@@ -1,31 +1,38 @@
+using Microsoft.OpenApi.Models;
 using Shard.Shared.Core;
 using Shard.Takam.Sisini.Api.Services.Interfaces;
 using Shard.Takam.Sisinni.Api.Services.Implementations;
+using Shard.Takam.Sisinni.Api.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+
 var sectorspecification = new MapGenerator(new MapGeneratorOptions()
 {
     Seed = "Enzo"
 }).Generate();
 builder.Services.AddSingleton(sectorspecification);
 
-// On Ajoute cette ligne pour enregistrer notre service et son impl�mentation
-builder.Services.AddScoped<ISystemService, SystemService>();
+builder.Services.AddSingleton<ISystemService, SystemService>();
+builder.Services.AddSingleton<IUserService, UserService>();
+builder.Services.AddSingleton<MapGenerator>();   
+builder.Services.AddSingleton<IUnitService, UnitService>();
 builder.Services.AddControllers();
+
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
 
+builder.Services.AddSwaggerGen();
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
 
 app.UseHttpsRedirection();
 
