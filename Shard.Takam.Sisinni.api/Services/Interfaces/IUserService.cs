@@ -8,4 +8,5 @@ public interface IUserService
     Task<UserDto?> CreateUserAsync(string id, string pseudo);
     Task<UserDto?> GetUserById(string userId);
     Task<bool> UpdateUserAsync(string userId, string unitId, UnitDto updatedUnit);
+    Task<bool> UpdateUserAsync(string userId, UserDto updatedUser);
 }

@@ -86,6 +86,13 @@ public class UserService : IUserService
                     Id = Guid.NewGuid().ToString(),
                     System = system.Name,  
                     Type = "scout"
+                },
+                            
+                new UnitDto
+                {
+                    Id = Guid.NewGuid().ToString(),
+                    System = system.Name,
+                    Type = "builder"
                 }
             }
         };
@@ -95,7 +102,7 @@ public class UserService : IUserService
     {
         _users.Add(user);
     }
-
+    
     public async Task<UserDto?> GetUserById(string userId)
     {
         return _users.FirstOrDefault(u => u.Id == userId);
@@ -117,6 +124,18 @@ public class UserService : IUserService
 
         unit.System = updatedUnit.System;
         unit.Planet = updatedUnit.Planet;
+
+        return true;
+    }
+
+
+    public async Task<bool> UpdateUserAsync(string userId, UserDto updatedUser)
+    {
+        var user = await GetUserById(userId);
+        if (user == null) return false;
+
+        user.Units = updatedUser.Units;
+        user.Buildings = updatedUser.Buildings;
 
         return true;
     }

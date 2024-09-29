@@ -15,10 +15,11 @@ builder.Services.AddSingleton(sectorspecification);
 
 builder.Services.AddSingleton<ISystemService, SystemService>();
 builder.Services.AddSingleton<IUserService, UserService>();
-builder.Services.AddSingleton<MapGenerator>();   
+builder.Services.AddSingleton<MapGenerator>();
+builder.Services.AddSingleton<IClock, SystemClock>();
 builder.Services.AddSingleton<IUnitService, UnitService>();
+builder.Services.AddSingleton<IBuildingService, BuildingService>();
 builder.Services.AddControllers();
-
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
