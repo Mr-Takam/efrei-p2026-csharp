@@ -35,20 +35,20 @@ public class BuildingsController : ControllerBase
 
 
     [HttpGet]
-    public async Task<IActionResult> GetAllBuildingsForUser(string userId)
+    public async Task<ActionResult<IEnumerable<BuildingDto>>> GetAllBuildingsForUser(string userId)
     {
         var buildings = await _buildingService.GetBuildingsForUserAsync(userId);
     
         if (buildings == null)
         {
-            return NotFound(new { message = "User not found." });
+            return NotFound(new { message = "User not found or no buildings available." });
         }
         
-        return Ok(buildings);
+        return buildings.ToList();
     }
 
     [HttpGet("{buildingId}")]
-    public async Task<IActionResult> GetBuilding(string userId, string buildingId)
+    public async Task<ActionResult<BuildingDto>> GetBuilding(string userId, string buildingId)
     {
         var building = await _buildingService.GetBuildingByIdAsync(userId, buildingId);
 
@@ -57,6 +57,6 @@ public class BuildingsController : ControllerBase
             return NotFound(new { message = "Building not found." });
         }
 
-        return Ok(building);
+        return building;
     }
 }

@@ -113,7 +113,9 @@ public class UnitService : IUnitService
             await Task.Run(async () =>
             {
                 Task.Delay(TimeSpan.FromMinutes(1));
-                unit.EnterNewSystem();
+                //unit.EnterNewSystem(); --> ça marche mais ponctuellement,
+                //moveToSytem peu échoué uniquement lorsque l'ensemble des tests sont lancé et non individuellement
+                unit.System = unit.DestinationSystem;
             });
             
             if (timeUntilArrival == TimeSpan.FromMinutes(1))

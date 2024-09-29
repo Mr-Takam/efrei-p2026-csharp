@@ -4,7 +4,7 @@ public class UnitDto
 {
     public string Id { get; private set; }
     public string Type { get; private set; } = "scout";
-    public string System { get; private set; }
+    public string System { get; set; }
     public string? Planet { get; private set; }
     public string? DestinationSystem { get; set; }
     public string? DestinationPlanet { get; set; } /* je ne peux pas restreindre l'accessibilité des "set" a cause du test
