@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http.HttpResults;
 using Shard.Shared.Core;
-using Shard.Takam.Sisini.Api.Services.Interfaces;
+using Shard.Takam.Sisinni.Api.Services.Interfaces;
 using Shard.Takam.Sisinni.Api.Models;
 using Shard.Takam.Sisinni.Api.Services.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;

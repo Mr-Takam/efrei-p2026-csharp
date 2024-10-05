@@ -7,10 +7,12 @@ namespace Shard.Takam.Sisinni.Api.Managers.System.Implementations;
 public class SystemManagementService : ISystemManagementService
 {
     private readonly SectorSpecification _sectorSpecification;
+    private readonly ICacheService _cacheService;
 
-    public SystemManagementService(SectorSpecification sectorSpecification)
+    public SystemManagementService(SectorSpecification sectorSpecification, ICacheService cacheService)
     {
         _sectorSpecification = sectorSpecification ?? throw new ArgumentNullException(nameof(sectorSpecification));
+        _cacheService = cacheService ?? throw new ArgumentNullException(nameof(cacheService));
     }
 
     public IEnumerable<SystemDto> GetAllSystems()

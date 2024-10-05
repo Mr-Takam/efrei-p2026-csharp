@@ -1,7 +1,7 @@
 ﻿using Shard.Takam.Sisinni.Api.Services.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 using System.Text.RegularExpressions;
-using Shard.Takam.Sisini.Api.Services.Interfaces;
+using Shard.Takam.Sisinni.Api.Services.Interfaces;
 
 namespace Shard.Takam.Sisinni.Api.Services.Implementations;
 
