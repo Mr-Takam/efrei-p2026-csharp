@@ -1,21 +1,21 @@
 ﻿using Shard.Shared.Core;
-using Shard.Takam.Sisini.Api.Services.Interfaces;
-using Shard.Takam.Sisinni.Api.Models.Dtos;
 using Shard.Takam.Sisinni.Api.Services.Interfaces;
+using Shard.Takam.Sisinni.Api.Managers.System.Interfaces;
+using Shard.Takam.Sisinni.Api.Models.Dtos;
 
 namespace Shard.Takam.Sisinni.Api.Services.Implementations;
 
 public class UnitService : IUnitService
 {
     private readonly IUserService _userService;
-    private readonly ISystemService _systemService;
+    private readonly IResourceManagementService _resourceManagementService;
     private readonly IClock _clock;
 
-    public UnitService(IUserService userService, IClock clock, ISystemService systemService)
+    public UnitService(IUserService userService, IClock clock, IResourceManagementService resourceManagementService)
     {
         _userService = userService;
         _clock = clock;
-        _systemService = systemService;
+        _resourceManagementService = resourceManagementService;
     }
 
 
@@ -54,7 +54,7 @@ public class UnitService : IUnitService
                 return unitLocation;
             }
 
-            var getResources = _systemService.GetResourcesByPlanetName(unitLocation.System, unitLocation.Planet);
+            var getResources = _resourceManagementService.GetResourcesByPlanetName(unitLocation.System, unitLocation.Planet);
             unitLocation.UpdateResources(getResources);
 
             return unitLocation;    
