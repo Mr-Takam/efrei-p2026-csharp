@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http;
-using Shard.Takam.Sisini.Api.Services.Interfaces;
+using Shard.Takam.Sisinni.Api.Services.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 using Microsoft.AspNetCore.Mvc;
 using Shard.Takam.Sisinni.Api.Services.Interfaces;

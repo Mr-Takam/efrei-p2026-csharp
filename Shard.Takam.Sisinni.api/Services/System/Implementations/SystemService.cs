@@ -8,33 +8,33 @@ namespace Shard.Takam.Sisinni.Api.Services.Implementations;
 
 public class SystemService : ISystemService
 {
-    private readonly IResourceManagementService _resourceManagementService;
-    private readonly ISystemManagementService _systemManagementService;
-    private readonly ICacheService _cacheService;
+    private readonly IResourceManager _resourceManager;
+    private readonly ISystemManager _systemManager;
+    private readonly ICacheManager _cacheManager;
 
     public SystemService(
-        IResourceManagementService resourceManagementService, 
-        ISystemManagementService systemManagementService,
-        ICacheService cacheService)
+        IResourceManager resourceManager, 
+        ISystemManager systemManager,
+        ICacheManager cacheManager)
     {
-        _resourceManagementService = resourceManagementService ?? throw new ArgumentNullException(nameof(resourceManagementService));
-        _systemManagementService = systemManagementService ?? throw new ArgumentNullException(nameof(systemManagementService));
-        _cacheService = cacheService ?? throw new ArgumentNullException(nameof(cacheService));
+        _resourceManager = resourceManager ?? throw new ArgumentNullException(nameof(resourceManager));
+        _systemManager = systemManager ?? throw new ArgumentNullException(nameof(systemManager));
+        _cacheManager = cacheManager ?? throw new ArgumentNullException(nameof(cacheManager));
     }
 
     public void ConsumePlanetResource(BuildingDto building, ref Dictionary<string, int> resourcesInventory)
     {
-        var planet = _systemManagementService.GetPlanetByName(building.System, building.Planet);
+        var planet = _systemManager.GetPlanetByName(building.System, building.Planet);
         if (planet != null)
         {
-            _resourceManagementService.ConsumePlanetResource(building, planet, ref resourcesInventory);
+            _resourceManager.ConsumePlanetResource(building, planet, ref resourcesInventory);
             UpdateUnivers(building, planet, resourcesInventory);
         }
     }
 
     private void UpdateUnivers(BuildingDto building, PlanetDto planet, Dictionary<string, int> resourcesInventory)
     {
-        var univers = _cacheService.GetUniversFromCache().ToList();
+        var univers = _cacheManager.GetUniversFromCache().ToList();
         var systemIndex = univers.FindIndex(s => s.Name == building.System);
         var planetIndex = univers.ElementAt(systemIndex).Planets.ToList().FindIndex(p => p.Name == building.Planet);
 
@@ -45,7 +45,7 @@ public class SystemService : ISystemService
                 selectedPlanet.ResourceQuantity[resource.Key] -= resource.Value;
         }
 
-        _cacheService.UpdateUniversInCache(univers);
+        _cacheManager.UpdateUniversInCache(univers);
     }
 }
 

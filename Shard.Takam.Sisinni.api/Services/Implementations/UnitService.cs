@@ -8,14 +8,14 @@ namespace Shard.Takam.Sisinni.Api.Services.Implementations;
 public class UnitService : IUnitService
 {
     private readonly IUserService _userService;
-    private readonly IResourceManagementService _resourceManagementService;
+    private readonly ISystemManager _systemManager;
     private readonly IClock _clock;
 
-    public UnitService(IUserService userService, IClock clock, IResourceManagementService resourceManagementService)
+    public UnitService(IUserService userService, IClock clock, ISystemManager systemManager)
     {
         _userService = userService;
         _clock = clock;
-        _resourceManagementService = resourceManagementService;
+        _systemManager = systemManager;
     }
 
 
@@ -54,7 +54,7 @@ public class UnitService : IUnitService
                 return unitLocation;
             }
 
-            var getResources = _resourceManagementService.GetResourcesByPlanetName(unitLocation.System, unitLocation.Planet);
+            var getResources = _systemManager.GetResourcesByPlanetName(unitLocation.System, unitLocation.Planet);
             unitLocation.UpdateResources(getResources);
 
             return unitLocation;    

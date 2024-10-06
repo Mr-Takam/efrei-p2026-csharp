@@ -10,10 +10,24 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="831d8d99-5af0-456e-9f1d-b60a8b68ae4c" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Implementations/SystemManagementService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Implementations/SystemManagementService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Interfaces/IResourceManagementService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Interfaces/IResourceManagementService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Implementations/BuildingService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Implementations/BuildingService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.shard/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.shard/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.UnitTests/Tests/UserServiceTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.UnitTests/Tests/UserServiceTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/SystemsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/SystemsController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/UnitsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/UnitsController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/UsersController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/UsersController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Implementations/CacheService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Implementations/CacheManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Implementations/ResourceManagementService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Implementations/ResourceManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Implementations/SystemManagementService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Implementations/SystemManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Interfaces/ICacheService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Interfaces/ICacheManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Interfaces/IResourceManagementService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Interfaces/IResourceManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Interfaces/ISystemManagementService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Interfaces/ISystemManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/PlanetDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/PlanetDto.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Implementations/SystemService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/System/Implementations/SystemService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Implementations/UnitService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Implementations/UnitService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Implementations/UserService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Implementations/UserService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Interfaces/ISystemService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/System/Interfaces/ISystemService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Shard.Takam.Sisinni.Api.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Shard.Takam.Sisinni.Api.csproj" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -94,48 +108,49 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;.NET Launch Settings Profile.Shard.Takam.Sisinni.Api: IIS Express.executor&quot;: &quot;Run&quot;,
-    &quot;.NET Launch Settings Profile.Shard.Takam.Sisinni.Api: http.executor&quot;: &quot;Run&quot;,
-    &quot;0812ad85-87d2-41de-8ad6-145e1b77239f.executor&quot;: &quot;Debug&quot;,
-    &quot;1513739b-357f-43bf-9460-de06e68e0d64.executor&quot;: &quot;Debug&quot;,
-    &quot;181fc9f9-de15-4fc7-877a-363b6a269e96.executor&quot;: &quot;Debug&quot;,
-    &quot;1b2170fd-d69d-4fd0-a54e-723608fbc594.executor&quot;: &quot;Debug&quot;,
-    &quot;1ebe2c49-56c3-46c2-b9fd-3774a86b78a8.executor&quot;: &quot;Debug&quot;,
-    &quot;250bdb54-df6f-42a8-986b-ce320d0d54fc.executor&quot;: &quot;Debug&quot;,
-    &quot;44886857-8f52-489e-a9ae-d18f3d4dd831.executor&quot;: &quot;Debug&quot;,
-    &quot;44a6731d-a0fd-4d5a-a67e-754ad3b5c7df.executor&quot;: &quot;Debug&quot;,
-    &quot;482e24e9-8c2b-468f-9e63-d76a0691a961.executor&quot;: &quot;Debug&quot;,
-    &quot;4b40e4d6-2c6f-4672-95e2-c76dc6b3d350.executor&quot;: &quot;Debug&quot;,
-    &quot;5081f637-2e2b-4690-bcd9-6902ec0f7058.executor&quot;: &quot;Debug&quot;,
-    &quot;5453a337-6272-48a7-9d10-b502bec676bd.executor&quot;: &quot;Debug&quot;,
-    &quot;5d33e076-7fc7-4599-8b6e-d27cc799a3b9.executor&quot;: &quot;Debug&quot;,
-    &quot;71b50571-ef48-4e55-936e-3ae151e280aa.executor&quot;: &quot;Debug&quot;,
-    &quot;75315f96-17d2-4bef-a05e-f87559fede30.executor&quot;: &quot;Debug&quot;,
-    &quot;9076c781-0a13-49ee-a8fa-c1fca2b2098c.executor&quot;: &quot;Debug&quot;,
-    &quot;929f474f-fab6-46f4-a7e0-b93de96356a2.executor&quot;: &quot;Debug&quot;,
-    &quot;964f04af-3172-43c1-a3c6-582435d83979.executor&quot;: &quot;Debug&quot;,
-    &quot;9a37ab5f-fe1a-4a18-8b9f-3ad21ec17907.executor&quot;: &quot;Debug&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;a8883fe1-5a67-4d36-bb72-bea3d2f124a5.executor&quot;: &quot;Debug&quot;,
-    &quot;aaac257a-9c65-46c4-b5dc-d3159342ba1f.executor&quot;: &quot;Debug&quot;,
-    &quot;b292debf-2442-4fbd-a2b0-c14c37a21984.executor&quot;: &quot;Debug&quot;,
-    &quot;c15ef479-264d-46b0-bdd3-683ce8bf61fd.executor&quot;: &quot;Debug&quot;,
-    &quot;dca77815-1e2a-42d2-b0f9-7f3baa53247c.executor&quot;: &quot;Debug&quot;,
-    &quot;dcda26d1-8693-485c-b233-7a4d4070c7d4.executor&quot;: &quot;Debug&quot;,
-    &quot;f67a30d9-3772-4e28-9f4a-810083d22379.executor&quot;: &quot;Debug&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;v4&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.smartKeys_rider&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    ".NET Launch Settings Profile.Shard.Takam.Sisinni.Api: IIS Express.executor": "Run",
+    ".NET Launch Settings Profile.Shard.Takam.Sisinni.Api: http.executor": "Run",
+    "0812ad85-87d2-41de-8ad6-145e1b77239f.executor": "Debug",
+    "1513739b-357f-43bf-9460-de06e68e0d64.executor": "Debug",
+    "181fc9f9-de15-4fc7-877a-363b6a269e96.executor": "Debug",
+    "1b2170fd-d69d-4fd0-a54e-723608fbc594.executor": "Debug",
+    "1ebe2c49-56c3-46c2-b9fd-3774a86b78a8.executor": "Debug",
+    "250bdb54-df6f-42a8-986b-ce320d0d54fc.executor": "Debug",
+    "44886857-8f52-489e-a9ae-d18f3d4dd831.executor": "Debug",
+    "44a6731d-a0fd-4d5a-a67e-754ad3b5c7df.executor": "Debug",
+    "482e24e9-8c2b-468f-9e63-d76a0691a961.executor": "Debug",
+    "4b40e4d6-2c6f-4672-95e2-c76dc6b3d350.executor": "Debug",
+    "5081f637-2e2b-4690-bcd9-6902ec0f7058.executor": "Debug",
+    "5453a337-6272-48a7-9d10-b502bec676bd.executor": "Debug",
+    "5d33e076-7fc7-4599-8b6e-d27cc799a3b9.executor": "Debug",
+    "71b50571-ef48-4e55-936e-3ae151e280aa.executor": "Debug",
+    "75315f96-17d2-4bef-a05e-f87559fede30.executor": "Debug",
+    "9076c781-0a13-49ee-a8fa-c1fca2b2098c.executor": "Debug",
+    "929f474f-fab6-46f4-a7e0-b93de96356a2.executor": "Debug",
+    "964f04af-3172-43c1-a3c6-582435d83979.executor": "Debug",
+    "9a37ab5f-fe1a-4a18-8b9f-3ad21ec17907.executor": "Debug",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "a8883fe1-5a67-4d36-bb72-bea3d2f124a5.executor": "Debug",
+    "aaac257a-9c65-46c4-b5dc-d3159342ba1f.executor": "Debug",
+    "b292debf-2442-4fbd-a2b0-c14c37a21984.executor": "Debug",
+    "c15ef479-264d-46b0-bdd3-683ce8bf61fd.executor": "Debug",
+    "dca77815-1e2a-42d2-b0f9-7f3baa53247c.executor": "Debug",
+    "dcda26d1-8693-485c-b233-7a4d4070c7d4.executor": "Debug",
+    "f51e7d1a-1d6d-4e87-9b81-d1c408cba9f8.executor": "Debug",
+    "f67a30d9-3772-4e28-9f4a-810083d22379.executor": "Debug",
+    "git-widget-placeholder": "v4",
+    "ignore.virus.scanning.warn.message": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "editor.preferences.smartKeys_rider",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected=".NET Launch Settings Profile.Shard.Takam.Sisinni.Api: http">
     <configuration name="Shard.Takam.Sisinni.Api: IIS Express" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Shard.Takam.Sisinni.Api.csproj" />
@@ -303,6 +318,84 @@
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.BuildingTests.cs</url>
+          <line>88</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.BuildingTests.cs" containingFunctionPresentation="Method 'BuildingMineThenWaiting5MinReturnsBuiltMine'">
+            <startOffsets>
+              <option value="3373" />
+            </startOffsets>
+            <endOffsets>
+              <option value="3407" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="385" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.BuildingTests.cs</url>
+          <line>293</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.BuildingTests.cs" containingFunctionPresentation="Method 'MineExtractThenMostRareResourceAlternating'">
+            <startOffsets>
+              <option value="11840" />
+            </startOffsets>
+            <endOffsets>
+              <option value="11906" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="386" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.BuildingTests.cs</url>
+          <line>273</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.BuildingTests.cs" containingFunctionPresentation="Method 'MineExtractThenMostRareResourceAlternating'">
+            <startOffsets>
+              <option value="10878" />
+            </startOffsets>
+            <endOffsets>
+              <option value="10912" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="387" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.BuildingTests.cs</url>
+          <line>356</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.BuildingTests.cs" containingFunctionPresentation="Method 'LiquidMineExtractOnlyWater'">
+            <startOffsets>
+              <option value="14714" />
+            </startOffsets>
+            <endOffsets>
+              <option value="14779" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="413" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.BuildingTests.cs</url>
+          <line>201</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.BuildingTests.cs" containingFunctionPresentation="Method 'GetMine_IfLessOrEqualThan2secBeforeBuilt_WaitsUntilUnitMoves_AndReturns404'">
+            <startOffsets>
+              <option value="7858" />
+            </startOffsets>
+            <endOffsets>
+              <option value="7940" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="425" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.BuildingTests.cs</url>
+          <line>202</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.BuildingTests.cs" containingFunctionPresentation="Method 'GetMine_IfLessOrEqualThan2secBeforeBuilt_WaitsUntilUnitMoves_AndReturns404'">
+            <startOffsets>
+              <option value="7953" />
+            </startOffsets>
+            <endOffsets>
+              <option value="7975" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="426" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Implementations/BuildingService.cs</url>
           <line>49</line>
           <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Takam.Sisinni.api\Services\Implementations\BuildingService.cs" containingFunctionPresentation="Method 'GetBuildingByIdAsync'">
@@ -313,7 +406,7 @@
               <option value="1974" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="383" />
+          <option name="timeStamp" value="430" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

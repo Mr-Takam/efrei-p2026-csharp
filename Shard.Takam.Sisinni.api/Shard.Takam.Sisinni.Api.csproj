@@ -16,7 +16,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Managers\User\Implementations\" />
+    <Folder Include="Managers\User\Interfaces\" />
     <Folder Include="Managers\System\" />
+    <Folder Include="Services\Building\Implementations\" />
+    <Folder Include="Services\Unit\Implementations\" />
+    <Folder Include="Services\User\Implementations\" />
   </ItemGroup>
 
 </Project>

@@ -1,17 +1,20 @@
 ﻿using Microsoft.Extensions.Caching.Memory;
+using Shard.Shared.Core;
 using Shard.Takam.Sisinni.Api.Managers.System.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 
 namespace Shard.Takam.Sisinni.Api.Managers.System.Implementations;
 
-public class CacheService : ICacheService
+public class CacheManager : ICacheManager
 {
     private readonly IMemoryCache _memoryCache;
+    private readonly SectorSpecification _sectorSpecification;
     private const string UniversCacheKey = "UniversCacheKey";
 
-    public CacheService(IMemoryCache memoryCache)
+    public CacheManager(IMemoryCache memoryCache, SectorSpecification sectorSpecification)
     {
         _memoryCache = memoryCache;
+        _sectorSpecification = sectorSpecification ?? throw new ArgumentNullException(nameof(sectorSpecification));
     }
 
     public IEnumerable<SystemDto> GetUniversFromCache()
@@ -43,7 +46,11 @@ public class CacheService : ICacheService
 
     private IEnumerable<SystemDto> LoadUnivers()
     {
-        // You would load univers from some data source or service here.
-        return new List<SystemDto>();
+        return _sectorSpecification?.Systems?.Select(system => new SystemDto(system.Name, ConvertToPlanetDtos(system.Planets))) ?? new List<SystemDto>();
+    }
+    
+    private List<PlanetDto> ConvertToPlanetDtos(IEnumerable<PlanetSpecification> planets)
+    {
+        return planets?.Select(planet => new PlanetDto(planet.Name, planet.Size, planet.ResourceQuantity)).ToList() ?? new List<PlanetDto>();
     }
 }

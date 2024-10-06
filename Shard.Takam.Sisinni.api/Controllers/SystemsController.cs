@@ -10,17 +10,17 @@ namespace Shard.Takam.Sisinni.Api.Controllers;
 
 public class SystemsController : ControllerBase
 {
-    private readonly ISystemManagementService _systemManagementService;
+    private readonly ISystemManager _systemManager;
 
-    public SystemsController(ISystemManagementService systemService)
+    public SystemsController(ISystemManager systemService)
     {
-        _systemManagementService = systemService;
+        _systemManager = systemService;
     }
 
     [HttpGet]
     public ActionResult<IEnumerable<SystemDto>> GetAllSystems() // peut-être retourner le distionnaire dans une version futur (pour avoir les données temps réelle de l'univers et non son état initial)
     {
-        IEnumerable<SystemDto> systems = _systemManagementService.GetAllSystems();
+        IEnumerable<SystemDto> systems = _systemManager.GetAllSystems();
         
         if (systems == null)
         {
@@ -44,7 +44,7 @@ public class SystemsController : ControllerBase
     public ActionResult<SystemDto> GetSystemByName(string systemName)
     {
 
-        var system = _systemManagementService.GetSystemByName(systemName);
+        var system = _systemManager.GetSystemByName(systemName);
         if (system == null)
         {
             return NotFound(new ErrorResponse
@@ -65,7 +65,7 @@ public class SystemsController : ControllerBase
     [HttpGet("{systemName}/planets")]
     public ActionResult<IEnumerable<PlanetDto>> GetPlanetsBySystemName(string systemName)
     {
-        var planets = _systemManagementService.GetPlanetsBySystemName(systemName);
+        var planets = _systemManager.GetPlanetsBySystemName(systemName);
         if (planets == null)
         {
             return NotFound(new ErrorResponse
@@ -86,7 +86,7 @@ public class SystemsController : ControllerBase
     [HttpGet("{systemName}/planets/{planetName}")]
     public ActionResult<PlanetDto> GetPlanetByName(string systemName, string planetName)
     {
-        var planet = _systemManagementService.GetPlanetByName(systemName, planetName);
+        var planet = _systemManager.GetPlanetByName(systemName, planetName);
         if (planet == null)
         {
             return NotFound(new ErrorResponse

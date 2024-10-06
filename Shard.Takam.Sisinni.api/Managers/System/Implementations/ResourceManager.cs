@@ -3,7 +3,7 @@ using Shard.Takam.Sisinni.Api.Models.Dtos;
 
 namespace Shard.Takam.Sisinni.Api.Managers.System.Implementations;
 
-public class ResourceManagementService : IResourceManagementService
+public class ResourceManager : IResourceManager
 {
     public void ConsumePlanetResource(BuildingDto building, PlanetDto planet, ref Dictionary<string, int> resourcesInventory)
     {

@@ -2,7 +2,7 @@
 
 namespace Shard.Takam.Sisinni.Api.Managers.System.Interfaces;
 
-public interface ICacheService
+public interface ICacheManager
 {
     IEnumerable<SystemDto> GetUniversFromCache();
     void UpdateUniversInCache(IEnumerable<SystemDto> updatedUnivers);

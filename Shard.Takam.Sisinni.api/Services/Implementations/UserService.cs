@@ -1,19 +1,21 @@
 ﻿using Shard.Takam.Sisinni.Api.Services.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 using System.Text.RegularExpressions;
-using Shard.Takam.Sisinni.Api.Services.Interfaces;
+using Shard.Takam.Sisinni.Api.Managers.System.Interfaces;
 
 namespace Shard.Takam.Sisinni.Api.Services.Implementations;
 
 public class UserService : IUserService
 {
     private readonly ISystemService _systemService;
+    private readonly ISystemManager _systemManager;
     private readonly List<UserDto> _users = new();
     private static readonly Regex UserIdValidationRegex = new(@"^[a-zA-Z0-9_-]+$", RegexOptions.Compiled);
 
-    public UserService(ISystemService systemService)
+    public UserService(ISystemService systemService, ISystemManager systemManager)
     {
         _systemService = systemService;
+        _systemManager = systemManager ?? throw new ArgumentNullException(nameof(systemManager));
     }
 
     
@@ -35,7 +37,7 @@ public class UserService : IUserService
     
     private SystemDto SelectRandomSystem()
     {
-        var allSystems = _systemService.GetUniversFromCache().ToList();
+        var allSystems = _systemManager.GetAllSystems().ToList();
 
         if (!allSystems.Any())
             throw new InvalidOperationException("No systems are available to assign to the user.");
