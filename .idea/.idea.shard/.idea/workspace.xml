@@ -11,7 +11,9 @@
   <component name="ChangeListManager">
     <list default="true" id="831d8d99-5af0-456e-9f1d-b60a8b68ae4c" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.shard/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.shard/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Building/Implementations/BuildingManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Building/Implementations/BuildingManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Unit/Implementations/TravelManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Unit/Implementations/TravelManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Unit/Implementations/UnitManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Unit/Implementations/UnitManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UnitDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UnitDto.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -416,19 +418,6 @@
           <option name="timeStamp" value="453" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/UserManager.cs</url>
-          <line>33</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Takam.Sisinni.api\Managers\User\Implementations\UserManager.cs" containingFunctionPresentation="Method 'GetUserById'">
-            <startOffsets>
-              <option value="1183" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1251" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="457" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.BuilderTests.cs</url>
           <line>74</line>
           <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.BuilderTests.cs" containingFunctionPresentation="Method 'AskingCurrentLocationsOfBuilderDoesNotReturnDetails'">
@@ -455,30 +444,69 @@
           <option name="timeStamp" value="463" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UnitDto.cs</url>
-          <line>41</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Takam.Sisinni.api\Models\Dtos\UnitDto.cs" containingFunctionPresentation="Method 'LandOnPlanet'">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.BuildingTests.cs</url>
+          <line>74</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.BuildingTests.cs" containingFunctionPresentation="Method 'BuildingMineThenWaiting4MinReturnsUnbuiltMine'">
             <startOffsets>
-              <option value="1557" />
+              <option value="2845" />
             </startOffsets>
             <endOffsets>
-              <option value="1584" />
+              <option value="2907" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="484" />
+          <option name="timeStamp" value="487" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.BuilderTests.cs</url>
+          <line>199</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.BuilderTests.cs" containingFunctionPresentation="Method 'BuildMineOn'">
+            <startOffsets>
+              <option value="6815" />
+            </startOffsets>
+            <endOffsets>
+              <option value="6907" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="495" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.BuildingTests.cs</url>
-          <line>123</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.BuildingTests.cs" containingFunctionPresentation="Method 'BuildingMineThenFakeMoveBuilderDoesNotCancelBuilding'">
+          <line>226</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.BuildingTests.cs" containingFunctionPresentation="Method 'BuildingMineThenWaiting6MinIncreaseResource'">
             <startOffsets>
-              <option value="4731" />
+              <option value="8931" />
             </startOffsets>
             <endOffsets>
-              <option value="4765" />
+              <option value="8992" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="485" />
+          <option name="timeStamp" value="497" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.GenericUnitTests.cs</url>
+          <line>125</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.GenericUnitTests.cs" containingFunctionPresentation="Method 'SendUnitToSpecificPlanet'">
+            <startOffsets>
+              <option value="4863" />
+            </startOffsets>
+            <endOffsets>
+              <option value="4904" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="498" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.BuilderTests.cs</url>
+          <line>201</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.BuilderTests.cs" containingFunctionPresentation="Method 'BuildMineOn'">
+            <startOffsets>
+              <option value="6917" />
+            </startOffsets>
+            <endOffsets>
+              <option value="7103" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="499" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

@@ -32,7 +32,11 @@ public class BuildingManager : IBuildingManager
         var building = user?.Buildings?.FirstOrDefault(b => b.Id == buildingId);
         if (building == null || unitManager.UnitIsMoving(user)) return null;
 
-        building.EstimatedBuildTime = null;
+        if (building.IsBuilt)
+        {
+            building.EstimatedBuildTime = null;
+        }
+        
         return building;
     }
 }

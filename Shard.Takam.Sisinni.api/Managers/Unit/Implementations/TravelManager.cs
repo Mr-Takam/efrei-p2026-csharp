@@ -45,7 +45,7 @@ public class TravelManager: ITravelManager
     {
         Task.Run(async () =>
         {
-            await Task.Delay(TimeSpan.FromMinutes(1));
+            Task.Delay(TimeSpan.FromMinutes(1));
             unit.ReachDestinationSystem();
         });
     }
