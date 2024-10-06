@@ -28,12 +28,12 @@ public class UnitManager : IUnitManager
         {
             return unit;
         }
-        if (timeUntilArrival <= TimeSpan.FromSeconds(2) && timeUntilArrival > TimeSpan.Zero)
+        if (timeUntilArrival <= TimeSpan.FromSeconds(2) && timeUntilArrival >= TimeSpan.Zero)
         {
-            await _clock.Delay(timeUntilArrival);  
+            await _clock.Delay(timeUntilArrival);
+            unit.LandOnPlanet();
         }
         
-        unit.LandOnPlanet();
         userManager.UpdateUserUnit(userId, unitId, unit);
         return unit;
     }
