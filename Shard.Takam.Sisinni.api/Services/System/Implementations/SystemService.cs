@@ -22,31 +22,6 @@ public class SystemService : ISystemService
         _cacheManager = cacheManager ?? throw new ArgumentNullException(nameof(cacheManager));
     }
 
-    public void ConsumePlanetResource(BuildingDto building, ref Dictionary<string, int> resourcesInventory)
-    {
-        var planet = _systemManager.GetPlanetByName(building.System, building.Planet);
-        if (planet != null)
-        {
-            _resourceManager.ConsumePlanetResource(building, planet, ref resourcesInventory);
-            UpdateUnivers(building, planet, resourcesInventory);
-        }
-    }
-
-    private void UpdateUnivers(BuildingDto building, PlanetDto planet, Dictionary<string, int> resourcesInventory)
-    {
-        var univers = _cacheManager.GetUniversFromCache().ToList();
-        var systemIndex = univers.FindIndex(s => s.Name == building.System);
-        var planetIndex = univers.ElementAt(systemIndex).Planets.ToList().FindIndex(p => p.Name == building.Planet);
-
-        var selectedPlanet = univers[systemIndex].Planets[planetIndex];
-        foreach (var resource in resourcesInventory)
-        {
-            if (selectedPlanet.ResourceQuantity.ContainsKey(resource.Key))
-                selectedPlanet.ResourceQuantity[resource.Key] -= resource.Value;
-        }
-
-        _cacheManager.UpdateUniversInCache(univers);
-    }
 }
 
 

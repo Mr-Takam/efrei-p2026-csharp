@@ -3,6 +3,7 @@ using Shard.Takam.Sisinni.Api.Services.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 using Microsoft.AspNetCore.Mvc;
 using Shard.Takam.Sisinni.Api.Services.Interfaces;
+using Shard.Takam.Sisinni.Api.Services.User.Interfaces;
 
 namespace Shard.Takam.Sisinni.Api.Controllers;
 

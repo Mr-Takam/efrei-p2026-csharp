@@ -5,7 +5,24 @@ namespace Shard.Takam.Sisinni.Api.Managers.System.Implementations;
 
 public class ResourceManager : IResourceManager
 {
-    public void ConsumePlanetResource(BuildingDto building, PlanetDto planet, ref Dictionary<string, int> resourcesInventory)
+    private readonly ISystemManager _systemManager;
+
+    public ResourceManager(ISystemManager systemManager)
+    {
+        _systemManager = systemManager ?? throw new ArgumentNullException(nameof(systemManager));
+    }
+    
+    public void ExtractResources(BuildingDto building, ref Dictionary<string, int> resourcesInventory)
+    {
+        var planet = _systemManager.GetPlanetByName(building.System, building.Planet);
+        if (planet != null)
+        {
+            ConsumePlanetResource(building, planet, ref resourcesInventory);
+            _systemManager.UpdateSystems(building, planet, resourcesInventory);
+        }
+    }
+    
+    private void ConsumePlanetResource(BuildingDto building, PlanetDto planet, ref Dictionary<string, int> resourcesInventory)
     {
         int elapsedTime = building.GetElapsedTime();
         

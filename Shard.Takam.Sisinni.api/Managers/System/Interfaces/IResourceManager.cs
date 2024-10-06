@@ -4,5 +4,5 @@ namespace Shard.Takam.Sisinni.Api.Managers.System.Interfaces;
 
 public interface IResourceManager
 {
-    void ConsumePlanetResource(BuildingDto building, PlanetDto planet, ref Dictionary<string, int> resourcesInventory);
+    void ExtractResources(BuildingDto building, ref Dictionary<string, int> resourcesInventory);
 }

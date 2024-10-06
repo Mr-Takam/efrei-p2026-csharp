@@ -42,7 +42,11 @@ public class UnitDto
         Planet = DestinationPlanet;
         DestinationPlanet = null;
     }
-    
+    public void ReachDestinationSystem()
+    {
+        System = DestinationSystem;
+        DestinationSystem = null;
+    }
     public void ChangeSystem(string newSystem)
     {
         if (string.IsNullOrEmpty(newSystem))
