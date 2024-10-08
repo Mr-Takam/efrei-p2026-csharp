@@ -12,6 +12,11 @@ public class UnitDto
                                                     */    
     public DateTime? estimatedTimeOfArrival { get; private set; }
 
+    public UnitDto()
+    {
+        Id = "2";
+        System = "test";
+    }
     
     public UnitDto(string id, string system, string type = "scout")
     {
@@ -24,17 +29,12 @@ public class UnitDto
     
     public void SetDestination(string? destinationSystem, string? destinationPlanet, DateTime? estimatedArrival)
     {
-        DestinationSystem = destinationSystem;
+        if (destinationSystem != null)
+        {
+            DestinationSystem = destinationSystem;
+        }
         DestinationPlanet = destinationPlanet;
         estimatedTimeOfArrival = estimatedArrival;
-    }
-    
-    public void EnterNewSystem()
-    {
-        if (DestinationSystem == null) throw new InvalidOperationException("No destination system set.");
-        
-        System = DestinationSystem;
-        DestinationSystem = null;
     }
     
     public void LandOnPlanet()
@@ -45,7 +45,6 @@ public class UnitDto
     public void ReachDestinationSystem()
     {
         System = DestinationSystem;
-        DestinationSystem = null;
     }
     public void ChangeSystem(string newSystem)
     {

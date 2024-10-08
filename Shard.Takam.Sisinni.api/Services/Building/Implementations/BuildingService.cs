@@ -13,20 +13,17 @@ public class BuildingService : IBuildingService
 {
     private readonly IUserService _userService;
     private readonly IUnitManager _unitService;
-    private readonly IClock _clock;
     private readonly IBuildingManager _buildingManager;
     private readonly IBuildingValidator _buildingValidator;
 
     public BuildingService(
         IUserService userService, 
         IUnitManager unitManager, 
-        IClock clock, 
         IBuildingManager buildingManager, 
         IBuildingValidator buildingValidator)
     {
         _userService = userService;
         _unitService = unitManager;
-        _clock = clock;
         _buildingManager = buildingManager;
         _buildingValidator = buildingValidator;
     }
@@ -36,7 +33,7 @@ public class BuildingService : IBuildingService
         var user = _userService.GetUserById(userId);
         if (user == null || !_buildingValidator.IsValid(request)) return null;
 
-        var building = _buildingManager.CreateBuilding(request, user, _clock);
+        var building = _buildingManager.CreateBuilding(request, user);
         user.AddBuilding(building);
 
         return building;

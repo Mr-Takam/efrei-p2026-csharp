@@ -41,5 +41,10 @@ public class BuildingDto
     {
         LastCollect = LastCollect.Value.AddMinutes(quantity);
     }
+
+    public void UpdateEstimateBuildTime()
+    {
+        EstimatedBuildTime = IsBuilt ? null : EstimatedBuildTime;
+    }
 }
 

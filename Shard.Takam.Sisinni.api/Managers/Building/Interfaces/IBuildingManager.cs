@@ -7,6 +7,6 @@ namespace Shard.Takam.Sisinni.Api.Managers.Building.Interfaces;
 
 public interface IBuildingManager
 {
-    BuildingDto? CreateBuilding(CreateBuildingRequest request, UserDto user, IClock clock);
+    BuildingDto? CreateBuilding(CreateBuildingRequest request, UserDto user);
     BuildingDto? GetBuilding(UserDto user, string buildingId, IUnitManager unitManager);
 }

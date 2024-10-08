@@ -6,4 +6,5 @@ public interface ITravelManager
 {
     DateTime CalculateEstimatedArrival(UnitDto unit, UnitDto newUnit);
     Task SimulateUnitMovement(UnitDto unit);
+    Task ManageUnitArrivalAsync(UnitDto unit);
 }

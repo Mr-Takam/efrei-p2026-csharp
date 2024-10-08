@@ -34,20 +34,34 @@ public class TravelManager: ITravelManager
         if (timeUntilArrival >= TimeSpan.FromMinutes(1))
         {
             await MoveToSystem(unit);
-
             if (timeUntilArrival == TimeSpan.FromMinutes(1)) return;
         }
 
         await EnterPlanet(unit);
     }
 
+    public async Task ManageUnitArrivalAsync(UnitDto unit)
+    {
+        var timeUntilArrival = unit.estimatedTimeOfArrival.Value - _clock.Now;
+
+        if (timeUntilArrival <= TimeSpan.FromSeconds(2) && timeUntilArrival > TimeSpan.Zero)
+        {
+                await _clock.Delay(timeUntilArrival);
+        }
+        
+        if (unit.DestinationPlanet != null && timeUntilArrival <= TimeSpan.Zero) {
+            unit.LandOnPlanet();
+        }
+    }
+    
     private async Task MoveToSystem(UnitDto unit)
     {
-        Task.Run(async () =>
+        await Task.Run(async () =>
         {
             Task.Delay(TimeSpan.FromMinutes(1));
             unit.ReachDestinationSystem();
         });
+        
     }
     private async Task EnterPlanet(UnitDto unit)
     {
@@ -60,11 +74,11 @@ public class TravelManager: ITravelManager
 
     private TimeSpan GetSystemChangeDuration(UnitDto unit, UnitDto newUnit)
     {
-        return unit.System != newUnit.DestinationSystem ? TimeSpan.FromMinutes(1) : TimeSpan.Zero;
+        return unit.System != newUnit.DestinationSystem && newUnit.DestinationSystem!=null ? TimeSpan.FromMinutes(1) : TimeSpan.Zero;
     }
     private TimeSpan GetPlanetEntryDuration(UnitDto unit, UnitDto newUnit)
     {
-        return unit.Planet != newUnit.DestinationPlanet ? TimeSpan.FromSeconds(15) : TimeSpan.Zero;
+        return unit.Planet != newUnit.DestinationPlanet && newUnit.DestinationPlanet != null ? TimeSpan.FromSeconds(15) : TimeSpan.Zero;
     }
 
     
