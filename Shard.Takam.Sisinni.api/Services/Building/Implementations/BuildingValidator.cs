@@ -5,12 +5,12 @@ namespace Shard.Takam.Sisinni.Api.Services.Building.Implementations;
 
 public class BuildingValidator : IBuildingValidator
 {
-    private readonly List<string> _validBuildingTypes = new() { "mine" };
+    private readonly List<string> _validBuildingTypes = new() { "mine", "starport" };
     private readonly List<string> _validResourceCategories = new() { "solid", "liquid", "gaseous" };
 
     public bool IsValid(CreateBuildingRequest request)
     {
-        return IsValidBuildingType(request.Type) && IsValidResourceCategory(request.ResourceCategory);
+        return IsValidBuildingType(request.Type) && IsValidResourceCategory(request);
     }
 
     private bool IsValidBuildingType(string type)
@@ -18,8 +18,11 @@ public class BuildingValidator : IBuildingValidator
         return _validBuildingTypes.Contains(type);
     }
 
-    private bool IsValidResourceCategory(string resourceCategory)
+    private bool IsValidResourceCategory(CreateBuildingRequest request)
     {
-        return _validResourceCategories.Contains(resourceCategory);
+        if (request.Type == "mine") {
+            return _validResourceCategories.Contains(request.ResourceCategory);
+        }
+        return true;
     }
 }
