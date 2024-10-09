@@ -1,4 +1,6 @@
-﻿namespace Shard.Takam.Sisinni.Api.Models.Dtos;
+﻿using Microsoft.VisualBasic.CompilerServices;
+
+namespace Shard.Takam.Sisinni.Api.Models.Dtos;
 
 public class UnitDto
 {
@@ -11,18 +13,16 @@ public class UnitDto
                                                     * "AskingCurrentLocationsOfBuilderDoesNotReturnDetails" - ligne 62 ???? et d'autre également
                                                     */    
     public DateTime? estimatedTimeOfArrival { get; private set; }
-
-    public UnitDto()
-    {
-        Id = "2";
-        System = "test";
-    }
+    public int Health { get; set; }
     
-    public UnitDto(string id, string system, string type = "scout")
+    
+    public UnitDto(string system, string planet = null, string type = "scout")
     {
-        Id = id;
+        Id = Guid.NewGuid().ToString();
         System = system ?? throw new ArgumentNullException(nameof(system));
+        Planet = planet;
         Type = string.IsNullOrEmpty(type) ? "scout" : type;
+        Health = 20;
     }
     
     public bool IsInTransit() => DestinationSystem != null;

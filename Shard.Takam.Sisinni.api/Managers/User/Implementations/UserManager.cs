@@ -3,6 +3,7 @@ using Shard.Takam.Sisinni.Api.Managers.User.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 using Shard.Takam.Sisinni.Api.Services.Interfaces;
 using Shard.Takam.Sisinni.Api.Services.User.Interfaces;
+using IResourceManager = Shard.Takam.Sisinni.Api.Managers.System.Interfaces.IResourceManager;
 
 namespace Shard.Takam.Sisinni.Api.Managers.User.Implementations;
 
@@ -45,6 +46,7 @@ public class UserManager : IUserManager
         var user = GetUserById(userId); 
         return user?.Units ?? Enumerable.Empty<UnitDto>();
     }
+    
     public  UnitDto? GetUnitOfUser(string userId, string unitId)
     {
         var user = GetUserById(userId); 
@@ -68,5 +70,11 @@ public class UserManager : IUserManager
     public void AddUser(UserDto user)
     {
         _users.Add(user);
+    }
+    
+    public void UpdateUser(UserDto updatedUser)
+    {
+        var index = _users.FindIndex(u => u.Id == updatedUser.Id);
+        _users[index] = updatedUser;
     }
 }

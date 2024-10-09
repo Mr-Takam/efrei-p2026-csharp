@@ -5,9 +5,10 @@ public class UserDto
     public string Id { get; private set; }
     public string Pseudo { get; private set; }
     public DateTime DateOfCreation { get; private set; }
+    public Dictionary<string, int>? resourcesQuantity { get; private set; }
+    
     private readonly List<UnitDto> _units = new();
     private readonly List<BuildingDto> _buildings = new();
-    public Dictionary<string, int>? resourcesQuantity { get; private set; }
     
     public IReadOnlyList<UnitDto> Units => _units.AsReadOnly();
     public IReadOnlyList<BuildingDto> Buildings => _buildings.AsReadOnly();
@@ -44,10 +45,11 @@ public class UserDto
          
          _units.Clear(); 
          
-         _units.Add(new UnitDto(Guid.NewGuid().ToString(), system.Name)); 
-         _units.Add(new UnitDto(Guid.NewGuid().ToString(), system.Name, "builder"));
+         _units.Add(new UnitDto(system.Name)); 
+         _units.Add(new UnitDto(system.Name, null, "builder"));
      }   
     
+    public List<BuildingDto> AvailableBuilding() => Buildings.Where(b => b.IsBuilt).ToList();
     public void AddBuilding(BuildingDto building)
     {
         if (building == null)
@@ -69,9 +71,6 @@ public class UserDto
             throw new InvalidOperationException($"No building with ID '{buildingId}' found.");
         }
     }
-
-    
-    public List<BuildingDto> AvailableBuilding() => Buildings.Where(b => b.IsBuilt).ToList();
     
     
     public void CollectResources(Dictionary<string, int> resourcesInventory)
@@ -88,6 +87,24 @@ public class UserDto
             }
         }
     }
+    
+    public int GetResourceQuantity(string resourceType)
+    {
+        if (resourcesQuantity.ContainsKey(resourceType)) return resourcesQuantity[resourceType];
+        
+        throw new InvalidOperationException($"Resource {resourceType} does not exist.");
+    }
 
+    public void DeductResource(string resourceType, int amount)
+    {
+        if (!resourcesQuantity.ContainsKey(resourceType))
+            throw new InvalidOperationException($"Resource {resourceType} does not exist.");
+        
+        if (resourcesQuantity[resourceType] < amount)
+            throw new InvalidOperationException($"Not enough {resourceType} resources available.");
+        
+
+        resourcesQuantity[resourceType] -= amount;
+    }
 }
 

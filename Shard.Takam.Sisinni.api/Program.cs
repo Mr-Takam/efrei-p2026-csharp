@@ -15,6 +15,7 @@ using Shard.Takam.Sisinni.Api.Services.Unit.Implementations;
 using Shard.Takam.Sisinni.Api.Services.Unit.Interfaces;
 using Shard.Takam.Sisinni.Api.Services.User.Implementations;
 using Shard.Takam.Sisinni.Api.Services.User.Interfaces;
+using IResourceManager = Shard.Takam.Sisinni.Api.Managers.System.Interfaces.IResourceManager;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,9 +40,11 @@ builder.Services.AddSingleton<ISystemManager, SystemManager>();
 builder.Services.AddSingleton<IResourceManager, ResourceManager>();
 builder.Services.AddSingleton<ICacheManager, CacheManager>();
 builder.Services.AddSingleton<IBuildingManager, BuildingManager>();
+builder.Services.AddSingleton<IStarportManager, StarportManager>();
 builder.Services.AddSingleton<IUnitManager, UnitManager>();
 builder.Services.AddSingleton<ITravelManager, TravelManager>();
 builder.Services.AddSingleton<IUserManager, UserManager>();
+builder.Services.AddSingleton<IUserResourceManager, UserResourceManager>();
 
 // Registering validator
 builder.Services.AddSingleton<IUserValidator, UserValidator>();

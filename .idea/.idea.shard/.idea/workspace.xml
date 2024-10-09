@@ -10,9 +10,25 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="831d8d99-5af0-456e-9f1d-b60a8b68ae4c" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Building/Implementations/StarportManager.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Building/Interfaces/IStarportManager.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/UserResourceManager.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Interfaces/IUserResourceManager.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Request/CreateUnitRequest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.shard/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.shard/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/BuildingsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/BuildingsController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Building/Implementations/BuildingManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Building/Implementations/BuildingManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Building/Interfaces/IBuildingManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Building/Interfaces/IBuildingManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/UserManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/UserManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Interfaces/IUserManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Interfaces/IUserManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UnitDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UnitDto.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UserDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UserDto.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Request/CreateBuildingRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Request/CreateBuildingRequest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Building/Implementations/BuildingService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Building/Implementations/BuildingService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Building/Implementations/BuildingValidator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Building/Implementations/BuildingValidator.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Building/Interfaces/IBuildingService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Building/Interfaces/IBuildingService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Building/Interfaces/IBuildingValidator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Building/Interfaces/IBuildingValidator.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -124,7 +140,7 @@
     "964f04af-3172-43c1-a3c6-582435d83979.executor": "Debug",
     "9a37ab5f-fe1a-4a18-8b9f-3ad21ec17907.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "XThreadsFramesViewSplitterKey": "0.28368795",
+    "XThreadsFramesViewSplitterKey": "0.91549295",
     "a8883fe1-5a67-4d36-bb72-bea3d2f124a5.executor": "Debug",
     "aaac257a-9c65-46c4-b5dc-d3159342ba1f.executor": "Debug",
     "b292debf-2442-4fbd-a2b0-c14c37a21984.executor": "Debug",
@@ -317,58 +333,6 @@
           <option name="timeStamp" value="430" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Building/Implementations/BuildingService.cs</url>
-          <line>32</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Takam.Sisinni.api\Services\Building\Implementations\BuildingService.cs" containingFunctionPresentation="Method 'CreateBuildingAsync'">
-            <startOffsets>
-              <option value="1208" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1252" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="541" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Building/Implementations/BuildingManager.cs</url>
-          <line>21</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Takam.Sisinni.api\Managers\Building\Implementations\BuildingManager.cs" containingFunctionPresentation="Method 'CreateBuilding'">
-            <startOffsets>
-              <option value="746" />
-            </startOffsets>
-            <endOffsets>
-              <option value="841" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="543" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/BuildingsController.cs</url>
-          <line>26</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Takam.Sisinni.api\Controllers\BuildingsController.cs" containingFunctionPresentation="Method 'CreateBuilding'">
-            <startOffsets>
-              <option value="894" />
-            </startOffsets>
-            <endOffsets>
-              <option value="969" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="544" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.BuilderTests.cs</url>
-          <line>210</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.BuilderTests.cs" containingFunctionPresentation="Method 'BuildStarport'">
-            <startOffsets>
-              <option value="6969" />
-            </startOffsets>
-            <endOffsets>
-              <option value="7025" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="545" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.BuilderTests.cs</url>
           <line>351</line>
           <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.BuilderTests.cs" containingFunctionPresentation="Method 'CanBuildStarportOnPlanet'">
@@ -380,6 +344,32 @@
             </endOffsets>
           </properties>
           <option name="timeStamp" value="546" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.StarportTests.cs</url>
+          <line>192</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.StarportTests.cs" containingFunctionPresentation="Method 'QueuingScoutIfNotEnoughResourcesReturns400'">
+            <startOffsets>
+              <option value="6655" />
+            </startOffsets>
+            <endOffsets>
+              <option value="6830" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="554" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.UserTests.cs</url>
+          <line>223</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.UserTests.cs" containingFunctionPresentation="Method 'ChangeUserResources'">
+            <startOffsets>
+              <option value="7998" />
+            </startOffsets>
+            <endOffsets>
+              <option value="8032" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="555" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

@@ -1,9 +1,7 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Shard.Takam.Sisinni.Api.Models;
+﻿using Microsoft.AspNetCore.Mvc;
+using Shard.Takam.Sisinni.Api.Models.Request;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 using Shard.Takam.Sisinni.Api.Services.Building.Interfaces;
-using Shard.Takam.Sisinni.Api.Services.Interfaces;
 using Shard.Takam.Sisinni.Api.Services.User.Interfaces;
 
 namespace Shard.Takam.Sisinni.Api.Controllers;
@@ -60,5 +58,19 @@ public class BuildingsController : ControllerBase
         }
 
         return building;
+    }
+    
+    [HttpPost("{starportId}/queue")]
+    public async Task<ActionResult<UnitDto>> AddUnitToQueue(string userId, string starportId, [FromBody] CreateUnitRequest request)
+    {
+        var starport = await _buildingService.GetBuildingByIdAsync(userId, starportId);
+        
+        if (starport == null) return NotFound();
+        
+        if (starport.IsBuilt == false || starport.Type != "starport") return BadRequest(new { message = "Starport not found or invalid type." });
+        
+        var addedUnit = _buildingService.AddUnitToQueue(userId, starport, request.Type);
+
+        return addedUnit;
     }
 }

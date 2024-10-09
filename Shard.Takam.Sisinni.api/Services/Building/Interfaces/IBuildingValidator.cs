@@ -1,4 +1,4 @@
-﻿using Shard.Takam.Sisinni.Api.Models;
+﻿using Shard.Takam.Sisinni.Api.Models.Request;
 
 namespace Shard.Takam.Sisinni.Api.Services.Building.Interfaces;
 

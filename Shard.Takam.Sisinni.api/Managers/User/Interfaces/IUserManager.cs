@@ -12,4 +12,5 @@ public interface IUserManager
     IEnumerable<UnitDto> GetUnitsOfUser(string userId);
     bool UpdateUserUnit(string userId, string unitId, UnitDto updatedUnit);
     void AddUser(UserDto user);
+    void UpdateUser(UserDto updatedUser);
 }

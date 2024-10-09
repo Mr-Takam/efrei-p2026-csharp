@@ -1,4 +1,4 @@
-﻿namespace Shard.Takam.Sisinni.Api.Models;
+﻿namespace Shard.Takam.Sisinni.Api.Models.Request;
 
 public class CreateBuildingRequest
 {
