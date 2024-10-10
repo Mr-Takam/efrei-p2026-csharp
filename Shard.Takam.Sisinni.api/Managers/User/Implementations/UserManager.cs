@@ -68,12 +68,14 @@ public class UserManager : IUserManager
         return true;
     }
 
-    public UserDto HandleUser(UserDto user)
+    public UserDto HandleUser(UserDto user, bool isAdmin)
     {
         var existingUser = _users.FirstOrDefault(u => u.Id == user.Id);
-        if (existingUser != null)
-        {
-            existingUser.ResourcesQuantity = user.ResourcesQuantity;
+        
+        if (existingUser != null) {
+            if (isAdmin) {
+                existingUser.ResourcesQuantity = user.ResourcesQuantity;
+            }
             return existingUser;
         }
         

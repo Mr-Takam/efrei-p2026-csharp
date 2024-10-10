@@ -5,7 +5,7 @@ namespace Shard.Takam.Sisinni.Api.Services.User.Interfaces;
 
 public interface IUserService
 {
-    UserDto? CreateUser(CreateUserRequest request);
+    UserDto? CreateUser(CreateUserRequest request, bool isAdmin);
     UserDto? GetUserById(string userId);
     UnitDto? GetUnitOfUser(string userId, string unitId);
     IEnumerable<UnitDto> GetUnitsOfUser(string userId);

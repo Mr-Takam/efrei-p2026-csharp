@@ -5,7 +5,7 @@ namespace Shard.Takam.Sisinni.Api.Models.Dtos;
 
 public class UnitDto
 {
-    public string Id { get; private set; }
+    public string Id { get; private set; } = Guid.NewGuid().ToString();
     public string Type { get; private set; } = "scout";
     public string System { get; set; }
     public string? Planet { get; private set; }
@@ -19,11 +19,19 @@ public class UnitDto
     
     public UnitDto(string system, string planet = null, string type = "scout")
     {
-        Id = Guid.NewGuid().ToString();
+        Id = string.IsNullOrEmpty(Id) ? Guid.NewGuid().ToString() : Id;
         System = system ?? throw new ArgumentNullException(nameof(system));
         Planet = planet;
         Type = string.IsNullOrEmpty(type) ? "scout" : type;
         Health = 20;
+    }
+    
+    public UnitDto(CreateUnitRequest unitRequest)
+        : this(unitRequest.System, unitRequest.Planet, unitRequest.Type) 
+    {
+        Id = string.IsNullOrEmpty(unitRequest.Id) ? Guid.NewGuid().ToString() : unitRequest.Id;
+        DestinationPlanet = unitRequest.DestinationPlanet ?? Planet;
+        DestinationSystem = unitRequest.DestinationSystem ?? System;
     }
     
     public bool IsInTransit() => DestinationSystem != null;

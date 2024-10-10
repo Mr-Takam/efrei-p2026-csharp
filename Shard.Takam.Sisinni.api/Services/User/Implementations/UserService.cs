@@ -17,7 +17,7 @@ public class UserService : IUserService
         _userManager = userManager;
     }
 
-    public UserDto? CreateUser(CreateUserRequest request)
+    public UserDto? CreateUser(CreateUserRequest request, bool isAdmin)
     {
         var userDto = _userManager.HandleRequest(request);
         
@@ -26,7 +26,7 @@ public class UserService : IUserService
         var randomSystem = _systemManager.SelectRandomSystem();
         userDto.InitializeUnits(randomSystem);
 
-        var user = _userManager.HandleUser(userDto);
+        var user = _userManager.HandleUser(userDto, isAdmin);
         return user;
     }
 

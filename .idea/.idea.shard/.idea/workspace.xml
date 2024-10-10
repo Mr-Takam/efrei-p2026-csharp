@@ -10,19 +10,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="831d8d99-5af0-456e-9f1d-b60a8b68ae4c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/BasicAuthentificationhandler.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Request/CreateUserRequest.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Request/CreateUnitRequest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.shard/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.shard/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/BuildingsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/BuildingsController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/UnitsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/UnitsController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/UsersController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/UsersController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/BasicAuthentificationhandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/BasicAuthentificationhandler.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/UserManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/UserManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Interfaces/IUserManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Interfaces/IUserManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/BuildingDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/BuildingDto.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UnitDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UnitDto.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UserDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UserDto.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Request/CreateUnitRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Request/CreateUnitQueueRequest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Program.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/User/Implementations/UserService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/User/Implementations/UserService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/User/Interfaces/IUserService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/User/Interfaces/IUserService.cs" afterDir="false" />
     </list>
@@ -119,6 +114,7 @@
     "1ebe2c49-56c3-46c2-b9fd-3774a86b78a8.executor": "Debug",
     "250bdb54-df6f-42a8-986b-ce320d0d54fc.executor": "Debug",
     "2d6cf67f-708d-403d-9bab-721460530056.executor": "Debug",
+    "33393300-bd1f-4e9b-8c06-29400492f286.executor": "Debug",
     "44886857-8f52-489e-a9ae-d18f3d4dd831.executor": "Debug",
     "44a6731d-a0fd-4d5a-a67e-754ad3b5c7df.executor": "Debug",
     "482e24e9-8c2b-468f-9e63-d76a0691a961.executor": "Debug",
@@ -283,7 +279,7 @@
       <workItem from="1727643457033" duration="436000" />
       <workItem from="1728063952603" duration="7706000" />
       <workItem from="1728546872898" duration="124000" />
-      <workItem from="1728547017689" duration="21615000" />
+      <workItem from="1728547017689" duration="27931000" />
     </task>
     <servers />
   </component>
@@ -353,19 +349,6 @@
           <option name="timeStamp" value="580" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/UnitsController.cs</url>
-          <line>56</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Takam.Sisinni.api\Controllers\UnitsController.cs" containingFunctionPresentation="Method 'UpdateUnitLocationAsync'">
-            <startOffsets>
-              <option value="1766" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1848" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="590" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.GenericUnitTests.cs</url>
           <line>56</line>
           <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.GenericUnitTests.cs" containingFunctionPresentation="Method 'PutNonExistingUnitAsUnauthenticated'">
@@ -377,19 +360,6 @@
             </endOffsets>
           </properties>
           <option name="timeStamp" value="591" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.GenericUnitTests.cs</url>
-          <line>79</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.GenericUnitTests.cs" containingFunctionPresentation="Method 'PutNonExistingUnitAsAdministrator'">
-            <startOffsets>
-              <option value="2892" />
-            </startOffsets>
-            <endOffsets>
-              <option value="3204" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="592" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Unit/Implementations/UnitManager.cs</url>
@@ -405,49 +375,63 @@
           <option name="timeStamp" value="593" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/UserManager.cs</url>
-          <line>52</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Takam.Sisinni.api\Managers\User\Implementations\UserManager.cs" containingFunctionPresentation="Method 'GetUnitOfUser'">
-            <startOffsets>
-              <option value="1704" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1735" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="594" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/UnitsController.cs</url>
-          <line>47</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Takam.Sisinni.api\Controllers\UnitsController.cs" containingFunctionPresentation="Method 'UpdateUnitLocationAsync'">
-            <startOffsets>
-              <option value="1491" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1528" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="595" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.GenericUnitTests.cs</url>
-          <line>87</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.GenericUnitTests.cs" containingFunctionPresentation="Method 'PutNonExistingUnitAsAdministrator'">
+          <line>141</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.GenericUnitTests.cs" containingFunctionPresentation="Method 'MoveUnitToPlanet'">
             <startOffsets>
-              <option value="3213" />
+              <option value="5250" />
             </startOffsets>
             <endOffsets>
-              <option value="3284" />
+              <option value="5319" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="596" />
+          <option name="timeStamp" value="599" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.UserTests.cs</url>
+          <line>198</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.UserTests.cs" containingFunctionPresentation="Method 'IgnoreResourcesUpdateIfNotAdmin'">
+            <startOffsets>
+              <option value="6922" />
+            </startOffsets>
+            <endOffsets>
+              <option value="6956" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="600" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>245</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'BomberVsBomber_KillsEachOtherAfter60Sec'">
+            <startOffsets>
+              <option value="8296" />
+            </startOffsets>
+            <endOffsets>
+              <option value="8353" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="602" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>363</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'RefreshUnit'">
+            <startOffsets>
+              <option value="12702" />
+            </startOffsets>
+            <endOffsets>
+              <option value="12755" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="603" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
     <pin-to-top-manager>
       <pinned-members>
         <PinnedItemInfo parentTag="Type#Shard.Takam.Sisinni.Api.Models.Dtos.UnitLocationDto" memberName="System" />
+        <PinnedItemInfo parentTag="Type#Microsoft.AspNetCore.Mvc.ControllerBase" memberName="Request" />
       </pinned-members>
     </pin-to-top-manager>
     <watches-manager>

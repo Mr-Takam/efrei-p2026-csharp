@@ -37,7 +37,7 @@ public class BasicAuthenticationHandler : AuthenticationHandler<AuthenticationSc
                 var claims = new[] {
                     new Claim(ClaimTypes.NameIdentifier, username),
                     new Claim(ClaimTypes.Name, username),
-                    new Claim(ClaimTypes.Role, "Admin") // Assign Admin role
+                    new Claim(ClaimTypes.Role, "Admin") 
                 };
                 var identity = new ClaimsIdentity(claims, Scheme.Name);
                 var principal = new ClaimsPrincipal(identity);
@@ -45,23 +45,8 @@ public class BasicAuthenticationHandler : AuthenticationHandler<AuthenticationSc
 
                 return Task.FromResult(AuthenticateResult.Success(ticket));
             }
-            else if (username == "user" && password == "password") // Example non-admin user
-            {
-                var claims = new[] {
-                    new Claim(ClaimTypes.NameIdentifier, username),
-                    new Claim(ClaimTypes.Name, username),
-                    new Claim(ClaimTypes.Role, "User") // Assign User role
-                };
-                var identity = new ClaimsIdentity(claims, Scheme.Name);
-                var principal = new ClaimsPrincipal(identity);
-                var ticket = new AuthenticationTicket(principal, Scheme.Name);
-
-                return Task.FromResult(AuthenticateResult.Success(ticket));
-            }
-            else
-            {
-                return Task.FromResult(AuthenticateResult.Fail("Invalid Username or Password"));
-            }
+            
+            return Task.FromResult(AuthenticateResult.Fail("Invalid Username or Password"));
         }
         catch
         {

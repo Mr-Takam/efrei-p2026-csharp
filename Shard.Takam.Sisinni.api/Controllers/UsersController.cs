@@ -23,11 +23,13 @@ public class UsersController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> CreateUser(string id, [FromBody] CreateUserRequest request)
     {
+        var isAdmin = User.IsInRole("Admin");
+        
         if (id != request.Id) {
             return BadRequest("Inconsistent user ID.");
         }
 
-        var user = _userService.CreateUser(request);
+        var user = _userService.CreateUser(request, isAdmin);
 
         if (user == null) {
             return BadRequest("Invalid user ID or user already exists.");
