@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualBasic.CompilerServices;
+using Shard.Takam.Sisinni.Api.Models.Request;
 
 namespace Shard.Takam.Sisinni.Api.Models.Dtos;
 

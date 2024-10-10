@@ -1,5 +1,6 @@
 ﻿using Shard.Takam.Sisinni.Api.Managers.System.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
+using Shard.Takam.Sisinni.Api.Models.Request;
 using Shard.Takam.Sisinni.Api.Services.Interfaces;
 
 namespace Shard.Takam.Sisinni.Api.Managers.User.Interfaces;
@@ -11,6 +12,7 @@ public interface IUserManager
     UnitDto? GetUnitOfUser(string userId, string unitId);
     IEnumerable<UnitDto> GetUnitsOfUser(string userId);
     bool UpdateUserUnit(string userId, string unitId, UnitDto updatedUnit);
-    void AddUser(UserDto user);
+    UserDto HandleUser(UserDto user);
     void UpdateUser(UserDto updatedUser);
+    UserDto HandleRequest(CreateUserRequest request);
 }

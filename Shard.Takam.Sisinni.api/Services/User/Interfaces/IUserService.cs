@@ -1,9 +1,11 @@
 ﻿using Shard.Takam.Sisinni.Api.Models.Dtos;
+using Shard.Takam.Sisinni.Api.Models.Request;
+
 namespace Shard.Takam.Sisinni.Api.Services.User.Interfaces;
 
 public interface IUserService
 {
-    UserDto? CreateUser(UserDto userDto);
+    UserDto? CreateUser(CreateUserRequest request);
     UserDto? GetUserById(string userId);
     UnitDto? GetUnitOfUser(string userId, string unitId);
     IEnumerable<UnitDto> GetUnitsOfUser(string userId);

@@ -1,6 +1,7 @@
 ﻿using Shard.Takam.Sisinni.Api.Managers.System.Interfaces;
 using Shard.Takam.Sisinni.Api.Managers.User.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
+using Shard.Takam.Sisinni.Api.Models.Request;
 using Shard.Takam.Sisinni.Api.Services.Interfaces;
 using Shard.Takam.Sisinni.Api.Services.User.Interfaces;
 using IResourceManager = Shard.Takam.Sisinni.Api.Managers.System.Interfaces.IResourceManager;
@@ -21,7 +22,7 @@ public class UserManager : IUserManager
 
     public bool IsValidUser(UserDto user)
     {
-        return _userValidator.IsValidUserId(user.Id) && !_userValidator.IsUserExisting(user.Id, _users);
+        return _userValidator.IsValidUserId(user.Id);
     }
 
     public UserDto? GetUserById(string userId)
@@ -67,14 +68,32 @@ public class UserManager : IUserManager
         return true;
     }
 
-    public void AddUser(UserDto user)
+    public UserDto HandleUser(UserDto user)
+    {
+        var existingUser = _users.FirstOrDefault(u => u.Id == user.Id);
+        if (existingUser != null)
+        {
+            existingUser.ResourcesQuantity = user.ResourcesQuantity;
+            return existingUser;
+        }
+        
+        AddUser(user);
+        return user;
+    }
+
+    private void AddUser(UserDto user)
     {
         _users.Add(user);
     }
-    
     public void UpdateUser(UserDto updatedUser)
     {
         var index = _users.FindIndex(u => u.Id == updatedUser.Id);
         _users[index] = updatedUser;
+    }
+
+    public UserDto HandleRequest(CreateUserRequest request)
+    {
+        if (request.ResourcesQuantity == null) return new UserDto(request.Id, request.Pseudo);
+        return new UserDto(request.Id, request.Pseudo, request.ResourcesQuantity);
     }
 }

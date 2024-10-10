@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication;
 using Shard.Shared.Core;
 using Shard.Takam.Sisinni.Api.Managers.Building.Implementations;
 using Shard.Takam.Sisinni.Api.Managers.Building.Interfaces;
@@ -16,6 +17,7 @@ using Shard.Takam.Sisinni.Api.Services.Unit.Interfaces;
 using Shard.Takam.Sisinni.Api.Services.User.Implementations;
 using Shard.Takam.Sisinni.Api.Services.User.Interfaces;
 using IResourceManager = Shard.Takam.Sisinni.Api.Managers.System.Interfaces.IResourceManager;
+using SystemClock = Shard.Shared.Core.SystemClock;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +25,19 @@ var builder = WebApplication.CreateBuilder(args);
 var configuration = new ConfigurationManager();
 builder.Services.Configure<MapGeneratorOptions>(configuration.GetSection("shard:MapGenerator")); //revoir...
 builder.Services.AddMemoryCache();
+
+// Add Authentication for Basic Auth
+builder.Services.AddAuthentication("BasicAuthentication")
+    .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>("BasicAuthentication", null);
+
+// Add Authorization policies
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminPolicy", policy =>
+        policy.RequireAuthenticatedUser().RequireRole("Admin"));
+    options.AddPolicy("UserPolicy", policy =>
+        policy.RequireRole("User"));  // Policy for regular users
+});
 
 // Registering Shared Entity
 builder.Services.AddSingleton<MapGenerator>();
@@ -57,10 +72,9 @@ builder.Services.AddControllers();
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-
 builder.Services.AddSwaggerGen();
-var app = builder.Build();
 
+var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
@@ -69,8 +83,9 @@ if (app.Environment.IsDevelopment())
 }
 
 
+// Enable authentication and authorization
 app.UseHttpsRedirection();
-
+app.UseAuthentication(); //Added
 app.UseAuthorization();
 
 app.MapControllers();

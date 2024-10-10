@@ -61,16 +61,22 @@ public class BuildingsController : ControllerBase
     }
     
     [HttpPost("{starportId}/queue")]
-    public async Task<ActionResult<UnitDto>> AddUnitToQueue(string userId, string starportId, [FromBody] CreateUnitRequest request)
+    public async Task<ActionResult<UnitDto>> AddUnitToQueue(string userId, string starportId, [FromBody] CreateUnitQueueRequest queueRequest)
     {
         var starport = await _buildingService.GetBuildingByIdAsync(userId, starportId);
         
         if (starport == null) return NotFound();
         
         if (starport.IsBuilt == false || starport.Type != "starport") return BadRequest(new { message = "Starport not found or invalid type." });
-        
-        var addedUnit = _buildingService.AddUnitToQueue(userId, starport, request.Type);
-
-        return addedUnit;
+      
+        try
+        {
+            var addedUnit = _buildingService.AddUnitToQueue(userId, starport, queueRequest.Type);
+            return addedUnit;  
+        }
+        catch (InvalidOperationException ex) 
+        {
+            return BadRequest(new { message = "Not enough iron to create the unit." });
+        }
     }
 }

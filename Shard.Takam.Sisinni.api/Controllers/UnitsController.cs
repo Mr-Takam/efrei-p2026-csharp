@@ -1,4 +1,5 @@
-﻿using Shard.Takam.Sisinni.Api.Services.User.Interfaces;
+﻿using Microsoft.AspNetCore.Authorization;
+using Shard.Takam.Sisinni.Api.Services.User.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 using Microsoft.AspNetCore.Mvc;
 using Shard.Takam.Sisinni.Api.Services.Unit.Interfaces;
@@ -41,17 +42,21 @@ public class UnitsController : ControllerBase
     }
 
     [HttpPut("Units/{unitId}")]
+    //[Authorize(Policy = "AdminPolicy")]
     public async Task<ActionResult<UnitDto>> UpdateUnitLocationAsync(string userId, string unitId, [FromBody] UnitDto newUnit)
     {
-        if (newUnit == null || string.IsNullOrEmpty(newUnit.System))
-        {
+        var isAdmin = User.IsInRole("Admin");
+        if (newUnit == null || string.IsNullOrEmpty(newUnit.System)) {
             return BadRequest(new { message = "System must be provided." });
         }
 
+        if (isAdmin) {
+            return newUnit;
+        }
+        
         var updated = await _unitService.UpdateUnitLocationAsync(userId, unitId, newUnit);
-        if (!updated)
-        {
-            return BadRequest(new { message = "Invalid unit or location." });
+        if (!updated) {
+            return Unauthorized();
         }
 
         var updatedUnit = _userService.GetUnitOfUser(userId, unitId);

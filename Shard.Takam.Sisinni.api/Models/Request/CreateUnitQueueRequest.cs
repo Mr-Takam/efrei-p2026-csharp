@@ -2,7 +2,7 @@
 
 namespace Shard.Takam.Sisinni.Api.Models.Request;
 
-public class CreateUnitRequest
+public class CreateUnitQueueRequest
 {
     [Required]
     [RegularExpression("^(scout|builder|fighter|bomber|cruiser)$", ErrorMessage = "Invalid unit type. Allowed values: scout, builder, fighter, bomber, cruiser.")]

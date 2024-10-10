@@ -1,6 +1,7 @@
 ﻿using Shard.Takam.Sisinni.Api.Managers.System.Interfaces;
 using Shard.Takam.Sisinni.Api.Managers.User.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
+using Shard.Takam.Sisinni.Api.Models.Request;
 using IUserService = Shard.Takam.Sisinni.Api.Services.User.Interfaces.IUserService;
 
 namespace Shard.Takam.Sisinni.Api.Services.User.Implementations;
@@ -16,15 +17,17 @@ public class UserService : IUserService
         _userManager = userManager;
     }
 
-    public UserDto? CreateUser(UserDto userDto)
+    public UserDto? CreateUser(CreateUserRequest request)
     {
+        var userDto = _userManager.HandleRequest(request);
+        
         if (!_userManager.IsValidUser(userDto)) return null;
 
         var randomSystem = _systemManager.SelectRandomSystem();
         userDto.InitializeUnits(randomSystem);
 
-        _userManager.AddUser(userDto);
-        return userDto;
+        var user = _userManager.HandleUser(userDto);
+        return user;
     }
 
     public UserDto? GetUserById(string userId)

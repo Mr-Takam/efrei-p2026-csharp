@@ -5,7 +5,7 @@ public class UserDto
     public string Id { get; private set; }
     public string Pseudo { get; private set; }
     public DateTime DateOfCreation { get; private set; }
-    public Dictionary<string, int>? resourcesQuantity { get; private set; }
+    public Dictionary<string, int>? ResourcesQuantity { get; set; }
     
     private readonly List<UnitDto> _units = new();
     private readonly List<BuildingDto> _buildings = new();
@@ -14,7 +14,7 @@ public class UserDto
     public IReadOnlyList<BuildingDto> Buildings => _buildings.AsReadOnly();
 
     
-    public UserDto(string id, string pseudo)
+    public UserDto(string id = "defaultId", string pseudo = "defaultPseudo", Dictionary<string, int>? resourcesQuantity = null)
     {
         if (string.IsNullOrEmpty(id))
             throw new ArgumentException("ID cannot be null or empty", nameof(id));
@@ -25,7 +25,9 @@ public class UserDto
         Id = id;
         Pseudo = pseudo;
         DateOfCreation = DateTime.UtcNow;
-        resourcesQuantity = new Dictionary<string, int>
+
+        // Utilisation des ressources par défaut si resourcesQuantity est null
+        ResourcesQuantity = resourcesQuantity ?? new Dictionary<string, int>
         {
             { "carbon", 20 },
             { "iron", 10 },
@@ -36,7 +38,6 @@ public class UserDto
             { "oxygen", 50 }
         };
     }
-    
     
     public void InitializeUnits(SystemDto system)
      {
@@ -58,18 +59,8 @@ public class UserDto
     }
     public void RemoveBuildingById(string buildingId)
     {
-        if (string.IsNullOrEmpty(buildingId))
-            throw new ArgumentException("Building ID cannot be null or empty", nameof(buildingId));
-    
         var buildingToRemove = _buildings.FirstOrDefault(b => b.Id == buildingId);
-        if (buildingToRemove != null)
-        {
-            _buildings.Remove(buildingToRemove);
-        }
-        else
-        {
-            throw new InvalidOperationException($"No building with ID '{buildingId}' found.");
-        }
+        _buildings.Remove(buildingToRemove);
     }
     
     
@@ -77,34 +68,32 @@ public class UserDto
     {
         foreach (var resource in resourcesInventory)
         {
-            if (resourcesQuantity.ContainsKey(resource.Key))
+            if (ResourcesQuantity.ContainsKey(resource.Key))
             {
-                resourcesQuantity[resource.Key] += resource.Value;
+                ResourcesQuantity[resource.Key] += resource.Value;
             }
             else
             {
-                resourcesQuantity[resource.Key] = resource.Value;
+                ResourcesQuantity[resource.Key] = resource.Value;
             }
         }
     }
-    
     public int GetResourceQuantity(string resourceType)
     {
-        if (resourcesQuantity.ContainsKey(resourceType)) return resourcesQuantity[resourceType];
+        if (ResourcesQuantity.ContainsKey(resourceType)) return ResourcesQuantity[resourceType];
         
         throw new InvalidOperationException($"Resource {resourceType} does not exist.");
     }
-
     public void DeductResource(string resourceType, int amount)
     {
-        if (!resourcesQuantity.ContainsKey(resourceType))
+        if (!ResourcesQuantity.ContainsKey(resourceType))
             throw new InvalidOperationException($"Resource {resourceType} does not exist.");
         
-        if (resourcesQuantity[resourceType] < amount)
+        if (ResourcesQuantity[resourceType] < amount)
             throw new InvalidOperationException($"Not enough {resourceType} resources available.");
         
 
-        resourcesQuantity[resourceType] -= amount;
+        ResourcesQuantity[resourceType] -= amount;
     }
 }
 

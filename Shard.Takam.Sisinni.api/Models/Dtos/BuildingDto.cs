@@ -17,7 +17,7 @@ public class BuildingDto
     public bool IsBuilt => EstimatedBuildTime == null || EstimatedBuildTime <= _clock.Now;
 
     [JsonIgnore]
-    public DateTime? LastCollect { get; set; }
+    private DateTime? LastCollect { get; set; }
     
 
     public BuildingDto(string id, string type, string resourceCategory, string system, string planet, DateTime estimatedBuildTime, IClock clock)
