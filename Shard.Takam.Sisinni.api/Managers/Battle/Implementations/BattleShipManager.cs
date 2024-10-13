@@ -1,4 +1,5 @@
-﻿using Shard.Takam.Sisinni.Api.Managers.Battle.Interfaces;
+﻿using Shard.Shared.Core;
+using Shard.Takam.Sisinni.Api.Managers.Battle.Interfaces;
 using Shard.Takam.Sisinni.Api.Managers.User.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 
@@ -64,6 +65,32 @@ public class BattleShipManager : IBattleShipManager
             }
         }
         throw new ArgumentException($"Battleship with ID {battleShipId} not found.");
+    }
+
+    public TimeSpan CalculateRemainingTimeUntilFirstShot(UnitDto unit, IClock clock)
+    {
+        DateTime creationTime;
+
+        switch (unit.Type)
+        {
+            case "fighter":
+                creationTime = ((Fighter)unit).DateOfCreation;
+                break;
+            case "cruiser":
+                creationTime = ((Cruiser)unit).DateOfCreation;
+                break;
+            case "bomber":
+                creationTime = ((Bomber)unit).DateOfCreation;
+                break;
+            default:
+                throw new ArgumentException("Unsupported unit type");
+        }
+
+        TimeSpan timeUntilShot = clock.Now - creationTime;
+        if (timeUntilShot.TotalSeconds < 1) {
+            return TimeSpan.Zero; 
+        }
+        return timeUntilShot;
     }
 
 

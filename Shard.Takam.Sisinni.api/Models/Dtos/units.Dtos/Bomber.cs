@@ -5,9 +5,12 @@ namespace Shard.Takam.Sisinni.Api.Models.Dtos;
 
 public class Bomber : UnitDto
 {
+    public DateTime DateOfCreation;
+    
     public Bomber(CreateUnitRequest unitRequest, IClock clock)
         : base(unitRequest) {
         Health = 50;
+        DateOfCreation = clock.Now;
     }
 
     public int BombeDamage => 400;

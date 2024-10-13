@@ -5,9 +5,12 @@ namespace Shard.Takam.Sisinni.Api.Models.Dtos;
 
 public class Cruiser : UnitDto
 {
+    public DateTime DateOfCreation;
+    
     public Cruiser(CreateUnitRequest unitRequest, IClock clock)
         : base(unitRequest) {
         Health = 400;
+        DateOfCreation = clock.Now;
     }
 
     

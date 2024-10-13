@@ -20,75 +20,48 @@ public class BattleManager : IBattleManager
         switch (unit)
         {
             case Fighter fighter:
-                await HandleFighterCombat(fighter);
+                await StartSharedCombatTimer(fighter, fighter.CanonDamage, fighter.CanonShootInterval);
                 break;
 
             case Cruiser cruiser:
-                await HandleCruiserCombat(cruiser);
+                await StartSharedCombatTimer(cruiser, cruiser.GetTotalCanonDamage(), cruiser.CanonShootInterval, true);
                 break;
 
             case Bomber bomber:
-                await HandleBomberCombat(bomber);
+                await StartSharedCombatTimer(bomber, bomber.BombeDamage, bomber.CanonShootInterval);
                 break;
 
             default:
                 throw new ArgumentException("Unsupported unit type");
         }
-        await Task.CompletedTask; 
     }
 
-
-    private async Task HandleFighterCombat(Fighter fighter)
+    private async Task StartSharedCombatTimer(UnitDto unit, int damage, int shootInterval, bool battleShipIsCruiser = false)
     {
         IShardTimer? timer = null;
 
         timer = _clock.CreateTimer(async _ =>
         {
-            var target = await SelectTarget(fighter);
-            if (target != null) ApplyDamage(target, fighter.CanonDamage);
-            if (_battleShipManager.GetBattleshipHealth(fighter.Id).Result <= 0) {
-                timer?.Dispose();
-            }
-        }, null, TimeSpan.FromSeconds(fighter.CanonShootInterval), TimeSpan.FromSeconds(fighter.CanonDamage)); 
-    
-        await Task.CompletedTask;
-    }
+            var target = await SelectTarget(unit);
 
-    
-    private async Task HandleCruiserCombat(Cruiser cruiser)
-    {
-        IShardTimer? timer = null;
-
-        timer = _clock.CreateTimer(async _ =>
-        {
-            var target = await SelectTarget(cruiser);
             if (target != null) {
-                if (target.Type == "bomber") ApplyDamage(target, cruiser.GetTotalCanonDamage()/10);
-                else ApplyDamage(target, cruiser.GetTotalCanonDamage());
+                if (battleShipIsCruiser && target.Type == "bomber") {
+                    ApplyDamage(target, damage / 10); 
+                }
+                else {
+                    ApplyDamage(target, damage); 
+                }
             }
-            if (_battleShipManager.GetBattleshipHealth(cruiser.Id).Result <= 0) {
+
+            if (await _battleShipManager.GetBattleshipHealth(unit.Id) <= 0) {
                 timer?.Dispose();
             }
-        }, null, TimeSpan.FromSeconds(cruiser.CanonShootInterval), TimeSpan.FromSeconds(cruiser.CanonShootInterval)); // Exécuter toutes les 6 secondes
-    
+
+        }, null, _battleShipManager.CalculateRemainingTimeUntilFirstShot(unit, _clock), TimeSpan.FromSeconds(shootInterval)); 
+
         await Task.CompletedTask;
     }
 
-
-    private async Task HandleBomberCombat(Bomber bomber)
-    {
-        IShardTimer? timer = null; 
-
-        timer = _clock.CreateTimer(async _ =>
-        {
-            var target = await SelectTarget(bomber);
-            if (target != null) ApplyDamage(target, bomber.BombeDamage);
-            if (_battleShipManager.GetBattleshipHealth(bomber.Id).Result <= 0) {
-                timer?.Dispose(); 
-            }
-        }, null, TimeSpan.FromSeconds(bomber.CanonShootInterval), TimeSpan.FromSeconds(bomber.CanonShootInterval)); 
-        await Task.CompletedTask; 
-    }
 
 
     private async Task<UnitDto?> SelectTarget(UnitDto attacker)
