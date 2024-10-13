@@ -31,7 +31,7 @@ public class BuildingManager : IBuildingManager
         );
     }
 
-    public BuildingDto? GetBuilding(UserDto user, string buildingId, IUnitManager unitManager)
+    public async Task<BuildingDto?> GetBuilding(UserDto user, string buildingId, IUnitManager unitManager)
     {
         var building = FindBuilding(user, buildingId);
         if (building == null || unitManager.UnitIsMoving(user)) return null;
@@ -39,8 +39,8 @@ public class BuildingManager : IBuildingManager
         
         if (!building.IsBuilt)
         {
-            var buildCompleted = HandleBuildingCompletion(building, unitManager, user);
-            if (!buildCompleted.Result) return null;
+            var buildCompleted = await HandleBuildingCompletion(building, unitManager, user);
+            if (!buildCompleted) return null;
         }
         
         building.UpdateEstimateBuildTime();

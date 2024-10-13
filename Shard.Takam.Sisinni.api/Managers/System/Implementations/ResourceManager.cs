@@ -11,6 +11,16 @@ public class ResourceManager : IResourceManager
     {
         _systemManager = systemManager ?? throw new ArgumentNullException(nameof(systemManager));
     }
+
+    public Dictionary<string, int> ResourceInventoryHandler(UserDto user)
+    {
+        Dictionary<string, int> resourcesInventory = new();
+        foreach (var building in user.AvailableBuilding())
+        {
+            ExtractResources(building, ref resourcesInventory);
+        }
+        return resourcesInventory;
+    }
     
     public void ExtractResources(BuildingDto building, ref Dictionary<string, int> resourcesInventory)
     {

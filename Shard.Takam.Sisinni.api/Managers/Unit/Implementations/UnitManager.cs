@@ -26,7 +26,7 @@ public class UnitManager : IUnitManager
             if (unit == null || unit.estimatedTimeOfArrival == null) return unit;
             await _travelManager.ManageUnitArrivalAsync(unit);
             
-            userManager.UpdateUserUnit(userId, unitId, unit);
+            userManager.AddUserUnit(userId, unitId, unit);
             return unit; 
         });
     }
@@ -52,7 +52,7 @@ public class UnitManager : IUnitManager
 
         unit.SetDestination(newUnit.DestinationSystem, newUnit.DestinationPlanet, _travelManager.CalculateEstimatedArrival(unit, newUnit));
         await _travelManager.SimulateUnitMovement(unit);
-        return userManager.UpdateUserUnit(userId, unitId, unit);
+        return userManager.AddUserUnit(userId, unitId, unit);
     }
     
     //idealement se débarasser de la nécessité de cette méthode || l'appeller CheckBuilderMovement || méthode propre au modèle || propriété etc...

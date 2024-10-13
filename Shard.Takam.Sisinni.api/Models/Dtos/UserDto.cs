@@ -48,7 +48,17 @@ public class UserDto
          
          _units.Add(new UnitDto(system.Name)); 
          _units.Add(new UnitDto(system.Name, null, "builder"));
-     }   
+     }
+    public void AddUnit(UnitDto newUnit) {
+        _units.Add(newUnit);
+    }
+    public void RemoveUnitById(string unitId)
+    {
+        var unitToRemove = _units.FirstOrDefault(unit => unit.Id == unitId);
+        if (unitToRemove != null) {
+            _units.Remove(unitToRemove);
+        }
+    }
     
     public List<BuildingDto> AvailableBuilding() => Buildings.Where(b => b.IsBuilt).ToList();
     public void AddBuilding(BuildingDto building)
@@ -91,7 +101,6 @@ public class UserDto
         
         if (ResourcesQuantity[resourceType] < amount)
             throw new InvalidOperationException($"Not enough {resourceType} resources available.");
-        
 
         ResourcesQuantity[resourceType] -= amount;
     }

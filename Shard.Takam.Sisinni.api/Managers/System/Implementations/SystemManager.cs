@@ -5,21 +5,21 @@ namespace Shard.Takam.Sisinni.Api.Managers.System.Implementations;
 
 public class SystemManager : ISystemManager
 {
-    private readonly ICacheManager _cacheManager;
+    private readonly IUniversManager _universManager;
 
-    public SystemManager(ICacheManager cacheManager)
+    public SystemManager(IUniversManager universManager)
     {
-        _cacheManager = cacheManager ?? throw new ArgumentNullException(nameof(cacheManager));
+        _universManager = universManager;
     }
 
     public IEnumerable<SystemDto> GetAllSystems()
     {
-        return _cacheManager.GetUniversFromCache();
+        return _universManager.GetUniversList();
     }
     
     public void UpdateSystems(BuildingDto building, PlanetDto planet, Dictionary<string, int> resourcesInventory)
     {
-        var univers = _cacheManager.GetUniversFromCache().ToList();
+        var univers = _universManager.GetUniversList().ToList();
         var systemIndex = univers.FindIndex(s => s.Name == building.System);
         var planetIndex = univers.ElementAt(systemIndex).Planets.ToList().FindIndex(p => p.Name == building.Planet);
 
@@ -29,7 +29,7 @@ public class SystemManager : ISystemManager
             if (selectedPlanet.ResourceQuantity.ContainsKey(resource.Key))
                 selectedPlanet.ResourceQuantity[resource.Key] -= resource.Value;
         }
-        _cacheManager.UpdateUniversInCache(univers);
+        _universManager.RefreshUnivers(univers);
     }
     
     public SystemDto SelectRandomSystem()
@@ -53,7 +53,7 @@ public class SystemManager : ISystemManager
 
     public SystemDto? GetSystemByName(string systemName)
     {
-        var systems = _cacheManager.GetUniversFromCache();
+        var systems = _universManager.GetUniversList();
         return systems.FirstOrDefault(s => s.Name == systemName);
     }
 

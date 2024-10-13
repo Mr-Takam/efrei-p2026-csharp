@@ -49,7 +49,7 @@ public class BuildingService : IBuildingService
     public async Task<BuildingDto?> GetBuildingByIdAsync(string userId, string buildingId)
     {
         var user = _userService.GetUserById(userId);
-        return _buildingManager.GetBuilding(user, buildingId, _unitService);
+        return await _buildingManager.GetBuilding(user, buildingId, _unitService);
     }
 
     public UnitDto AddUnitToQueue(string userId, BuildingDto starport, string unitType)

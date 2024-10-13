@@ -1,5 +1,8 @@
+using System.Reflection;
 using Microsoft.AspNetCore.Authentication;
 using Shard.Shared.Core;
+using Shard.Takam.Sisinni.Api.Managers.Battle.Implementations;
+using Shard.Takam.Sisinni.Api.Managers.Battle.Interfaces;
 using Shard.Takam.Sisinni.Api.Managers.Building.Implementations;
 using Shard.Takam.Sisinni.Api.Managers.Building.Interfaces;
 using Shard.Takam.Sisinni.Api.Managers.System.Implementations;
@@ -8,6 +11,7 @@ using Shard.Takam.Sisinni.Api.Managers.Unit.Implementations;
 using Shard.Takam.Sisinni.Api.Managers.Unit.Interfaces;
 using Shard.Takam.Sisinni.Api.Managers.User.Implementations;
 using Shard.Takam.Sisinni.Api.Managers.User.Interfaces;
+using Shard.Takam.Sisinni.Api.Services.Battle;
 using Shard.Takam.Sisinni.Api.Services.Building.Implementations;
 using Shard.Takam.Sisinni.Api.Services.Building.Interfaces;
 using Shard.Takam.Sisinni.Api.Services.Interfaces;
@@ -24,7 +28,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Registering setup
 var configuration = new ConfigurationManager();
 builder.Services.Configure<MapGeneratorOptions>(configuration.GetSection("shard:MapGenerator")); //revoir...
-builder.Services.AddMemoryCache();
+builder.Services.AddHostedService<CombatHostedService>();
 
 // Add Authentication for Basic Auth
 builder.Services.AddAuthentication("BasicAuthentication")
@@ -35,8 +39,6 @@ builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("AdminPolicy", policy =>
         policy.RequireAuthenticatedUser().RequireRole("Admin"));
-    options.AddPolicy("UserPolicy", policy =>
-        policy.RequireRole("User"));  // Policy for regular users
 });
 
 // Registering Shared Entity
@@ -53,13 +55,15 @@ builder.Services.AddSingleton<IBuildingService, BuildingService>();
 // Registering managers
 builder.Services.AddSingleton<ISystemManager, SystemManager>();
 builder.Services.AddSingleton<IResourceManager, ResourceManager>();
-builder.Services.AddSingleton<ICacheManager, CacheManager>();
+builder.Services.AddSingleton<IUniversManager, UniversManager>();
 builder.Services.AddSingleton<IBuildingManager, BuildingManager>();
 builder.Services.AddSingleton<IStarportManager, StarportManager>();
 builder.Services.AddSingleton<IUnitManager, UnitManager>();
 builder.Services.AddSingleton<ITravelManager, TravelManager>();
 builder.Services.AddSingleton<IUserManager, UserManager>();
 builder.Services.AddSingleton<IUserResourceManager, UserResourceManager>();
+builder.Services.AddSingleton<ICombatService, CombatService>();
+builder.Services.AddSingleton<IUnitRepository, UnitRepository>();
 
 // Registering validator
 builder.Services.AddSingleton<IUserValidator, UserValidator>();

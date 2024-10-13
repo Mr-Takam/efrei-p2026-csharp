@@ -25,45 +25,45 @@ public class UserManager : IUserManager
         return _userValidator.IsValidUserId(user.Id);
     }
 
-    public UserDto? GetUserById(string userId)
-    {
+    public UserDto? GetUserById(string userId) {
         var user = _users.FirstOrDefault(u => u.Id == userId);
         if (user == null) return null;
-        
-        Dictionary<string, int> resourcesInventory = new();
-        foreach (var building in user.AvailableBuilding())
-        {
-            _resourceManager.ExtractResources(building, ref resourcesInventory);
-        }
 
+        var resourcesInventory = _resourceManager.ResourceInventoryHandler(user);
         user.CollectResources(resourcesInventory);
-        
 
         return user;
     }
     
-    public  IEnumerable<UnitDto> GetUnitsOfUser(string userId)
-    {
+    public async Task<List<UserDto>> GetAllUsersAsync() {
+        return await Task.FromResult(_users);
+    }
+    
+    public  IEnumerable<UnitDto> GetUnitsOfUser(string userId) {
         var user = GetUserById(userId); 
         return user?.Units ?? Enumerable.Empty<UnitDto>();
     }
     
-    public  UnitDto? GetUnitOfUser(string userId, string unitId)
-    {
+    public  UnitDto? GetUnitOfUser(string userId, string unitId) {
         var user = GetUserById(userId); 
         return user?.Units.FirstOrDefault(u => u.Id == unitId);
     }
 
-    public bool UpdateUserUnit(string userId, string unitId, UnitDto updatedUnit)
+    public bool AddUserUnit(string userId, string unitId, UnitDto updatedUnit)
     {
         var user = GetUserById(userId);
         if (user == null) return false;
 
         var unit = user.Units.FirstOrDefault(u => u.Id == unitId);
-        if (unit == null) return false;
-        
-        unit.ChangeSystem(updatedUnit.System);
-        unit.ChangePlanet(updatedUnit.Planet);
+        if (unit == null)
+        {
+            user.AddUnit(updatedUnit);
+        }
+        else
+        {
+            unit.ChangeSystem(updatedUnit.System);
+            unit.ChangePlanet(updatedUnit.Planet);
+        }
 
         return true;
     }
@@ -87,8 +87,7 @@ public class UserManager : IUserManager
     {
         _users.Add(user);
     }
-    public void UpdateUser(UserDto updatedUser)
-    {
+    public void UpdateUser(UserDto updatedUser) {
         var index = _users.FindIndex(u => u.Id == updatedUser.Id);
         _users[index] = updatedUser;
     }
@@ -97,5 +96,11 @@ public class UserManager : IUserManager
     {
         if (request.ResourcesQuantity == null) return new UserDto(request.Id, request.Pseudo);
         return new UserDto(request.Id, request.Pseudo, request.ResourcesQuantity);
+    }
+    
+    
+    public async Task<UserDto?> GetUserByUnitIdAsync(string unitId) {
+        var user = _users.FirstOrDefault(u => u.Units.Any(unit => unit.Id == unitId));
+        return await Task.FromResult(user);
     }
 }

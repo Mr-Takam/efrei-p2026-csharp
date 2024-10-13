@@ -35,10 +35,7 @@ public class UnitsController : ControllerBase
     public async Task<ActionResult<UnitDto>> GetUnit(string userId, string unitId)
     {
         var unit = await _unitService.GetUnitOfUserWithArrivalCheckAsync(userId, unitId);
-        if (unit == null)
-        {
-            return NotFound("Unit not found.");
-        }
+        if (unit == null)return NotFound("Unit not found.");
         return unit; 
     }
 
@@ -46,15 +43,19 @@ public class UnitsController : ControllerBase
     public async Task<ActionResult<UnitDto>> UpdateUnitLocationAsync(string userId, string unitId, [FromBody] CreateUnitRequest unitRequest)
     {
         var isAdmin = User.IsInRole("Admin");
-        var newUnit = new UnitDto(unitRequest);
         
-        if (newUnit == null || string.IsNullOrEmpty(newUnit.System)) {
+        if (unitRequest == null || string.IsNullOrEmpty(unitRequest.System)) {
             return BadRequest(new { message = "System must be provided." });
         }
 
-        if (isAdmin) return newUnit;
+        if (isAdmin)
+        {
+            var newUnit = _unitService.SetAsNewUnit(unitRequest);
+            _userService.AddUnitToUser(userId, unitId, newUnit);
+            return newUnit;
+        }
         
-        var updated = await _unitService.UpdateUnitLocationAsync(userId, unitId, newUnit);
+        var updated = await _unitService.UpdateUnitLocationAsync(userId, unitId, unitRequest);
         if (!updated) {
             return Unauthorized();
         }

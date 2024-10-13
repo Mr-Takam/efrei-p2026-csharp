@@ -45,8 +45,8 @@ public class UserService : IUserService
         return _userManager.GetUnitOfUser(userId, unitId); 
     }
     
-    public bool UpdateUserUnit(string userId, string unitId, UnitDto updatedUnit)
+    public void AddUnitToUser(string userId, string unitId, UnitDto updatedUnit)
     {
-        return _userManager.UpdateUserUnit(userId, unitId, updatedUnit);
+        _userManager.AddUserUnit(userId, unitId, updatedUnit);
     }
 }

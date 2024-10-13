@@ -52,8 +52,7 @@ public class BuildingsController : ControllerBase
     {
         var building = await _buildingService.GetBuildingByIdAsync(userId, buildingId);
 
-        if (building == null)
-        {
+        if (building == null) {
             return NotFound(new { message = "Building not found." });
         }
 

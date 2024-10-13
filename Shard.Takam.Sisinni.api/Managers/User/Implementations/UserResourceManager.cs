@@ -27,7 +27,6 @@ public class UserResourceManager:IUserResourceManager
         _userManager.UpdateUser(user);
     }
     
-    
     private Dictionary<string, int> GetRequiredResourcesForUnit(string unitType)
     {
         return unitType.ToLower() switch

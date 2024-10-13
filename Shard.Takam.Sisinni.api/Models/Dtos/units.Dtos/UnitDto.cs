@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualBasic.CompilerServices;
+using Shard.Shared.Core;
 using Shard.Takam.Sisinni.Api.Models.Request;
 
 namespace Shard.Takam.Sisinni.Api.Models.Dtos;
@@ -10,9 +11,7 @@ public class UnitDto
     public string System { get; set; }
     public string? Planet { get; private set; }
     public string? DestinationSystem { get; set; }
-    public string? DestinationPlanet { get; set; } /* je ne peux pas restreindre l'accessibilité des "set" a cause du test
-                                                    * "AskingCurrentLocationsOfBuilderDoesNotReturnDetails" - ligne 62 ???? et d'autre également
-                                                    */    
+    public string? DestinationPlanet { get; set; } 
     public DateTime? estimatedTimeOfArrival { get; private set; }
     public int Health { get; set; }
     
@@ -23,15 +22,34 @@ public class UnitDto
         System = system ?? throw new ArgumentNullException(nameof(system));
         Planet = planet;
         Type = string.IsNullOrEmpty(type) ? "scout" : type;
-        Health = 20;
     }
     
-    public UnitDto(CreateUnitRequest unitRequest)
+    public UnitDto(CreateUnitRequest unitRequest, bool isAdmin = false)
         : this(unitRequest.System, unitRequest.Planet, unitRequest.Type) 
     {
         Id = string.IsNullOrEmpty(unitRequest.Id) ? Guid.NewGuid().ToString() : unitRequest.Id;
-        DestinationPlanet = unitRequest.DestinationPlanet ?? Planet;
+        if (isAdmin) {
+            DestinationPlanet = Planet;
+        }
+        else {
+            DestinationPlanet = unitRequest.DestinationPlanet;
+        }//crée une méthode
         DestinationSystem = unitRequest.DestinationSystem ?? System;
+    }
+    
+    public static UnitDto CreateUnit(CreateUnitRequest unitRequest, IClock clock = null, bool isAdmin = false)
+    {
+        switch (unitRequest.Type)
+        {
+            case "fighter":
+                return new Fighter(unitRequest, clock);
+            case "cruiser":
+                return new Cruiser(unitRequest, clock);
+            case "bomber":
+                return new Bomber(unitRequest, clock);
+            default:
+                return new UnitDto(unitRequest, isAdmin); 
+        }
     }
     
     public bool IsInTransit() => DestinationSystem != null;

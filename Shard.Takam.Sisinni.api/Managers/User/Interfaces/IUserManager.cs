@@ -8,11 +8,13 @@ namespace Shard.Takam.Sisinni.Api.Managers.User.Interfaces;
 public interface IUserManager
 {
     bool IsValidUser(UserDto user);
+    Task<List<UserDto>> GetAllUsersAsync();
     UserDto? GetUserById(string userId);
     UnitDto? GetUnitOfUser(string userId, string unitId);
     IEnumerable<UnitDto> GetUnitsOfUser(string userId);
-    bool UpdateUserUnit(string userId, string unitId, UnitDto updatedUnit);
+    bool AddUserUnit(string userId, string unitId, UnitDto updatedUnit);
     UserDto HandleUser(UserDto user, bool isAdmin);
     void UpdateUser(UserDto updatedUser);
     UserDto HandleRequest(CreateUserRequest request);
+    Task<UserDto?> GetUserByUnitIdAsync(string unitId);
 }

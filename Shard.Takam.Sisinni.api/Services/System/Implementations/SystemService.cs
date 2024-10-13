@@ -10,16 +10,16 @@ public class SystemService : ISystemService
 {
     private readonly IResourceManager _resourceManager;
     private readonly ISystemManager _systemManager;
-    private readonly ICacheManager _cacheManager;
+    private readonly IUniversManager _universManager;
 
     public SystemService(
         IResourceManager resourceManager, 
         ISystemManager systemManager,
-        ICacheManager cacheManager)
+        IUniversManager universManager)
     {
         _resourceManager = resourceManager ?? throw new ArgumentNullException(nameof(resourceManager));
         _systemManager = systemManager ?? throw new ArgumentNullException(nameof(systemManager));
-        _cacheManager = cacheManager ?? throw new ArgumentNullException(nameof(cacheManager));
+        _universManager = universManager ?? throw new ArgumentNullException(nameof(universManager));
     }
 
 }

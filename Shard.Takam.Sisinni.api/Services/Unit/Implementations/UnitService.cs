@@ -3,6 +3,7 @@ using Shard.Takam.Sisinni.Api.Managers.System.Interfaces;
 using Shard.Takam.Sisinni.Api.Managers.Unit.Interfaces;
 using Shard.Takam.Sisinni.Api.Managers.User.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
+using Shard.Takam.Sisinni.Api.Models.Request;
 using Shard.Takam.Sisinni.Api.Services.Unit.Interfaces;
 
 namespace Shard.Takam.Sisinni.Api.Services.Unit.Implementations;
@@ -36,8 +37,13 @@ public class UnitService : IUnitService
         return await _unitManager.GetUnitLocationAsync(userId, unitId, _userManager, _systemManager);
     }
 
-    public async Task<bool> UpdateUnitLocationAsync(string userId, string unitId, UnitDto newUnit)
+    public async Task<bool> UpdateUnitLocationAsync(string userId, string unitId, CreateUnitRequest unitRequest)
     {
+        var newUnit = new UnitDto(unitRequest);
         return await _unitManager.UpdateUnitLocationAsync(userId, unitId, newUnit, _userManager);
+    }
+
+    public UnitDto SetAsNewUnit(CreateUnitRequest unitRequest) {
+        return UnitDto.CreateUnit(unitRequest, _clock, true);
     }
 }
