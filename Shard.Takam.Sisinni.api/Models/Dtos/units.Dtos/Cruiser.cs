@@ -15,4 +15,9 @@ public class Cruiser : UnitDto
     public int CanonDamage => 10; // 4 canons, 10 dégâts chacun
     public int CanonShootInterval => 6; // secondes multiples de 6
     public List<string>  Priority => new List<string>() { "fighter", "cruiser", "bomber" };
+    
+    public int GetTotalCanonDamage()
+    {
+        return Canons * CanonDamage;
+    }
 }

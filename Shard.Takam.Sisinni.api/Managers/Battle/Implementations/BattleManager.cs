@@ -34,29 +34,46 @@ public class BattleManager : IBattleManager
             default:
                 throw new ArgumentException("Unsupported unit type");
         }
-        //await Task.CompletedTask; 
+        await Task.CompletedTask; 
     }
 
 
     private async Task HandleFighterCombat(Fighter fighter)
     {
-        if (_clock.Now.Second % 6 == 0) {
+        IShardTimer? timer = null;
+
+        timer = _clock.CreateTimer(async _ =>
+        {
             var target = await SelectTarget(fighter);
-            if (target != null) {
-                ApplyDamage(target, 10);
+            if (target != null) ApplyDamage(target, fighter.CanonDamage);
+            if (_battleShipManager.GetBattleshipHealth(fighter.Id).Result <= 0) {
+                timer?.Dispose();
             }
-        }
+        }, null, TimeSpan.FromSeconds(fighter.CanonShootInterval), TimeSpan.FromSeconds(fighter.CanonDamage)); 
+    
+        await Task.CompletedTask;
     }
 
+    
     private async Task HandleCruiserCombat(Cruiser cruiser)
     {
-        if (_clock.Now.Second % 6 == 0) {
+        IShardTimer? timer = null;
+
+        timer = _clock.CreateTimer(async _ =>
+        {
             var target = await SelectTarget(cruiser);
             if (target != null) {
-                ApplyDamage(target, 40);
+                if (target.Type == "bomber") ApplyDamage(target, cruiser.GetTotalCanonDamage()/10);
+                else ApplyDamage(target, cruiser.GetTotalCanonDamage());
             }
-        }
+            if (_battleShipManager.GetBattleshipHealth(cruiser.Id).Result <= 0) {
+                timer?.Dispose();
+            }
+        }, null, TimeSpan.FromSeconds(cruiser.CanonShootInterval), TimeSpan.FromSeconds(cruiser.CanonShootInterval)); // Exécuter toutes les 6 secondes
+    
+        await Task.CompletedTask;
     }
+
 
     private async Task HandleBomberCombat(Bomber bomber)
     {
@@ -74,8 +91,6 @@ public class BattleManager : IBattleManager
     }
 
 
-
-
     private async Task<UnitDto?> SelectTarget(UnitDto attacker)
     {
         var enemyUnits = await _battleShipManager.GetEnemyShipsOnRange(attacker);
@@ -88,7 +103,6 @@ public class BattleManager : IBattleManager
             _ => null
         };
     }
-
 
     private void ApplyDamage(UnitDto target, int damage)
     {

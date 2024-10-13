@@ -12,11 +12,6 @@ public class Bomber : UnitDto
 
     public int BombeDamage => 400;
     public int CanonShootInterval => 60; 
-    public bool DeflecteurLocalise => true;
     public List<string>  Priority => new List<string>() { "cruiser", "bomber", "fighter" };
 
-    
-    public int DiviserDegatsCroiseur(int degats) {
-        return DeflecteurLocalise ? degats / 10 : degats;
-    }
 }

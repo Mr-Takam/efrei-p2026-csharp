@@ -71,7 +71,6 @@ public class BattleShipManager : IBattleShipManager
     {
         var currentUser = await _userManager.GetUserByUnitIdAsync(unit.Id);
         currentUser?.RemoveUnitById(unit.Id);
-        _userManager.UpdateUser(currentUser);
         await Task.CompletedTask; 
     }
     public async Task UpdateBattleShipStateAsync(UnitDto unit)
