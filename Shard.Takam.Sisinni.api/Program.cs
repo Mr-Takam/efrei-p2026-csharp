@@ -62,8 +62,8 @@ builder.Services.AddSingleton<IUnitManager, UnitManager>();
 builder.Services.AddSingleton<ITravelManager, TravelManager>();
 builder.Services.AddSingleton<IUserManager, UserManager>();
 builder.Services.AddSingleton<IUserResourceManager, UserResourceManager>();
-builder.Services.AddSingleton<ICombatService, CombatService>();
-builder.Services.AddSingleton<IUnitRepository, UnitRepository>();
+builder.Services.AddSingleton<IBattleManager, BattleManager>();
+builder.Services.AddSingleton<IBattleShipManager, BattleShipManager>();
 
 // Registering validator
 builder.Services.AddSingleton<IUserValidator, UserValidator>();

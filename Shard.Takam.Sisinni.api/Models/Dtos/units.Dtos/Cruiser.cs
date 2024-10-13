@@ -7,12 +7,12 @@ public class Cruiser : UnitDto
 {
     public Cruiser(CreateUnitRequest unitRequest, IClock clock)
         : base(unitRequest) {
-        Health = 40;
+        Health = 400;
     }
 
     
     public int Canons => 4;
     public int CanonDamage => 10; // 4 canons, 10 dégâts chacun
     public int CanonShootInterval => 6; // secondes multiples de 6
-    public List<string>  Priority => new List<string>() { "Chasseur", "Croiseur", "Bombardier" };
+    public List<string>  Priority => new List<string>() { "fighter", "cruiser", "bomber" };
 }

@@ -12,5 +12,5 @@ public class Fighter : UnitDto
     
     public int CanonDamage => 10;
     public int CanonShootInterval => 6; // secondes multiples de 6
-    public List<string>  Priority => new List<string>() { "Bombardier", "Chasseur", "Croiseur" };
+    public List<string>  Priority => new List<string>() { "bomber", "fighter", "cruiser" };
 }

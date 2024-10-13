@@ -2,7 +2,7 @@
 
 namespace Shard.Takam.Sisinni.Api.Managers.Battle.Interfaces;
 
-public interface ICombatService
+public interface IBattleManager
 {
-    Task EngageCombatAsync(UnitDto unit, CancellationToken cancellationToken);
+    Task EngageBattleAsync(UnitDto unit);
 }

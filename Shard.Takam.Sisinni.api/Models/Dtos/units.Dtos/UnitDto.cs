@@ -85,5 +85,10 @@ public class UnitDto
     {
         Planet = newPlanet;
     }
+
+    public int GetHealth()
+    {
+        return Health;
+    }
 }
 

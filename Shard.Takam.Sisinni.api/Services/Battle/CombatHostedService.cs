@@ -6,14 +6,13 @@ namespace Shard.Takam.Sisinni.Api.Services.Battle;
 
 public class CombatHostedService : BackgroundService
 {
-    private readonly ICombatService _combatService;
-    private readonly IUnitRepository _unitRepository;
-    private readonly List<string> _activeUnitIds; 
+    private readonly IBattleManager _battleManager;
+    private readonly IBattleShipManager _battleShipManager;
+    private readonly List<UnitDto> _unavalaibleBattleShips = new(); 
 
-    public CombatHostedService(ICombatService combatService, IUnitRepository unitRepository) {
-        _combatService = combatService;
-        _unitRepository = unitRepository;
-        _activeUnitIds = new List<string>();
+    public CombatHostedService(IBattleManager battleManager, IBattleShipManager battleShipManager) {
+        _battleManager = battleManager;
+        _battleShipManager = battleShipManager;
     }
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -21,24 +20,34 @@ public class CombatHostedService : BackgroundService
         
         while (!stoppingToken.IsCancellationRequested)
         {
-            var allUnits = await _unitRepository.GetAllCombatUnitsAsync();
-            var combatTasks = new List<Task>();
-            
-            foreach (var unit in allUnits)
-            {
-                if (!_activeUnitIds.Contains(unit.Id) && (unit is Fighter || unit is Cruiser || unit is Bomber)) {
-                    var combatTask = Task.Run(async () =>
-                    {
-                        await _combatService.EngageCombatAsync(unit, stoppingToken);
-                        _activeUnitIds.Add(unit.Id);
-                        //_activeUnitIds.RemoveAll(id => _unitRepository.IsUnitDestroyed(id));
-                    }, stoppingToken);
-
-                    combatTasks.Add(combatTask);
-                }
+            var availableBattleShips = await _battleShipManager.GetAvalaibleBattleShips(_unavalaibleBattleShips);
+            if (availableBattleShips.Any()) {
+                ProceedBattle(availableBattleShips, stoppingToken);
             }
-            await Task.WhenAll(combatTasks);
-            await Task.Delay(TimeSpan.FromSeconds(1), stoppingToken);
+            ProcessAvalaibleBattleShips(ref availableBattleShips);
+            await Task.Delay(1);
         }
+    }
+
+    private async void ProceedBattle(List<UnitDto> newBattleShip, CancellationToken stoppingToken)
+    {
+        var battleTasks = new List<Task>();
+        
+        foreach (var unit in newBattleShip) {
+            var combatTask = Task.Run(async () =>
+            {
+                await _battleManager.EngageBattleAsync(unit);
+            }, stoppingToken);
+
+            battleTasks.Add(combatTask);
+        }
+        
+        await Task.WhenAll(battleTasks);
+    }
+    
+    public void ProcessAvalaibleBattleShips(ref List<UnitDto> newUnavalaibleBattleShips)
+    {
+        _unavalaibleBattleShips.AddRange(newUnavalaibleBattleShips);
+        newUnavalaibleBattleShips.Clear();
     }
 }
