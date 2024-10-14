@@ -5,12 +5,10 @@ namespace Shard.Takam.Sisinni.Api.Models.Dtos;
 
 public class Fighter : UnitDto
 {
-    public DateTime DateOfCreation;
     
-    public Fighter(CreateUnitRequest unitRequest, IClock clock)
+    public Fighter(CreateUnitRequest unitRequest)
         : base(unitRequest) {
         Health = 80;
-        DateOfCreation = clock.Now;
     }
     
     public int CanonDamage => 10;

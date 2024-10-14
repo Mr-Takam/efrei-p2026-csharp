@@ -29,6 +29,9 @@ var builder = WebApplication.CreateBuilder(args);
 var configuration = new ConfigurationManager();
 builder.Services.Configure<MapGeneratorOptions>(configuration.GetSection("shard:MapGenerator")); //revoir...
 builder.Services.AddHostedService<CombatHostedService>();
+    // Battle services
+    builder.Services.AddSingleton<IBattleManager, BattleManager>();
+    builder.Services.AddSingleton<IBattleShipManager, BattleShipManager>();
 
 // Add Authentication for Basic Auth
 builder.Services.AddAuthentication("BasicAuthentication")
@@ -62,8 +65,7 @@ builder.Services.AddSingleton<IUnitManager, UnitManager>();
 builder.Services.AddSingleton<ITravelManager, TravelManager>();
 builder.Services.AddSingleton<IUserManager, UserManager>();
 builder.Services.AddSingleton<IUserResourceManager, UserResourceManager>();
-builder.Services.AddSingleton<IBattleManager, BattleManager>();
-builder.Services.AddSingleton<IBattleShipManager, BattleShipManager>();
+
 
 // Registering validator
 builder.Services.AddSingleton<IUserValidator, UserValidator>();

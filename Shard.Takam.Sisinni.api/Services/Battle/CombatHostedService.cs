@@ -8,6 +8,7 @@ namespace Shard.Takam.Sisinni.Api.Services.Battle
     {
         private readonly IBattleManager _battleManager;
         private readonly IBattleShipManager _battleShipManager;
+        private readonly object _unavailableBattleShipsLock = new object();
         private readonly IClock _clock;
         private IShardTimer? _battleCheckTimer; // Timer to periodically check for available battleships
         private readonly List<UnitDto> _unavalaibleBattleShips = new(); 
@@ -51,8 +52,11 @@ namespace Shard.Takam.Sisinni.Api.Services.Battle
 
         public void ProcessAvalaibleBattleShips(ref List<UnitDto> newUnavalaibleBattleShips)
         {
-            _unavalaibleBattleShips.AddRange(newUnavalaibleBattleShips);
-            newUnavalaibleBattleShips.Clear();
+            lock (_unavailableBattleShipsLock)
+            {
+                _unavalaibleBattleShips.AddRange(newUnavalaibleBattleShips);
+                newUnavalaibleBattleShips.Clear();
+            }
         }
 
         public override async Task StopAsync(CancellationToken stoppingToken)

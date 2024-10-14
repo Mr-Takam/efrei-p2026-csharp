@@ -12,7 +12,6 @@ public class UnitService : IUnitService
 {
     private readonly IUserManager _userManager;
     private readonly ISystemManager _systemManager;
-    private readonly IClock _clock;
     private readonly IUnitManager _unitManager;
 
     public UnitService(
@@ -22,7 +21,6 @@ public class UnitService : IUnitService
         IUnitManager unitManager)
     {
         _userManager = userManager;
-        _clock = clock;
         _systemManager = systemManager;
         _unitManager = unitManager;
     }
@@ -44,6 +42,6 @@ public class UnitService : IUnitService
     }
 
     public UnitDto SetAsNewUnit(CreateUnitRequest unitRequest) {
-        return UnitDto.CreateUnit(unitRequest, _clock, true);
+        return UnitDto.CreateUnit(unitRequest, true);
     }
 }

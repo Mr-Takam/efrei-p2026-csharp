@@ -8,6 +8,7 @@ public class BattleManager : IBattleManager
 {
     private readonly IBattleShipManager _battleShipManager;
     private readonly IClock _clock;
+    private readonly object _unitStateLock = new object();
 
     public BattleManager(IClock clock, IBattleShipManager battleShipManager)
     {
@@ -59,12 +60,13 @@ public class BattleManager : IBattleManager
                         ApplyDamage(target, damage);
                     }
                 }
+                await Task.CompletedTask;
             }
-
+            
     
         }, null, TimeSpan.Zero, TimeSpan.FromMilliseconds(100)); 
 
-        await Task.CompletedTask;
+        
     }
   
     private async Task<UnitDto?> SelectTarget(UnitDto attacker)
@@ -82,12 +84,17 @@ public class BattleManager : IBattleManager
 
     private void ApplyDamage(UnitDto target, int damage)
     {
-        target.Health -= damage;
-        if (target.Health <= 0) {
-            _battleShipManager.DestroyBattleShipAsync(target);
-        }
-        else {
-            _battleShipManager.UpdateBattleShipStateAsync(target);
+        lock (_unitStateLock)
+        {
+            target.Health -= damage;
+            if (target.Health <= 0)
+            {
+                _battleShipManager.DestroyBattleShipAsync(target);
+            }
+            else
+            {
+                _battleShipManager.UpdateBattleShipStateAsync(target);
+            }
         }
     }
 }

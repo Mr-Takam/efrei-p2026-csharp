@@ -37,16 +37,16 @@ public class UnitDto
         DestinationSystem = unitRequest.DestinationSystem ?? System;
     }
     
-    public static UnitDto CreateUnit(CreateUnitRequest unitRequest, IClock clock = null, bool isAdmin = false)
+    public static UnitDto CreateUnit(CreateUnitRequest unitRequest, bool isAdmin = false)
     {
         switch (unitRequest.Type)
         {
             case "fighter":
-                return new Fighter(unitRequest, clock);
+                return new Fighter(unitRequest);
             case "cruiser":
-                return new Cruiser(unitRequest, clock);
+                return new Cruiser(unitRequest);
             case "bomber":
-                return new Bomber(unitRequest, clock);
+                return new Bomber(unitRequest);
             default:
                 return new UnitDto(unitRequest, isAdmin); 
         }
