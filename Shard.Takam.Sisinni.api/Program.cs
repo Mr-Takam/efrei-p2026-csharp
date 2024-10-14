@@ -30,8 +30,8 @@ var configuration = new ConfigurationManager();
 builder.Services.Configure<MapGeneratorOptions>(configuration.GetSection("shard:MapGenerator")); //revoir...
 builder.Services.AddHostedService<CombatHostedService>();
     // Battle services
-    builder.Services.AddSingleton<IBattleManager, BattleManager>();
-    builder.Services.AddSingleton<IBattleShipManager, BattleShipManager>();
+    builder.Services.AddTransient<IBattleManager, BattleManager>();
+    builder.Services.AddTransient<IBattleShipManager, BattleShipManager>();
 
 // Add Authentication for Basic Auth
 builder.Services.AddAuthentication("BasicAuthentication")

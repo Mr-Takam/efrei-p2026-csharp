@@ -8,7 +8,7 @@ namespace Shard.Takam.Sisinni.Api.Services.Battle
     {
         private readonly IBattleManager _battleManager;
         private readonly IBattleShipManager _battleShipManager;
-        private readonly object _unavailableBattleShipsLock = new object();
+        private readonly SemaphoreSlim _unavailableBattleShipsSemaphore = new SemaphoreSlim(1, 1);
         private readonly IClock _clock;
         private IShardTimer? _battleCheckTimer; // Timer to periodically check for available battleships
         private readonly List<UnitDto> _unavalaibleBattleShips = new(); 
@@ -29,7 +29,7 @@ namespace Shard.Takam.Sisinni.Api.Services.Battle
                 if (availableBattleShips.Any()) {
                     ProceedBattle(availableBattleShips, stoppingToken);
                 }
-                ProcessAvalaibleBattleShips(ref availableBattleShips);
+                ProcessAvalaibleBattleShips(availableBattleShips);
 
             }, null, TimeSpan.Zero, TimeSpan.FromMilliseconds(100));
 
@@ -50,12 +50,17 @@ namespace Shard.Takam.Sisinni.Api.Services.Battle
             await Task.WhenAll(battleTasks);
         }
 
-        public void ProcessAvalaibleBattleShips(ref List<UnitDto> newUnavalaibleBattleShips)
+        public async Task ProcessAvalaibleBattleShips(List<UnitDto> newUnavalaibleBattleShips)
         {
-            lock (_unavailableBattleShipsLock)
+            await _unavailableBattleShipsSemaphore.WaitAsync();
+            try
             {
                 _unavalaibleBattleShips.AddRange(newUnavalaibleBattleShips);
                 newUnavalaibleBattleShips.Clear();
+            }
+            finally
+            {
+                _unavailableBattleShipsSemaphore.Release();
             }
         }
 

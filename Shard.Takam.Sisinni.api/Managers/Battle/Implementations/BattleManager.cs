@@ -8,7 +8,8 @@ public class BattleManager : IBattleManager
 {
     private readonly IBattleShipManager _battleShipManager;
     private readonly IClock _clock;
-    private readonly object _unitStateLock = new object();
+    private readonly SemaphoreSlim _unitStateSemaphore = new SemaphoreSlim(1, 1);
+
 
     public BattleManager(IClock clock, IBattleShipManager battleShipManager)
     {
@@ -54,15 +55,16 @@ public class BattleManager : IBattleManager
             {
                 if (target != null) {
                     if (battleShipIsCruiser && target.Type == "bomber") {
-                        ApplyDamage(target, damage / 10);
+                        await ApplyDamageAsync(target, damage / 10);
                     }
                     else {
-                        ApplyDamage(target, damage);
+                        await ApplyDamageAsync(target, damage);
                     }
                 }
-                await Task.CompletedTask;
+                
             }
             
+            await Task.CompletedTask;
     
         }, null, TimeSpan.Zero, TimeSpan.FromMilliseconds(100)); 
 
@@ -82,19 +84,25 @@ public class BattleManager : IBattleManager
         };
     }
 
-    private void ApplyDamage(UnitDto target, int damage)
+    private async Task ApplyDamageAsync(UnitDto target, int damage)
     {
-        lock (_unitStateLock)
+        await _unitStateSemaphore.WaitAsync();  // Attente asynchrone pour entrer dans la section critique
+        try
         {
             target.Health -= damage;
             if (target.Health <= 0)
             {
-                _battleShipManager.DestroyBattleShipAsync(target);
+                await _battleShipManager.DestroyBattleShipAsync(target);
             }
             else
             {
-                _battleShipManager.UpdateBattleShipStateAsync(target);
+                await _battleShipManager.UpdateBattleShipStateAsync(target);
             }
         }
+        finally
+        {
+            _unitStateSemaphore.Release();  // Libération du sémaphore
+        }
     }
+
 }
