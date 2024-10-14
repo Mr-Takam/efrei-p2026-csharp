@@ -14,9 +14,6 @@
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleShipManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleShipManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Interfaces/IBattleShipManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Interfaces/IBattleShipManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/Bomber.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/Bomber.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/Cruiser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/Cruiser.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/Fighter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/Fighter.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Battle/CombatHostedService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Battle/CombatHostedService.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -129,8 +126,8 @@
     "929f474f-fab6-46f4-a7e0-b93de96356a2.executor": "Debug",
     "964f04af-3172-43c1-a3c6-582435d83979.executor": "Debug",
     "9a37ab5f-fe1a-4a18-8b9f-3ad21ec17907.executor": "Debug",
+    "9f98882b-ed25-42b1-9b8c-561346a8142b.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "XThreadsFramesViewSplitterKey": "0.328125",
     "a8883fe1-5a67-4d36-bb72-bea3d2f124a5.executor": "Debug",
     "aaac257a-9c65-46c4-b5dc-d3159342ba1f.executor": "Debug",
     "b292debf-2442-4fbd-a2b0-c14c37a21984.executor": "Debug",
@@ -141,6 +138,7 @@
     "ef801d2b-bb70-4532-92ab-aa8748772419.executor": "Debug",
     "f51e7d1a-1d6d-4e87-9b81-d1c408cba9f8.executor": "Debug",
     "f67a30d9-3772-4e28-9f4a-810083d22379.executor": "Debug",
+    "fe21b9bd-bc13-486c-9dd1-00b8f8759c36.executor": "Debug",
     "git-widget-placeholder": "v5",
     "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
@@ -285,7 +283,7 @@
       <workItem from="1728546872898" duration="124000" />
       <workItem from="1728547017689" duration="27931000" />
       <workItem from="1728628302061" duration="28393000" />
-      <workItem from="1728723067430" duration="49143000" />
+      <workItem from="1728723067430" duration="63587000" />
     </task>
     <servers />
   </component>
@@ -460,19 +458,6 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
-          <line>252</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'BomberVsBomber_KillsEachOtherAfter60Sec'">
-            <startOffsets>
-              <option value="8576" />
-            </startOffsets>
-            <endOffsets>
-              <option value="8625" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="671" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
           <line>84</line>
           <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'FighterVsBomber_6sec_FighterInflicts10dmg'">
             <startOffsets>
@@ -512,19 +497,6 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
-          <line>320</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'CombatUnits_Priority'">
-            <startOffsets>
-              <option value="11083" />
-            </startOffsets>
-            <endOffsets>
-              <option value="11137" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="724" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
           <line>344</line>
           <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'AssertAttackedFirstAndNotSecond'">
             <startOffsets>
@@ -548,6 +520,149 @@
             </endOffsets>
           </properties>
           <option name="timeStamp" value="730" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>330</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'CombatUnits_Priority'">
+            <startOffsets>
+              <option value="11548" />
+            </startOffsets>
+            <endOffsets>
+              <option value="11597" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="745" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>18</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'FighterVsCruiser_5sec_Nothing'">
+            <startOffsets>
+              <option value="586" />
+            </startOffsets>
+            <endOffsets>
+              <option value="635" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="751" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>159</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'CruiserVsBomber_5sec_Nothing'">
+            <startOffsets>
+              <option value="5411" />
+            </startOffsets>
+            <endOffsets>
+              <option value="5460" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="752" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>160</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'CruiserVsBomber_5sec_Nothing'">
+            <startOffsets>
+              <option value="5469" />
+            </startOffsets>
+            <endOffsets>
+              <option value="5546" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="753" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>141</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'FighterVsBomber_6sec_atEndOFMinute_BomberKillsFighter'">
+            <startOffsets>
+              <option value="4908" />
+            </startOffsets>
+            <endOffsets>
+              <option value="4957" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="754" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>211</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'CruiserVsBomber_60sec_CruiserInflicts60dmg'">
+            <startOffsets>
+              <option value="7255" />
+            </startOffsets>
+            <endOffsets>
+              <option value="7305" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="755" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>268</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'FighterVsFighter_KillsEachOtherAfter48Sec'">
+            <startOffsets>
+              <option value="9142" />
+            </startOffsets>
+            <endOffsets>
+              <option value="9192" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="761" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>177</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'CruiserVsBomber_6sec_CruiserInflicts6dmg'">
+            <startOffsets>
+              <option value="6067" />
+            </startOffsets>
+            <endOffsets>
+              <option value="6116" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="763" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>180</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'CruiserVsBomber_6sec_CruiserInflicts6dmg'">
+            <startOffsets>
+              <option value="6199" />
+            </startOffsets>
+            <endOffsets>
+              <option value="6240" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="765" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>76</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'FighterVsBomber_5sec_Nothing'">
+            <startOffsets>
+              <option value="2613" />
+            </startOffsets>
+            <endOffsets>
+              <option value="2654" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="770" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>143</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'FighterVsBomber_6sec_atEndOFMinute_BomberKillsFighter'">
+            <startOffsets>
+              <option value="4967" />
+            </startOffsets>
+            <endOffsets>
+              <option value="5017" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="772" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

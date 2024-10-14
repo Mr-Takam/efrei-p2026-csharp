@@ -35,35 +35,38 @@ public class BattleManager : IBattleManager
                 throw new ArgumentException("Unsupported unit type");
         }
     }
-
+    
     private async Task StartSharedCombatTimer(UnitDto unit, int damage, int shootInterval, bool battleShipIsCruiser = false)
     {
         IShardTimer? timer = null;
-
+        
+        
         timer = _clock.CreateTimer(async _ =>
         {
+            if (await _battleShipManager.GetBattleshipHealth(unit.Id) <= 0) {
+                timer?.Dispose();  
+            }
+
             var target = await SelectTarget(unit);
 
-            if (target != null) {
-                if (battleShipIsCruiser && target.Type == "bomber") {
-                    ApplyDamage(target, damage / 10); 
-                }
-                else {
-                    ApplyDamage(target, damage); 
+            if (_clock.Now.Second%shootInterval == 0)
+            {
+                if (target != null) {
+                    if (battleShipIsCruiser && target.Type == "bomber") {
+                        ApplyDamage(target, damage / 10);
+                    }
+                    else {
+                        ApplyDamage(target, damage);
+                    }
                 }
             }
 
-            if (await _battleShipManager.GetBattleshipHealth(unit.Id) <= 0) {
-                timer?.Dispose();
-            }
-
-        }, null, _battleShipManager.CalculateRemainingTimeUntilFirstShot(unit, _clock), TimeSpan.FromSeconds(shootInterval)); 
+    
+        }, null, TimeSpan.Zero, TimeSpan.FromMilliseconds(100)); 
 
         await Task.CompletedTask;
     }
-
-
-
+  
     private async Task<UnitDto?> SelectTarget(UnitDto attacker)
     {
         var enemyUnits = await _battleShipManager.GetEnemyShipsOnRange(attacker);

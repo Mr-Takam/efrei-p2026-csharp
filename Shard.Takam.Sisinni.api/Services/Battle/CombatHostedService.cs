@@ -30,7 +30,7 @@ namespace Shard.Takam.Sisinni.Api.Services.Battle
                 }
                 ProcessAvalaibleBattleShips(ref availableBattleShips);
 
-            }, null, TimeSpan.Zero, TimeSpan.FromMilliseconds(500));
+            }, null, TimeSpan.Zero, TimeSpan.FromMilliseconds(100));
 
             return Task.CompletedTask;
         }
@@ -57,7 +57,6 @@ namespace Shard.Takam.Sisinni.Api.Services.Battle
 
         public override async Task StopAsync(CancellationToken stoppingToken)
         {
-            // Dispose of the timer when stopping to avoid further executions
             _battleCheckTimer?.Dispose();
             await base.StopAsync(stoppingToken);
         }
