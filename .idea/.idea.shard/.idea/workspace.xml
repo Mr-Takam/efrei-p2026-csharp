@@ -9,7 +9,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="831d8d99-5af0-456e-9f1d-b60a8b68ae4c" name="Changes" comment="" />
+    <list default="true" id="831d8d99-5af0-456e-9f1d-b60a8b68ae4c" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/BattleShip/Interface/ICombatUnit.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.shard/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.shard/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleShipManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleShipManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Interfaces/IBattleManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Interfaces/IBattleManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Interfaces/IBattleShipManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Interfaces/IBattleShipManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UserDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UserDto.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/Bomber.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/BattleShip/Implémentations/Bomber.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/Cruiser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/BattleShip/Implémentations/Cruiser.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/Fighter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/BattleShip/Implémentations/Fighter.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Battle/CombatHostedService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Battle/CombatHostedService.cs" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -278,7 +290,7 @@
       <workItem from="1728546872898" duration="124000" />
       <workItem from="1728547017689" duration="27931000" />
       <workItem from="1728628302061" duration="28393000" />
-      <workItem from="1728723067430" duration="67530000" />
+      <workItem from="1728723067430" duration="77566000" />
     </task>
     <servers />
   </component>
@@ -439,19 +451,6 @@
           <option name="timeStamp" value="645" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Unit/Implementations/TravelManager.cs</url>
-          <line>44</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Takam.Sisinni.api\Managers\Unit\Implementations\TravelManager.cs" containingFunctionPresentation="Method 'ManageUnitArrivalAsync'">
-            <startOffsets>
-              <option value="1262" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1332" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="661" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
           <line>84</line>
           <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'FighterVsBomber_6sec_FighterInflicts10dmg'">
@@ -489,19 +488,6 @@
             </endOffsets>
           </properties>
           <option name="timeStamp" value="718" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
-          <line>344</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'AssertAttackedFirstAndNotSecond'">
-            <startOffsets>
-              <option value="11968" />
-            </startOffsets>
-            <endOffsets>
-              <option value="12014" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="725" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
@@ -671,6 +657,19 @@
             </endOffsets>
           </properties>
           <option name="timeStamp" value="776" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.GenericUnitTests.cs</url>
+          <line>244</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.GenericUnitTests.cs" containingFunctionPresentation="Method 'GetUnit_IfLessOrEqualThan2secAway_WaitsUntilArrived'">
+            <startOffsets>
+              <option value="9123" />
+            </startOffsets>
+            <endOffsets>
+              <option value="9160" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="779" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

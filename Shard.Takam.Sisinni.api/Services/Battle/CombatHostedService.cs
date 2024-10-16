@@ -43,7 +43,7 @@ namespace Shard.Takam.Sisinni.Api.Services.Battle
             foreach (var unit in newBattleShip) {
                 var combatTask = Task.Run(async () =>
                 {
-                    await _battleManager.EngageBattleAsync(unit);
+                    await _battleManager.EngageBattleAsync(unit, _clock);
                 }, stoppingToken);
                 battleTasks.Add(combatTask);
             }

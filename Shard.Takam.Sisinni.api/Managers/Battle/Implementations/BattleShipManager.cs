@@ -2,6 +2,7 @@
 using Shard.Takam.Sisinni.Api.Managers.Battle.Interfaces;
 using Shard.Takam.Sisinni.Api.Managers.User.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
+using Shard.Takam.Sisinni.Api.Models.Dtos.BattleShip.Interface;
 
 namespace Shard.Takam.Sisinni.Api.Managers.Battle.Implementations;
 
@@ -15,7 +16,7 @@ public class BattleShipManager : IBattleShipManager
         _userManager = userManager;
     }
 
-    public async Task<List<UnitDto>> GetAllBattleShips()
+    private async Task<List<UnitDto>> GetAllBattleShips()
     {
         var users = await _userManager.GetAllUsersAsync();
 
@@ -64,9 +65,26 @@ public class BattleShipManager : IBattleShipManager
                 return battleship.GetHealth(); 
             }
         }
+        await Task.CompletedTask;
         throw new ArgumentException($"Battleship with ID {battleShipId} not found.");
     }
 
+    public int GetShootingIntervale(UnitDto unit) {
+        if (unit is ICombatUnit combatUnit)
+        {
+            return combatUnit.ShootInterval;
+        }
+        throw new InvalidOperationException("L'unité n'est pas un vaisseau de combat.");
+    }
+
+    public int GetFirePower(UnitDto unit) {
+        if (unit is ICombatUnit combatUnit)
+        {
+            return combatUnit.FirePower;
+        }
+        throw new InvalidOperationException("L'unité n'est pas un vaisseau de combat.");
+    }
+    
     public async Task DestroyBattleShipAsync(UnitDto unit)
     {
         var currentUser = await _userManager.GetUserByUnitIdAsync(unit.Id);
@@ -76,8 +94,7 @@ public class BattleShipManager : IBattleShipManager
     public async Task UpdateBattleShipStateAsync(UnitDto unit)
     {
         var currentUser = await _userManager.GetUserByUnitIdAsync(unit.Id);
-        currentUser.RemoveUnitById(unit.Id);
-        currentUser.AddUnit(unit);
+        currentUser.UpdateUnit(unit);
         await Task.CompletedTask; 
     }
 }

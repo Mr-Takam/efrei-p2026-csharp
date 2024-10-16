@@ -1,9 +1,10 @@
 ﻿using Shard.Shared.Core;
+using Shard.Takam.Sisinni.Api.Models.Dtos.BattleShip.Interface;
 using Shard.Takam.Sisinni.Api.Models.Request;
 
 namespace Shard.Takam.Sisinni.Api.Models.Dtos;
 
-public class Fighter : UnitDto
+public class Fighter : UnitDto, ICombatUnit
 {
     
     public Fighter(CreateUnitRequest unitRequest)
@@ -11,7 +12,8 @@ public class Fighter : UnitDto
         Health = 80;
     }
     
-    public int CanonDamage => 10;
-    public int CanonShootInterval => 6;
+    private int CanonDamage => 10;
+    public int FirePower => CanonDamage;
+    public int ShootInterval => 6;
     public List<string>  Priority => new List<string>() { "bomber", "fighter", "cruiser" };
 }

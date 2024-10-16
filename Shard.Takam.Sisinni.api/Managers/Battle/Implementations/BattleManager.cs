@@ -7,43 +7,32 @@ namespace Shard.Takam.Sisinni.Api.Managers.Battle.Implementations;
 public class BattleManager : IBattleManager
 {
     private readonly IBattleShipManager _battleShipManager;
-    private readonly IClock _clock;
     private readonly SemaphoreSlim _unitStateSemaphore = new SemaphoreSlim(1, 1);
 
 
-    public BattleManager(IClock clock, IBattleShipManager battleShipManager)
+    public BattleManager(IBattleShipManager battleShipManager)
     {
-        _clock = clock;
         _battleShipManager = battleShipManager;
     }
 
-    public async Task EngageBattleAsync(UnitDto unit)
+    public async Task EngageBattleAsync(UnitDto unit, IClock clock)
     {
-        switch (unit)
-        {
-            case Fighter fighter:
-                await StartSharedCombatTimer(fighter, fighter.CanonDamage, fighter.CanonShootInterval);
-                break;
-
-            case Cruiser cruiser:
-                await StartSharedCombatTimer(cruiser, cruiser.GetTotalCanonDamage(), cruiser.CanonShootInterval, true);
-                break;
-
-            case Bomber bomber:
-                await StartSharedCombatTimer(bomber, bomber.BombeDamage, bomber.CanonShootInterval);
-                break;
-
-            default:
-                throw new ArgumentException("Unsupported unit type");
+        if (unit is Cruiser) {
+            await StartSharedCombatTimer(unit, clock, true);
+        }
+        else {
+            await StartSharedCombatTimer(unit, clock);
         }
     }
     
-    private async Task StartSharedCombatTimer(UnitDto unit, int damage, int shootInterval, bool battleShipIsCruiser = false)
+    private async Task StartSharedCombatTimer(UnitDto unit, IClock clock, bool battleShipIsCruiser = false)
     {
+  
         IShardTimer? timer = null;
+        int shootInterval = _battleShipManager.GetShootingIntervale(unit);
+        int damage = _battleShipManager.GetFirePower(unit);
         
-        
-        timer = _clock.CreateTimer(async _ =>
+        timer = clock.CreateTimer(async _ =>
         {
             if (await _battleShipManager.GetBattleshipHealth(unit.Id) <= 0) {
                 timer?.Dispose();  
@@ -51,7 +40,7 @@ public class BattleManager : IBattleManager
 
             var target = await SelectTarget(unit);
 
-            if (_clock.Now.Second%shootInterval == 0)
+            if (clock.Now.Second % shootInterval == 0)
             {
                 if (target != null) {
                     if (battleShipIsCruiser && target.Type == "bomber") {
@@ -60,14 +49,14 @@ public class BattleManager : IBattleManager
                     else {
                         await ApplyDamageAsync(target, damage);
                     }
-                }
-                
+                }                
             }
             
             await Task.CompletedTask;
     
         }, null, TimeSpan.Zero, TimeSpan.FromMilliseconds(100)); 
 
+        
         
     }
   
@@ -90,17 +79,14 @@ public class BattleManager : IBattleManager
         try
         {
             target.Health -= damage;
-            if (target.Health <= 0)
-            {
+            if (target.Health <= 0) {
                 await _battleShipManager.DestroyBattleShipAsync(target);
             }
-            else
-            {
+            else {
                 await _battleShipManager.UpdateBattleShipStateAsync(target);
             }
         }
-        finally
-        {
+        finally {
             _unitStateSemaphore.Release();  // Libération du sémaphore
         }
     }

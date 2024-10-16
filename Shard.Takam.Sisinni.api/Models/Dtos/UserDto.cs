@@ -59,6 +59,21 @@ public class UserDto
             _units.Remove(unitToRemove);
         }
     }
+    public void UpdateUnit(UnitDto updatedUnit)
+    {
+        if (string.IsNullOrEmpty(updatedUnit.Id))
+            throw new ArgumentException("Unit ID cannot be null or empty", nameof(updatedUnit.Id));
+        
+        var existingUnit = _units.FirstOrDefault(unit => unit.Id == updatedUnit.Id);
+    
+        if (existingUnit == null)
+        {
+            throw new InvalidOperationException($"Unit with ID '{updatedUnit.Id}' not found.");
+        }
+
+        existingUnit.Health = updatedUnit.Health;
+    }
+
     
     public List<BuildingDto> AvailableBuilding() => Buildings.Where(b => b.IsBuilt).ToList();
     public void AddBuilding(BuildingDto building)
