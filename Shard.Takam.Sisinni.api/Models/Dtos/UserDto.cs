@@ -75,6 +75,13 @@ public class UserDto
     }
 
     
+    public void ApplyDamage(string unitId, int damage)
+    {
+        var existingUnit = _units.FirstOrDefault(unit => unit.Id == unitId);
+        existingUnit.Health -= damage;
+    }
+    
+    
     public List<BuildingDto> AvailableBuilding() => Buildings.Where(b => b.IsBuilt).ToList();
     public void AddBuilding(BuildingDto building)
     {

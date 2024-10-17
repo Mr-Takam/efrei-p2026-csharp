@@ -10,16 +10,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="831d8d99-5af0-456e-9f1d-b60a8b68ae4c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/BattleShip/Interface/ICombatUnit.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.shard/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.shard/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleManager.cs" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleShipManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleShipManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Interfaces/IBattleManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Interfaces/IBattleManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Interfaces/IBattleManager.cs" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Interfaces/IBattleShipManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Interfaces/IBattleShipManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UserDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UserDto.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/Bomber.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/BattleShip/Implémentations/Bomber.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/Cruiser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/BattleShip/Implémentations/Cruiser.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/Fighter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/BattleShip/Implémentations/Fighter.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/UnitDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/UnitDto.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Program.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Battle/CombatHostedService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Battle/CombatHostedService.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -48,6 +46,7 @@
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/294078ecfce6fdb942ecfee089f09717de7a6fcfe5efd9fdb6f4f93c0fb4813/ActionMethodExecutor.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/2c8e7ca976f350cba9836d5565dac56b11e0b56656fa786460eb1395857a6fa/ThrowHelper.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/2e49d132ea68ff47071c64476ae29138fa965dc555ef7c3f4991586431de241/Task.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/2ec160d423aad657354dc9a131203dc51844dc105bb7d6e906949b8f3b75671/Host.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/32fa1d4170cfe8aa6fd1bef462d1cafdd98b7393ce738730d93f4077c6d4ae49/TestOutputHelper.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/3684e888fd93508450e2f4b0d7d38bee648cba98882592491596fc79375185f/SwaggerMiddleware.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/3965deb13a37647a5a8015a2a5b23a50f5db9329b3537cdbdf7566746e545bcf/BackgroundService.cs" root0="FORCE_HIGHLIGHTING" />
@@ -61,6 +60,7 @@
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/781ebca67bd71532948352c2c24f8db410449e3c21f7191a17bf21348cd4fed4/SwaggerUIMiddleware.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/7e826613f547f2d9c455f2abc0a6848c40218bb446eeb37f655ceaa16f87762/Assert.Exceptions.Async.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/7f57eabcbac458cf4626a4c98a761414f5ed3895280f4d415e5cf53cc2abf/SimpleWorkItem.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/833e9913cfea894121d36df3dbe63f69583989396ff52191a29aa53a4dd49941/Cast.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/879e3173b4f82be9a07b4366bcbf46161cc43f2bd9e494df2d923810e3c48/ControllerActionInvoker.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/9133a9652c40f25fd0942c8d926d35b748f04837845f3839b4e5803b5ec0/AsyncToSyncAdapter.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/918aa32966267955c2bcd6ecbee8af7ab7d84b7cb6cef6443c7b1cd33546d6e/AuthorizationMiddleware.cs" root0="FORCE_HIGHLIGHTING" />
@@ -107,7 +107,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     ".NET Launch Settings Profile.Shard.Takam.Sisinni.Api: IIS Express.executor": "Run",
-    ".NET Launch Settings Profile.Shard.Takam.Sisinni.Api: http.executor": "Run",
+    ".NET Launch Settings Profile.Shard.Takam.Sisinni.Api: http.executor": "Debug",
     "0812ad85-87d2-41de-8ad6-145e1b77239f.executor": "Debug",
     "0853a9f6-97cb-4218-8347-d442d96d6a9d.executor": "Debug",
     "0941d423-1e33-4414-990e-7685382ccf33.executor": "Debug",
@@ -120,6 +120,7 @@
     "33393300-bd1f-4e9b-8c06-29400492f286.executor": "Debug",
     "44886857-8f52-489e-a9ae-d18f3d4dd831.executor": "Debug",
     "44a6731d-a0fd-4d5a-a67e-754ad3b5c7df.executor": "Debug",
+    "47e9cd5f-5def-4762-bb42-d06db7d9489d.executor": "Debug",
     "482e24e9-8c2b-468f-9e63-d76a0691a961.executor": "Debug",
     "4b40e4d6-2c6f-4672-95e2-c76dc6b3d350.executor": "Debug",
     "5081f637-2e2b-4690-bcd9-6902ec0f7058.executor": "Debug",
@@ -135,6 +136,7 @@
     "9a37ab5f-fe1a-4a18-8b9f-3ad21ec17907.executor": "Debug",
     "9f98882b-ed25-42b1-9b8c-561346a8142b.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "XThreadsFramesViewSplitterKey": "0.8167939",
     "a8883fe1-5a67-4d36-bb72-bea3d2f124a5.executor": "Debug",
     "aaac257a-9c65-46c4-b5dc-d3159342ba1f.executor": "Debug",
     "b292debf-2442-4fbd-a2b0-c14c37a21984.executor": "Debug",
@@ -291,6 +293,8 @@
       <workItem from="1728547017689" duration="27931000" />
       <workItem from="1728628302061" duration="28393000" />
       <workItem from="1728723067430" duration="77566000" />
+      <workItem from="1729162275797" duration="69000" />
+      <workItem from="1729162365801" duration="5403000" />
     </task>
     <servers />
   </component>
@@ -478,32 +482,6 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
-          <line>262</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'FighterVsFighter_KillsEachOtherAfter48Sec'">
-            <startOffsets>
-              <option value="8894" />
-            </startOffsets>
-            <endOffsets>
-              <option value="8933" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="718" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
-          <line>271</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'FighterVsFighter_KillsEachOtherAfter48Sec'">
-            <startOffsets>
-              <option value="9273" />
-            </startOffsets>
-            <endOffsets>
-              <option value="9307" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="730" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
           <line>330</line>
           <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'CombatUnits_Priority'">
             <startOffsets>
@@ -566,32 +544,6 @@
             </endOffsets>
           </properties>
           <option name="timeStamp" value="754" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
-          <line>211</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'CruiserVsBomber_60sec_CruiserInflicts60dmg'">
-            <startOffsets>
-              <option value="7255" />
-            </startOffsets>
-            <endOffsets>
-              <option value="7305" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="755" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
-          <line>268</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'FighterVsFighter_KillsEachOtherAfter48Sec'">
-            <startOffsets>
-              <option value="9142" />
-            </startOffsets>
-            <endOffsets>
-              <option value="9192" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="761" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
@@ -670,6 +622,45 @@
             </endOffsets>
           </properties>
           <option name="timeStamp" value="779" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>210</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'CruiserVsBomber_60sec_CruiserInflicts60dmg'">
+            <startOffsets>
+              <option value="7174" />
+            </startOffsets>
+            <endOffsets>
+              <option value="7246" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="784" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>297</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'CruiserVsCruiser_KillsEachOtherAfter60Sec'">
+            <startOffsets>
+              <option value="10201" />
+            </startOffsets>
+            <endOffsets>
+              <option value="10247" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="789" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.CombatTests.cs</url>
+          <line>250</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.CombatTests.cs" containingFunctionPresentation="Method 'BomberVsBomber_KillsEachOtherAfter60Sec'">
+            <startOffsets>
+              <option value="8533" />
+            </startOffsets>
+            <endOffsets>
+              <option value="8566" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="791" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
