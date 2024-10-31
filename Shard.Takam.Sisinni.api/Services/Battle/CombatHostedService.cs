@@ -1,73 +1,88 @@
-﻿using Shard.Takam.Sisinni.Api.Managers.Battle.Interfaces;
+﻿﻿using Shard.Takam.Sisinni.Api.Managers.Battle.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
-using Shard.Shared.Core; 
+using Shard.Shared.Core;
+using Shard.Takam.Sisinni.Api.Managers.User.Interfaces;
+using Shard.Takam.Sisinni.Api.Models.Dtos.BattleShip.Interface;
 
 namespace Shard.Takam.Sisinni.Api.Services.Battle
 {
     public class CombatHostedService : BackgroundService
     {
-        private readonly IBattleManager _battleManager;
+        private readonly IUserManager _userManager;
         private readonly IBattleShipManager _battleShipManager;
-        private readonly SemaphoreSlim _unavailableBattleShipsSemaphore = new SemaphoreSlim(1, 1);
         private readonly IClock _clock;
-        private IShardTimer? _battleCheckTimer; // Timer to periodically check for available battleships
-        private readonly List<UnitDto> _unavalaibleBattleShips = new(); 
+        private IShardTimer? _battleCheckTimer; 
+        
 
-        public CombatHostedService(IBattleManager battleManager, IBattleShipManager battleShipManager, IClock clock) 
+        public CombatHostedService(IUserManager userManager, IBattleShipManager battleShipManager, IClock clock)
         {
-            _battleManager = battleManager;
-            _battleShipManager = battleShipManager;
+            _userManager = userManager;
             _clock = clock;
+            _battleShipManager = battleShipManager;
         }
 
-        protected override Task ExecuteAsync(CancellationToken stoppingToken)
+        protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
             _battleCheckTimer = _clock.CreateTimer(async _ =>
             {
-                var availableBattleShips = await _battleShipManager.GetAvalaibleBattleShips(_unavalaibleBattleShips);
-                
-                if (availableBattleShips.Any()) {
-                    ProceedBattle(availableBattleShips, stoppingToken);
-                }
-                ProcessAvalaibleBattleShips(availableBattleShips);
-
-            }, null, TimeSpan.Zero, TimeSpan.FromMilliseconds(100));
-
-            return Task.CompletedTask;
-        }
-
-        private async void ProceedBattle(List<UnitDto> newBattleShip, CancellationToken stoppingToken)
-        {
-            var battleTasks = new List<Task>();
-            
-            foreach (var unit in newBattleShip) {
-                var combatTask = Task.Run(async () =>
+                var users = await _userManager.GetAllUsersAsync();
+                foreach (var user in users)
                 {
-                    await _battleManager.EngageBattleAsync(unit, _clock);
-                }, stoppingToken);
-                battleTasks.Add(combatTask);
-            }
-            await Task.WhenAll(battleTasks);
+                    var combatUnits = user.Units.OfType<ICombatUnit>();
+
+                    foreach (var unit in combatUnits) {
+                        if (_clock.Now.Second % unit.ShootInterval == 0) {
+                            var target = SelectTarget(unit, users, user);
+                            ApplyDamageAsync(unit as UnitDto, target, unit.FirePower);
+                        }
+                    }
+                }
+                DisposeDestroyedBattleShipAsync(users);
+                await Task.CompletedTask;
+            }, null, TimeSpan.Zero, TimeSpan.FromSeconds(2)); 
+        }
+        
+        
+        private UnitDto? SelectTarget(ICombatUnit attacker, List<UserDto> allUsers, UserDto currentUser)
+        {
+            var enemyUnits = allUsers
+                .Where(u => u != currentUser)  
+                .SelectMany(u => u.Units.OfType<ICombatUnit>())  
+                .Cast<UnitDto>()  
+                .ToList();  
+
+            
+            return attacker switch {
+                Fighter fighter => enemyUnits.OrderBy(u => fighter.Priority.IndexOf(u.Type)).FirstOrDefault(),
+                Cruiser cruiser => enemyUnits.OrderBy(u => cruiser.Priority.IndexOf(u.Type)).FirstOrDefault(),
+                Bomber bomber => enemyUnits.OrderBy(u => bomber.Priority.IndexOf(u.Type)).FirstOrDefault(),
+                _ => null
+            };
         }
 
-        public async Task ProcessAvalaibleBattleShips(List<UnitDto> newUnavalaibleBattleShips)
+        public async Task ApplyDamageAsync(UnitDto unit, UnitDto target, int damage)
         {
-            await _unavailableBattleShipsSemaphore.WaitAsync();
-            try
-            {
-                _unavalaibleBattleShips.AddRange(newUnavalaibleBattleShips);
-                newUnavalaibleBattleShips.Clear();
+            if (unit is Cruiser && target is Bomber) {
+                await _battleShipManager.UpdateBattleShipStateAsync(target.Id, damage/10);
             }
-            finally
-            {
-                _unavailableBattleShipsSemaphore.Release();
+            else {
+                await _battleShipManager.UpdateBattleShipStateAsync(target.Id, damage);
             }
         }
 
-        public override async Task StopAsync(CancellationToken stoppingToken)
+        public async Task DisposeDestroyedBattleShipAsync(List<UserDto> allUsers)
         {
-            _battleCheckTimer?.Dispose();
-            await base.StopAsync(stoppingToken);
+            foreach (var user in allUsers)
+            {
+                var combatUnits = user.Units.OfType<ICombatUnit>();
+                
+                foreach (UnitDto unit in combatUnits.ToList()) {
+                    if (unit.Health <= 0) {
+                        await _battleShipManager.DestroyBattleShipAsync(unit);
+                    }
+                }
+
+            }
         }
     }
 }

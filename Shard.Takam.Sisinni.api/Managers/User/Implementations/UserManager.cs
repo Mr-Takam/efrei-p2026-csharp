@@ -53,21 +53,72 @@ public class UserManager : IUserManager
     {
         var user = GetUserById(userId);
         if (user == null) return false;
-
+        
+        
         var unit = user.Units.FirstOrDefault(u => u.Id == unitId);
-        if (unit == null)
-        {
+        if (unit == null) {
+            if (updatedUnit.Type == "cargo" && !CargoValidator(user, updatedUnit)) return false;
             user.AddUnit(updatedUnit);
         }
-        else
-        {
+        else {
             unit.ChangeSystem(updatedUnit.System);
             unit.ChangePlanet(updatedUnit.Planet);
         }
 
+        if (updatedUnit.Type == "cargo") {
+            var deltaResources = EvaluateCargoResourcesDelta(updatedUnit, unit);
+            ManageRessources(user, deltaResources);
+        }
+        
         return true;
     }
 
+    private bool CargoValidator(UserDto user, UnitDto cargo) {
+        return cargo.ResourcesQuantity.All(item => 
+            user.ResourcesQuantity.ContainsKey(item.Key) && user.ResourcesQuantity[item.Key] >= item.Value
+        ) && HasStarportInSameLocation(user, cargo);
+    }
+
+    private bool HasStarportInSameLocation(UserDto user, UnitDto cargo) {
+        return user.Buildings.Any(building => 
+            building.Type == "starport" && 
+            building.System == cargo.System && 
+            building.Planet == cargo.Planet
+        );
+    }
+
+    private Dictionary<string, int> EvaluateCargoResourcesDelta(UnitDto cargoCurrentResources, UnitDto? cargoPreviousResources)
+    {
+        if (cargoPreviousResources == null) return cargoCurrentResources.ResourcesQuantity;
+        
+        var deltaResources = cargoCurrentResources.ResourcesQuantity?
+            .Select(currentResource =>
+            {
+                int previousQuantity = cargoPreviousResources.ResourcesQuantity.ContainsKey(currentResource.Key)
+                    ? cargoPreviousResources.ResourcesQuantity[currentResource.Key]
+                    : 0;
+                return new { currentResource.Key, Delta = currentResource.Value - previousQuantity };
+            })
+            .Concat(
+                cargoPreviousResources.ResourcesQuantity
+                    .Where(previousResource => !cargoCurrentResources.ResourcesQuantity.ContainsKey(previousResource.Key))
+                    .Select(previousResource => new { Key = previousResource.Key, Delta = -previousResource.Value })
+            )
+            .ToDictionary(x => x.Key, x => x.Delta);
+
+        return deltaResources;
+    }
+    
+    private void ManageRessources(UserDto user, Dictionary<string, int> cargoResources)
+    {
+        user.ResourcesQuantity = user.ResourcesQuantity.ToDictionary(
+            item => item.Key, 
+            item => cargoResources.ContainsKey(item.Key) 
+                ? item.Value - cargoResources[item.Key] 
+                : item.Value
+        );
+    }
+    
     public UserDto HandleUser(UserDto user, bool isAdmin)
     {
         var existingUser = _users.FirstOrDefault(u => u.Id == user.Id);

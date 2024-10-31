@@ -36,6 +36,7 @@ public class UserResourceManager:IUserResourceManager
             "fighter" => new Dictionary<string, int> { { "iron", 20 }, { "aluminium", 10 } },
             "bomber" => new Dictionary<string, int> { { "iron", 30 }, { "titanium", 10 } },
             "cruiser" => new Dictionary<string, int> { { "iron", 60 }, { "gold", 20 } },
+            "cargo" => new Dictionary<string, int>{{ "carbon", 10 }, { "iron", 10 }, { "gold", 5 }},
             _ => throw new InvalidOperationException($"Unknown unit type: {unitType}")
         };
     }

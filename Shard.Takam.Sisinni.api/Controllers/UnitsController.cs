@@ -48,10 +48,10 @@ public class UnitsController : ControllerBase
             return BadRequest(new { message = "System must be provided." });
         }
 
-        if (isAdmin)
+        if (isAdmin || unitRequest.Type == "cargo")
         {
             var newUnit = _unitService.SetAsNewUnit(unitRequest);
-            _userService.AddUnitToUser(userId, unitId, newUnit);
+            if (!_userService.AddUnitToUser(userId, unitId, newUnit)) return BadRequest();
             return newUnit;
         }
         

@@ -20,7 +20,7 @@ public class StarportManager:IStarportManager
         if (!_starportQueues.ContainsKey(starport.Id))
             _starportQueues[starport.Id] = new List<UnitDto>();
         
-        var queueItem = new UnitDto(starport.System, starport.Planet);
+        var queueItem = new UnitDto(starport.System, starport.Planet, unitType);
         _starportQueues[starport.Id].Add(queueItem);
 
         return queueItem;
