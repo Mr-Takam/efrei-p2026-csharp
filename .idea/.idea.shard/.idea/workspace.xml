@@ -10,25 +10,22 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="831d8d99-5af0-456e-9f1d-b60a8b68ae4c" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Unit/Implementations/CargoManager.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Unit/Interfaces/ICargoManager.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/Wormholes.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.shard/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.shard/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Shared.Core/IClock.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Shared.Core/IClock.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/UnitsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/UnitsController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleManager.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleShipManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Implementations/BattleShipManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Interfaces/IBattleManager.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Interfaces/IBattleShipManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Battle/Interfaces/IBattleShipManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Building/Implementations/BuildingManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Building/Implementations/BuildingManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Building/Implementations/StarportManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Building/Implementations/StarportManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Implementations/ResourceManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/System/Implementations/ResourceManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Unit/Implementations/UnitManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Unit/Implementations/UnitManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/BasicAuthentificationhandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/BasicAuthentificationhandler.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/UserManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/UserManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/UserResourceManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/UserResourceManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UserDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/UserDto.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Interfaces/IUserManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Interfaces/IUserManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/UnitDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Dtos/units.Dtos/UnitDto.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Request/CreateUnitQueueRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Request/CreateUnitQueueRequest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Request/CreateUnitRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Models/Request/CreateUnitRequest.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Battle/CombatHostedService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/Battle/CombatHostedService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/User/Implementations/UserService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/User/Implementations/UserService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/User/Interfaces/IUserService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/Services/User/Interfaces/IUserService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/Shard.Takam.Sisinni.api/appsettings.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,6 +34,13 @@
   </component>
   <component name="DpaMonitoringSettings">
     <option name="autoShow" value="false" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JSON File" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -151,6 +155,7 @@
     "9a37ab5f-fe1a-4a18-8b9f-3ad21ec17907.executor": "Debug",
     "9f98882b-ed25-42b1-9b8c-561346a8142b.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "XThreadsFramesViewSplitterKey": "0.65753424",
     "a8883fe1-5a67-4d36-bb72-bea3d2f124a5.executor": "Debug",
     "aaac257a-9c65-46c4-b5dc-d3159342ba1f.executor": "Debug",
     "b292debf-2442-4fbd-a2b0-c14c37a21984.executor": "Debug",
@@ -159,6 +164,7 @@
     "cf929715-c89c-4998-812d-70011fde8ce3.executor": "Debug",
     "dca77815-1e2a-42d2-b0f9-7f3baa53247c.executor": "Debug",
     "dcda26d1-8693-485c-b233-7a4d4070c7d4.executor": "Debug",
+    "e2f1e33c-7dec-40ca-a7b1-c3176f90e966.executor": "Debug",
     "ef801d2b-bb70-4532-92ab-aa8748772419.executor": "Debug",
     "f51e7d1a-1d6d-4e87-9b81-d1c408cba9f8.executor": "Debug",
     "f67a30d9-3772-4e28-9f4a-810083d22379.executor": "Debug",
@@ -369,19 +375,6 @@
             </endOffsets>
           </properties>
           <option name="timeStamp" value="546" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.GenericUnitTests.cs</url>
-          <line>56</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.GenericUnitTests.cs" containingFunctionPresentation="Method 'PutNonExistingUnitAsUnauthenticated'">
-            <startOffsets>
-              <option value="2070" />
-            </startOffsets>
-            <endOffsets>
-              <option value="2382" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="591" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.UserTests.cs</url>
@@ -645,45 +638,6 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.StarportTests.cs</url>
-          <line>402</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.StarportTests.cs" containingFunctionPresentation="Method 'CanLoadAndUnloadSomeResourcesFromCargoAtTheSameTime'">
-            <startOffsets>
-              <option value="14112" />
-            </startOffsets>
-            <endOffsets>
-              <option value="14185" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="841" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.StarportTests.cs</url>
-          <line>395</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.StarportTests.cs" containingFunctionPresentation="Method 'CanLoadAndUnloadSomeResourcesFromCargoAtTheSameTime'">
-            <startOffsets>
-              <option value="13835" />
-            </startOffsets>
-            <endOffsets>
-              <option value="13882" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="845" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.StarportTests.cs</url>
-          <line>446</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.StarportTests.cs" containingFunctionPresentation="Method 'CannotLoadOrUnloadResourcesIfNoStarport'">
-            <startOffsets>
-              <option value="15538" />
-            </startOffsets>
-            <endOffsets>
-              <option value="15576" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="875" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.StarportTests.cs</url>
           <line>450</line>
           <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.StarportTests.cs" containingFunctionPresentation="Method 'CannotLoadOrUnloadResourcesIfNoStarport'">
             <startOffsets>
@@ -697,29 +651,107 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.StarportTests.cs</url>
-          <line>443</line>
+          <line>447</line>
           <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.StarportTests.cs" containingFunctionPresentation="Method 'CannotLoadOrUnloadResourcesIfNoStarport'">
             <startOffsets>
-              <option value="15413" />
+              <option value="15585" />
             </startOffsets>
             <endOffsets>
-              <option value="15455" />
+              <option value="15641" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="879" />
+          <option name="timeStamp" value="918" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.StarportTests.cs</url>
-          <line>326</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.StarportTests.cs" containingFunctionPresentation="Method 'CreateTransportAndLoadScenario'">
+          <line>402</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.StarportTests.cs" containingFunctionPresentation="Method 'CanLoadAndUnloadSomeResourcesFromCargoAtTheSameTime'">
             <startOffsets>
-              <option value="11516" />
+              <option value="14112" />
             </startOffsets>
             <endOffsets>
-              <option value="11551" />
+              <option value="14185" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="882" />
+          <option name="timeStamp" value="936" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.StarportTests.cs</url>
+          <line>395</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.StarportTests.cs" containingFunctionPresentation="Method 'CanLoadAndUnloadSomeResourcesFromCargoAtTheSameTime'">
+            <startOffsets>
+              <option value="13835" />
+            </startOffsets>
+            <endOffsets>
+              <option value="13882" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="937" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.StarportTests.cs</url>
+          <line>387</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.StarportTests.cs" containingFunctionPresentation="Method 'CanLoadAndUnloadSomeResourcesFromCargoAtTheSameTime'">
+            <startOffsets>
+              <option value="13551" />
+            </startOffsets>
+            <endOffsets>
+              <option value="13615" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="950" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.JumpTests.cs</url>
+          <line>37</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.JumpTests.cs" containingFunctionPresentation="Method 'ReceivingJumpingCargo_BaseScenario'">
+            <startOffsets>
+              <option value="1387" />
+            </startOffsets>
+            <endOffsets>
+              <option value="1696" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="970" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.JumpTests.cs</url>
+          <line>164</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.JumpTests.cs" containingFunctionPresentation="Method 'JumpingCargo_RedirectsToTheUri'">
+            <startOffsets>
+              <option value="5474" />
+            </startOffsets>
+            <endOffsets>
+              <option value="5549" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="1001" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.JumpTests.cs</url>
+          <line>189</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.JumpTests.cs" containingFunctionPresentation="Method 'JumpingCargo_SendsUnitDetails'">
+            <startOffsets>
+              <option value="6304" />
+            </startOffsets>
+            <endOffsets>
+              <option value="6351" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="1002" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/User/Implementations/BasicAuthentificationhandler.cs</url>
+          <line>32</line>
+          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Takam.Sisinni.api\Managers\User\Implementations\BasicAuthentificationhandler.cs" containingFunctionPresentation="Method 'HandleAuthenticateAsync'">
+            <startOffsets>
+              <option value="1175" />
+            </startOffsets>
+            <endOffsets>
+              <option value="1205" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="1018" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
@@ -736,6 +768,8 @@
         <watch expression="univers" />
         <watch expression="planet.ResourceQuantity" />
         <watch expression="unit.ResourcesQuantity" />
+        <watch expression="unitAfterMove" />
+        <watch expression="user" />
       </configuration>
     </watches-manager>
   </component>

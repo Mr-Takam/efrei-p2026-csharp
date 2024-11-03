@@ -9,8 +9,9 @@ public class CreateUnitRequest
     public string? DestinationSystem { get; set; }
     public string? DestinationPlanet { get; set; }   
     public Dictionary<string, int>? ResourcesQuantity { get; set; } 
+    public string? DestinationShard { get; set; }
     
-    public CreateUnitRequest(string id, string system, string planet, string destinationSystem, string destinationPlanet, Dictionary<string, int>? resourcesQuantity = null, string type = "scout")
+    public CreateUnitRequest(string id, string system, string planet, string destinationSystem, string destinationPlanet, string destinationShard, Dictionary<string, int>? resourcesQuantity = null, string type = "scout")
     {
         Id = id;
         System = system ?? throw new ArgumentNullException(nameof(system));
@@ -19,5 +20,6 @@ public class CreateUnitRequest
         DestinationSystem = destinationSystem;
         DestinationPlanet = destinationPlanet;
         ResourcesQuantity = resourcesQuantity;
+        DestinationShard = destinationShard;
     }
 }

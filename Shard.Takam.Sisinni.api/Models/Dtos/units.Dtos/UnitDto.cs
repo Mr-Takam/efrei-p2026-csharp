@@ -12,9 +12,10 @@ public class UnitDto
     public string? Planet { get; private set; }
     public string? DestinationSystem { get; set; }
     public string? DestinationPlanet { get; set; } 
+    public string? DestinationShard { get; set; }
     public DateTime? estimatedTimeOfArrival { get; private set; }
     public int Health { get; set; }
-    public Dictionary<string, int>? ResourcesQuantity { get; set; } = new Dictionary<string, int>();
+    public Dictionary<string, int>? ResourcesQuantity { get;} = new ();
     
     
     public UnitDto(string system, string planet = null, string type = "scout")
@@ -30,13 +31,14 @@ public class UnitDto
         : this(unitRequest.System, unitRequest.Planet, unitRequest.Type) 
     {
         Id = string.IsNullOrEmpty(unitRequest.Id) ? Guid.NewGuid().ToString() : unitRequest.Id;
-        if (isAdmin) {
+        if (isAdmin && unitRequest.DestinationSystem == null) {
             DestinationPlanet = Planet;
         }
         else {
             DestinationPlanet = unitRequest.DestinationPlanet;
         }
         DestinationSystem = unitRequest.DestinationSystem ?? System;
+        DestinationShard = unitRequest.DestinationShard;
         ResourcesQuantity = unitRequest.ResourcesQuantity;
     }
     
@@ -70,7 +72,7 @@ public class UnitDto
     public void LandOnPlanet()
     {
         Planet = DestinationPlanet;
-        DestinationPlanet = null;
+        DestinationPlanet = Planet;
     }
     public void ReachDestinationSystem()
     {

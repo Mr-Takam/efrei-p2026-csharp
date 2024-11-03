@@ -11,6 +11,8 @@ using Shard.Takam.Sisinni.Api.Managers.Unit.Implementations;
 using Shard.Takam.Sisinni.Api.Managers.Unit.Interfaces;
 using Shard.Takam.Sisinni.Api.Managers.User.Implementations;
 using Shard.Takam.Sisinni.Api.Managers.User.Interfaces;
+using Shard.Takam.Sisinni.Api.Models.Dtos;
+using Shard.Takam.Sisinni.Api.Services;
 using Shard.Takam.Sisinni.Api.Services.Battle;
 using Shard.Takam.Sisinni.Api.Services.Building.Implementations;
 using Shard.Takam.Sisinni.Api.Services.Building.Interfaces;
@@ -25,12 +27,20 @@ using SystemClock = Shard.Shared.Core.SystemClock;
 
 var builder = WebApplication.CreateBuilder(args);
 
+
 // Registering setup
 var configuration = new ConfigurationManager();
 builder.Services.Configure<MapGeneratorOptions>(configuration.GetSection("shard:MapGenerator")); //revoir...
+
+
+//WormholeConfig Setup
+builder.Services.AddSingleton<Wormhole>();
+builder.Services.Configure<Wormhole>(options => 
+    builder.Configuration.GetSection("Wormholes").Bind(options)); //still need some search
+
+//Add backgroundService
 builder.Services.AddHostedService<CombatHostedService>();
 builder.Services.AddSingleton<IBattleShipManager, BattleShipManager>();
-
 
 // Add Authentication for Basic Auth
 builder.Services.AddAuthentication("BasicAuthentication")
@@ -63,6 +73,7 @@ builder.Services.AddSingleton<IUnitManager, UnitManager>();
 builder.Services.AddSingleton<ITravelManager, TravelManager>();
 builder.Services.AddSingleton<IUserManager, UserManager>();
 builder.Services.AddSingleton<IUserResourceManager, UserResourceManager>();
+builder.Services.AddSingleton<ICargoManager, CargoManager>();
 
 
 // Registering validator

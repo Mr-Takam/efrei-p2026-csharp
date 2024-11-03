@@ -9,5 +9,6 @@ public interface IUserService
     UserDto? GetUserById(string userId);
     UnitDto? GetUnitOfUser(string userId, string unitId);
     IEnumerable<UnitDto> GetUnitsOfUser(string userId);
-    bool AddUnitToUser(string userId, string unitId, UnitDto updatedUnit);
+    Task<bool> AddUnitToUser(string userId, string unitId, UnitDto updatedUnit);
+    Task<UserDto?> SeekUnitOwner(CreateUnitRequest unitRequest);
 }
