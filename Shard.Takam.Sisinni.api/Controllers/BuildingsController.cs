@@ -1,8 +1,8 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Shard.Takam.Sisinni.Api.Models;
+﻿using Microsoft.AspNetCore.Mvc;
+using Shard.Takam.Sisinni.Api.Models.Request;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
-using Shard.Takam.Sisinni.Api.Services.Interfaces;
+using Shard.Takam.Sisinni.Api.Services.Building.Interfaces;
+using Shard.Takam.Sisinni.Api.Services.User.Interfaces;
 
 namespace Shard.Takam.Sisinni.Api.Controllers;
 
@@ -52,11 +52,30 @@ public class BuildingsController : ControllerBase
     {
         var building = await _buildingService.GetBuildingByIdAsync(userId, buildingId);
 
-        if (building == null)
-        {
+        if (building == null) {
             return NotFound(new { message = "Building not found." });
         }
 
         return building;
+    }
+    
+    [HttpPost("{starportId}/queue")]
+    public async Task<ActionResult<UnitDto>> AddUnitToQueue(string userId, string starportId, [FromBody] CreateUnitQueueRequest queueRequest)
+    {
+        var starport = await _buildingService.GetBuildingByIdAsync(userId, starportId);
+        
+        if (starport == null) return NotFound();
+        
+        if (starport.IsBuilt == false || starport.Type != "starport") return BadRequest(new { message = "Starport not found or invalid type." });
+      
+        try
+        {
+            var addedUnit = _buildingService.AddUnitToQueue(userId, starport, queueRequest.Type);
+            return addedUnit;  
+        }
+        catch (InvalidOperationException ex) 
+        {
+            return BadRequest(new { message = "Not enough iron to create the unit." });
+        }
     }
 }

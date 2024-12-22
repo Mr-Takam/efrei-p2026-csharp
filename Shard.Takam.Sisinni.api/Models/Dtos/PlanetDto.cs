@@ -73,7 +73,6 @@ public class PlanetDto
         {
             int availableResource = ResourceQuantity[selectedResource];
             quantityAvailable = Math.Min(availableResource, amount);
-            ResourceQuantity[selectedResource] = availableResource - quantityAvailable;
         }
 
         return quantityAvailable;

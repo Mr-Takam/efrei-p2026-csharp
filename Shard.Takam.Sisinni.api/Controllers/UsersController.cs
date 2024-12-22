@@ -1,8 +1,11 @@
-﻿using Microsoft.AspNetCore.Http;
-using Shard.Takam.Sisini.Api.Services.Interfaces;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Shard.Takam.Sisinni.Api.Services.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 using Microsoft.AspNetCore.Mvc;
+using Shard.Takam.Sisinni.Api.Models.Request;
 using Shard.Takam.Sisinni.Api.Services.Interfaces;
+using Shard.Takam.Sisinni.Api.Services.User.Interfaces;
 
 namespace Shard.Takam.Sisinni.Api.Controllers;
 
@@ -18,17 +21,17 @@ public class UsersController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> CreateUser(string id, [FromBody] UserDto userDto)
+    public async Task<IActionResult> CreateUser(string id, [FromBody] CreateUserRequest request)
     {
-        if (id != userDto.Id)
-        {
+        var isAdmin = User.IsInRole("Admin");
+        
+        if (id != request.Id) {
             return BadRequest("Inconsistent user ID.");
         }
 
-        var user = _userService.CreateUser(userDto);
+        var user = _userService.CreateUser(request, isAdmin);
 
-        if (user == null)
-        {
+        if (user == null) {
             return BadRequest("Invalid user ID or user already exists.");
         }
 

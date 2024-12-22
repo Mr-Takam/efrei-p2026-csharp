@@ -1,6 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Shard.Takam.Sisini.Api.Services.Interfaces;
+﻿using Microsoft.AspNetCore.Mvc;
+using Shard.Takam.Sisinni.Api.Managers.System.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 using Shard.Takam.Sisinni.Api.Models;
 
@@ -11,17 +10,17 @@ namespace Shard.Takam.Sisinni.Api.Controllers;
 
 public class SystemsController : ControllerBase
 {
-    private readonly ISystemService _systemService;
+    private readonly ISystemManager _systemManager;
 
-    public SystemsController(ISystemService systemService)
+    public SystemsController(ISystemManager systemService)
     {
-        _systemService = systemService;
+        _systemManager = systemService;
     }
 
     [HttpGet]
     public ActionResult<IEnumerable<SystemDto>> GetAllSystems() // peut-être retourner le distionnaire dans une version futur (pour avoir les données temps réelle de l'univers et non son état initial)
     {
-        IEnumerable<SystemDto> systems = _systemService.GetAllSystems();
+        IEnumerable<SystemDto> systems = _systemManager.GetAllSystems();
         
         if (systems == null)
         {
@@ -45,7 +44,7 @@ public class SystemsController : ControllerBase
     public ActionResult<SystemDto> GetSystemByName(string systemName)
     {
 
-        var system = _systemService.GetSystemByName(systemName);
+        var system = _systemManager.GetSystemByName(systemName);
         if (system == null)
         {
             return NotFound(new ErrorResponse
@@ -66,7 +65,7 @@ public class SystemsController : ControllerBase
     [HttpGet("{systemName}/planets")]
     public ActionResult<IEnumerable<PlanetDto>> GetPlanetsBySystemName(string systemName)
     {
-        var planets = _systemService.GetPlanetsBySystemName(systemName);
+        var planets = _systemManager.GetPlanetsBySystemName(systemName);
         if (planets == null)
         {
             return NotFound(new ErrorResponse
@@ -87,7 +86,7 @@ public class SystemsController : ControllerBase
     [HttpGet("{systemName}/planets/{planetName}")]
     public ActionResult<PlanetDto> GetPlanetByName(string systemName, string planetName)
     {
-        var planet = _systemService.GetPlanetByName(systemName, planetName);
+        var planet = _systemManager.GetPlanetByName(systemName, planetName);
         if (planet == null)
         {
             return NotFound(new ErrorResponse

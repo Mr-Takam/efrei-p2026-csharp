@@ -1,9 +1,9 @@
-﻿using Microsoft.AspNetCore.Http;
-using Shard.Takam.Sisini.Api.Services.Interfaces;
+﻿using Microsoft.AspNetCore.Authorization;
+using Shard.Takam.Sisinni.Api.Services.User.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
 using Microsoft.AspNetCore.Mvc;
-using Shard.Takam.Sisinni.Api.Services.Interfaces;
-using Shard.Takam.Sisinni.Api.Services.Implementations;
+using Shard.Takam.Sisinni.Api.Models.Request;
+using Shard.Takam.Sisinni.Api.Services.Unit.Interfaces;
 
 namespace Shard.Takam.Sisinni.Api.Controllers;
 
@@ -12,16 +12,18 @@ namespace Shard.Takam.Sisinni.Api.Controllers;
 public class UnitsController : ControllerBase
 {
     private readonly IUnitService _unitService;
+    private readonly IUserService _userService;
 
     public UnitsController(IUnitService unitService, IUserService userService)
     {
         _unitService = unitService;
+        _userService = userService;
     }
 
     [HttpGet("Units")]
     public async Task<ActionResult<List<UnitDto>>> GetUnits(string userId)
     {
-        var units = (_unitService.GetUnitsForUser(userId)).ToList();
+        var units = (_userService.GetUnitsOfUser(userId)).ToList();
         if (!units.Any())
         {
             return NotFound("No units found for the user.");
@@ -32,29 +34,33 @@ public class UnitsController : ControllerBase
     [HttpGet("Units/{unitId}")]
     public async Task<ActionResult<UnitDto>> GetUnit(string userId, string unitId)
     {
-        var unit = await _unitService.GetUnitForUserWithArrivalCheckAsync(userId, unitId);
-        if (unit == null)
-        {
-            return NotFound("Unit not found.");
-        }
+        var unit = await _unitService.GetUnitOfUserWithArrivalCheckAsync(userId, unitId);
+        if (unit == null)return NotFound("Unit not found.");
         return unit; 
     }
 
     [HttpPut("Units/{unitId}")]
-    public async Task<ActionResult<UnitDto>> UpdateUnitLocationAsync(string userId, string unitId, [FromBody] UnitDto newUnit)
+    public async Task<ActionResult<UnitDto>> UpdateUnitLocationAsync(string userId, string unitId, [FromBody] CreateUnitRequest unitRequest)
     {
-        if (newUnit == null || string.IsNullOrEmpty(newUnit.System))
-        {
+        var isAdmin = User.IsInRole("Admin");
+        
+        if (unitRequest == null || string.IsNullOrEmpty(unitRequest.System)) {
             return BadRequest(new { message = "System must be provided." });
         }
 
-        var updated = await _unitService.UpdateUnitLocationAsync(userId, unitId, newUnit);
-        if (!updated)
+        if (isAdmin)
         {
-            return BadRequest(new { message = "Invalid unit or location." });
+            var newUnit = _unitService.SetAsNewUnit(unitRequest);
+            _userService.AddUnitToUser(userId, unitId, newUnit);
+            return newUnit;
+        }
+        
+        var updated = await _unitService.UpdateUnitLocationAsync(userId, unitId, unitRequest);
+        if (!updated) {
+            return Unauthorized();
         }
 
-        var updatedUnit = _unitService.GetUnitForUser(userId, unitId);
+        var updatedUnit = _userService.GetUnitOfUser(userId, unitId);
         return updatedUnit; 
     }
 
@@ -73,7 +79,7 @@ public class UnitsController : ControllerBase
     [HttpGet("Units/{unitId}/status")]
     public async Task<ActionResult<object>> GetUnitMovementStatus(string userId, string unitId)
     {
-        var unit = _unitService.GetUnitForUser(userId, unitId);
+        var unit = _userService.GetUnitOfUser(userId, unitId);
         if (unit == null)
         {
             return NotFound("Unit not found.");
