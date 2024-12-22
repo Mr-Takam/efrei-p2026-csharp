@@ -13,11 +13,13 @@ public class UnitsController : ControllerBase
 {
     private readonly IUnitService _unitService;
     private readonly IUserService _userService;
+    private readonly Wormhole _wormhole;
 
-    public UnitsController(IUnitService unitService, IUserService userService)
+    public UnitsController(IUnitService unitService, IUserService userService, Wormhole wormhole)
     {
         _unitService = unitService;
         _userService = userService;
+        _wormhole = wormhole;
     }
 
     [HttpGet("Units")]
@@ -43,21 +45,29 @@ public class UnitsController : ControllerBase
     public async Task<ActionResult<UnitDto>> UpdateUnitLocationAsync(string userId, string unitId, [FromBody] CreateUnitRequest unitRequest)
     {
         var isAdmin = User.IsInRole("Admin");
-        
+        var Shard = User.IsInRole("Shard");//test
         if (unitRequest == null || string.IsNullOrEmpty(unitRequest.System)) {
             return BadRequest(new { message = "System must be provided." });
         }
 
-        if (isAdmin)
+        if (isAdmin || unitRequest.Type == "cargo")
         {
             var newUnit = _unitService.SetAsNewUnit(unitRequest);
-            _userService.AddUnitToUser(userId, unitId, newUnit);
+            if (newUnit.DestinationShard == "fake-remote") {
+                Response.StatusCode = 308;
+                Response.Headers["Location"] = _wormhole.GenerateUnitUrl(userId, unitId);
+                return new EmptyResult(); 
+            }
+            if (!await _userService.AddUnitToUser(userId, unitId, newUnit)) return BadRequest();
             return newUnit;
         }
         
         var updated = await _unitService.UpdateUnitLocationAsync(userId, unitId, unitRequest);
-        if (!updated) {
-            return Unauthorized();
+        if (!updated)
+        {
+            var owner = _userService.SeekUnitOwner(unitRequest);
+            if (owner.Result == null && unitRequest.ResourcesQuantity.Count() == 0) return Unauthorized();
+            return BadRequest();
         }
 
         var updatedUnit = _userService.GetUnitOfUser(userId, unitId);

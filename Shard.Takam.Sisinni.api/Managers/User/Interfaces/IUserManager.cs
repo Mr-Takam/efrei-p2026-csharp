@@ -12,7 +12,7 @@ public interface IUserManager
     UserDto? GetUserById(string userId);
     UnitDto? GetUnitOfUser(string userId, string unitId);
     IEnumerable<UnitDto> GetUnitsOfUser(string userId);
-    bool AddUserUnit(string userId, string unitId, UnitDto updatedUnit);
+    Task<bool> AddUserUnit(string userId, string unitId, UnitDto updatedUnit);
     UserDto HandleUser(UserDto user, bool isAdmin);
     void UpdateUser(UserDto updatedUser);
     UserDto HandleRequest(CreateUserRequest request);

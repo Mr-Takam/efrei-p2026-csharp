@@ -16,3 +16,12 @@ public interface IClock
     void Sleep(int millisecondsTimeout);
     void Sleep(TimeSpan timeout);
 }
+
+public record Period(DateTime Start, DateTime End)
+{
+    public bool IntersectsWith(Period other)
+    {
+        return End > other.Start
+            && Start < other.End;
+    }
+}

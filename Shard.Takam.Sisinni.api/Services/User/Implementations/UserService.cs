@@ -45,8 +45,12 @@ public class UserService : IUserService
         return _userManager.GetUnitOfUser(userId, unitId); 
     }
     
-    public void AddUnitToUser(string userId, string unitId, UnitDto updatedUnit)
+    public async Task<bool> AddUnitToUser(string userId, string unitId, UnitDto updatedUnit)
     {
-        _userManager.AddUserUnit(userId, unitId, updatedUnit);
+        return await _userManager.AddUserUnit(userId, unitId, updatedUnit);
+    }
+
+    public Task<UserDto?> SeekUnitOwner(CreateUnitRequest unitRequest) {
+        return _userManager.GetUserByUnitIdAsync(unitRequest.Id);
     }
 }

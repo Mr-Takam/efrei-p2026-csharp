@@ -1,4 +1,4 @@
-﻿namespace Shard.Takam.Sisinni.Api.Models.Dtos;
+﻿﻿namespace Shard.Takam.Sisinni.Api.Models.Dtos;
 
 public class UserDto
 {
@@ -127,4 +127,6 @@ public class UserDto
         ResourcesQuantity[resourceType] -= amount;
     }
 }
+
+
 

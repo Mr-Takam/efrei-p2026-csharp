@@ -15,10 +15,11 @@ public class ResourceManager : IResourceManager
     public Dictionary<string, int> ResourceInventoryHandler(UserDto user)
     {
         Dictionary<string, int> resourcesInventory = new();
-        foreach (var building in user.AvailableBuilding())
-        {
-            ExtractResources(building, ref resourcesInventory);
-        }
+        user.AvailableBuilding()?
+            .Where(building => building.Type != "starport")
+            .ToList()
+            .ForEach(building => ExtractResources(building, ref resourcesInventory));
+
         return resourcesInventory;
     }
     

@@ -1,4 +1,4 @@
-﻿using Shard.Shared.Core;
+﻿﻿using Shard.Shared.Core;
 using Shard.Takam.Sisinni.Api.Managers.Battle.Interfaces;
 using Shard.Takam.Sisinni.Api.Managers.User.Interfaces;
 using Shard.Takam.Sisinni.Api.Models.Dtos;
@@ -30,6 +30,7 @@ public class BattleShipManager : IBattleShipManager
         await Task.CompletedTask; 
     }
 }
+
 
 
 

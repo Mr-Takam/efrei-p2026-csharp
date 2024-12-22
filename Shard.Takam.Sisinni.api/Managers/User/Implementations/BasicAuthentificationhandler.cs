@@ -46,6 +46,16 @@ public class BasicAuthenticationHandler : AuthenticationHandler<AuthenticationSc
                 return Task.FromResult(AuthenticateResult.Success(ticket));
             }
             
+            // Check if the user is a shard
+            if (username.StartsWith("shard") && !string.IsNullOrEmpty(password))
+            {
+                var claims = new[] { new Claim(ClaimTypes.Role, "Shard") };
+                var identity = new ClaimsIdentity(claims, Scheme.Name);
+                var principal = new ClaimsPrincipal(identity);
+                var ticket = new AuthenticationTicket(principal, Scheme.Name);
+                return Task.FromResult(AuthenticateResult.Success(ticket));
+            }
+            
             return Task.FromResult(AuthenticateResult.Fail("Invalid Username or Password"));
         }
         catch

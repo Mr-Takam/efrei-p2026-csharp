@@ -28,7 +28,19 @@
   <component name="DpaMonitoringSettings">
     <option name="autoShow" value="false" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JSON File" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="v5" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
@@ -141,14 +153,16 @@
     "aaac257a-9c65-46c4-b5dc-d3159342ba1f.executor": "Debug",
     "b292debf-2442-4fbd-a2b0-c14c37a21984.executor": "Debug",
     "c15ef479-264d-46b0-bdd3-683ce8bf61fd.executor": "Debug",
+    "ca95d8b3-c888-4f10-9aa2-b6f212e71cc5.executor": "Debug",
     "cf929715-c89c-4998-812d-70011fde8ce3.executor": "Debug",
     "dca77815-1e2a-42d2-b0f9-7f3baa53247c.executor": "Debug",
     "dcda26d1-8693-485c-b233-7a4d4070c7d4.executor": "Debug",
+    "e2f1e33c-7dec-40ca-a7b1-c3176f90e966.executor": "Debug",
     "ef801d2b-bb70-4532-92ab-aa8748772419.executor": "Debug",
     "f51e7d1a-1d6d-4e87-9b81-d1c408cba9f8.executor": "Debug",
     "f67a30d9-3772-4e28-9f4a-810083d22379.executor": "Debug",
     "fe21b9bd-bc13-486c-9dd1-00b8f8759c36.executor": "Debug",
-    "git-widget-placeholder": "v5",
+    "git-widget-placeholder": "v6",
     "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -339,42 +353,16 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.BuilderTests.cs</url>
-          <line>351</line>
+          <line>350</line>
           <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.BuilderTests.cs" containingFunctionPresentation="Method 'CanBuildStarportOnPlanet'">
             <startOffsets>
-              <option value="11359" />
+              <option value="11255" />
             </startOffsets>
             <endOffsets>
-              <option value="11393" />
+              <option value="11289" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="546" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.StarportTests.cs</url>
-          <line>202</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.StarportTests.cs" containingFunctionPresentation="Method 'QueuingScoutIfNotEnoughResourcesReturns400'">
-            <startOffsets>
-              <option value="6972" />
-            </startOffsets>
-            <endOffsets>
-              <option value="7033" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="580" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.GenericUnitTests.cs</url>
-          <line>56</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.GenericUnitTests.cs" containingFunctionPresentation="Method 'PutNonExistingUnitAsUnauthenticated'">
-            <startOffsets>
-              <option value="2070" />
-            </startOffsets>
-            <endOffsets>
-              <option value="2382" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="591" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.UserTests.cs</url>
@@ -390,32 +378,6 @@
           <option name="timeStamp" value="600" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.MineTests.cs</url>
-          <line>114</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.MineTests.cs" containingFunctionPresentation="Method 'BuildingMineThenMoveBuilderCancelBuilding'">
-            <startOffsets>
-              <option value="4324" />
-            </startOffsets>
-            <endOffsets>
-              <option value="4383" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="634" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Takam.Sisinni.api/Controllers/BuildingsController.cs</url>
-          <line>52</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Takam.Sisinni.api\Controllers\BuildingsController.cs" containingFunctionPresentation="Method 'GetBuilding'">
-            <startOffsets>
-              <option value="1820" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1899" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="635" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Takam.Sisinni.api/Managers/Building/Implementations/BuildingManager.cs</url>
           <line>58</line>
           <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Takam.Sisinni.api\Managers\Building\Implementations\BuildingManager.cs" containingFunctionPresentation="Method 'HandleBuildingCompletion'">
@@ -427,19 +389,6 @@
             </endOffsets>
           </properties>
           <option name="timeStamp" value="638" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.MineTests.cs</url>
-          <line>111</line>
-          <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.MineTests.cs" containingFunctionPresentation="Method 'BuildingMineThenMoveBuilderCancelBuilding'">
-            <startOffsets>
-              <option value="4173" />
-            </startOffsets>
-            <endOffsets>
-              <option value="4252" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="641" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.MineTests.cs</url>
@@ -612,13 +561,13 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Shard.Shared.Web.IntegrationTests/BaseIntegrationTests.GenericUnitTests.cs</url>
-          <line>244</line>
+          <line>238</line>
           <properties documentPath="D:\Visual Studio Projects\Efrei\p2026\efrei-p2026-csharp\Shard.Shared.Web.IntegrationTests\BaseIntegrationTests.GenericUnitTests.cs" containingFunctionPresentation="Method 'GetUnit_IfLessOrEqualThan2secAway_WaitsUntilArrived'">
             <startOffsets>
-              <option value="9123" />
+              <option value="8791" />
             </startOffsets>
             <endOffsets>
-              <option value="9160" />
+              <option value="8828" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="779" />
@@ -676,6 +625,9 @@
         <watch expression="unit" />
         <watch expression="univers" />
         <watch expression="planet.ResourceQuantity" />
+        <watch expression="unit.ResourcesQuantity" />
+        <watch expression="unitAfterMove" />
+        <watch expression="user" />
       </configuration>
     </watches-manager>
   </component>

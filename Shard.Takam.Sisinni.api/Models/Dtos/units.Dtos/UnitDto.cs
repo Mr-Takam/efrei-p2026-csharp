@@ -1,4 +1,4 @@
-﻿using Microsoft.VisualBasic.CompilerServices;
+﻿﻿using Microsoft.VisualBasic.CompilerServices;
 using Shard.Shared.Core;
 using Shard.Takam.Sisinni.Api.Models.Request;
 
@@ -6,14 +6,16 @@ namespace Shard.Takam.Sisinni.Api.Models.Dtos;
 
 public class UnitDto
 {
-    public string Id { get; private set; } = Guid.NewGuid().ToString();
-    public string Type { get; private set; } = "scout";
+    public string Id { get; private set; } 
+    public string Type { get; private set; } 
     public string System { get; set; }
     public string? Planet { get; private set; }
     public string? DestinationSystem { get; set; }
     public string? DestinationPlanet { get; set; } 
+    public string? DestinationShard { get; set; }
     public DateTime? estimatedTimeOfArrival { get; private set; }
     public int Health { get; set; }
+    public Dictionary<string, int>? ResourcesQuantity { get;} = new ();
     
     
     public UnitDto(string system, string planet = null, string type = "scout")
@@ -22,19 +24,22 @@ public class UnitDto
         System = system ?? throw new ArgumentNullException(nameof(system));
         Planet = planet;
         Type = string.IsNullOrEmpty(type) ? "scout" : type;
+        
     }
     
     public UnitDto(CreateUnitRequest unitRequest, bool isAdmin = false)
         : this(unitRequest.System, unitRequest.Planet, unitRequest.Type) 
     {
         Id = string.IsNullOrEmpty(unitRequest.Id) ? Guid.NewGuid().ToString() : unitRequest.Id;
-        if (isAdmin) {
+        if (isAdmin && unitRequest.DestinationSystem == null) {
             DestinationPlanet = Planet;
         }
         else {
             DestinationPlanet = unitRequest.DestinationPlanet;
-        }//crée une méthode
+        }
         DestinationSystem = unitRequest.DestinationSystem ?? System;
+        DestinationShard = unitRequest.DestinationShard;
+        ResourcesQuantity = unitRequest.ResourcesQuantity;
     }
     
     public static UnitDto CreateUnit(CreateUnitRequest unitRequest, bool isAdmin = false)
@@ -67,7 +72,7 @@ public class UnitDto
     public void LandOnPlanet()
     {
         Planet = DestinationPlanet;
-        DestinationPlanet = null;
+        DestinationPlanet = Planet;
     }
     public void ReachDestinationSystem()
     {
@@ -86,4 +91,5 @@ public class UnitDto
         Planet = newPlanet;
     }
 }
+
 

@@ -60,6 +60,7 @@ public class BuildingManager : IBuildingManager
 
         if (remainingTime <= TimeSpan.FromSeconds(2))
         {
+            //ajouter cancelation token
             await _clock.Delay(remainingTime.Value);
             return true;
         }

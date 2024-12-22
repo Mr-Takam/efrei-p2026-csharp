@@ -52,7 +52,7 @@ public class UnitManager : IUnitManager
 
         unit.SetDestination(newUnit.DestinationSystem, newUnit.DestinationPlanet, _travelManager.CalculateEstimatedArrival(unit, newUnit));
         await _travelManager.SimulateUnitMovement(unit);
-        return userManager.AddUserUnit(userId, unitId, unit);
+        return await userManager.AddUserUnit(userId, unitId, unit);
     }
     
     //idealement se débarasser de la nécessité de cette méthode || l'appeller CheckBuilderMovement || méthode propre au modèle || propriété etc...
