@@ -19,11 +19,10 @@ public class SystemsController : ControllerBase
     }
 
     [HttpGet]
-    public ActionResult<IEnumerable<SystemDto>> GetAllSystems()
+    public ActionResult<IEnumerable<SystemDto>> GetAllSystems() // peut-être retourner le distionnaire dans une version futur (pour avoir les données temps réelle de l'univers et non son état initial)
     {
-
         IEnumerable<SystemDto> systems = _systemService.GetAllSystems();
-
+        
         if (systems == null)
         {
             return NotFound(new ErrorResponse
@@ -38,10 +37,9 @@ public class SystemsController : ControllerBase
                 AdditionalProp3 = "If the problem persists, contact support."
             });
         }
-
-
         return systems.ToList();
     }
+    
 
     [HttpGet("{systemName}")]
     public ActionResult<SystemDto> GetSystemByName(string systemName)
@@ -56,7 +54,7 @@ public class SystemsController : ControllerBase
                 Title = "Planet Not Found",
                 Status = 404,
                 Detail = $"The system '{systemName}' could not be found.",
-                Instance = HttpContext.Request.Path, // Instance de la requête en cours
+                Instance = HttpContext.Request.Path, 
                 AdditionalProp1 = "Consider verifying the system and planet names.",
                 AdditionalProp2 = "Ensure the system exists and has the specified planet.",
                 AdditionalProp3 = "If the problem persists, contact support."
@@ -98,7 +96,7 @@ public class SystemsController : ControllerBase
                 Title = "Planet Not Found",
                 Status = 404,
                 Detail = $"The planet '{planetName}' in the system '{systemName}' could not be found.",
-                Instance = HttpContext.Request.Path, // Instance de la requête en cours
+                Instance = HttpContext.Request.Path, 
                 AdditionalProp1 = "Consider verifying the system and planet names.",
                 AdditionalProp2 = "Ensure the system exists and has the specified planet.",
                 AdditionalProp3 = "If the problem persists, contact support."
