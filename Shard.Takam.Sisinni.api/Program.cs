@@ -14,9 +14,11 @@ var sectorspecification = new MapGenerator(new MapGeneratorOptions()
 builder.Services.AddSingleton(sectorspecification);
 
 builder.Services.AddSingleton<ISystemService, SystemService>();
+
 builder.Services.AddSingleton<IUserService, UserService>();
 builder.Services.AddSingleton<MapGenerator>();   
 builder.Services.AddSingleton<IUnitService, UnitService>();
+
 builder.Services.AddControllers();
 
 

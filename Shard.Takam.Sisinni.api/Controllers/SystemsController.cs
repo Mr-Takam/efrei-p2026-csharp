@@ -6,6 +6,7 @@ using Shard.Takam.Sisinni.Api.Models;
 
 namespace Shard.Takam.Sisinni.Api.Controllers;
 
+
 [Route("[Controller]")]
 [ApiController]
 
@@ -39,14 +40,12 @@ public class SystemsController : ControllerBase
             });
         }
 
-
         return systems.ToList();
     }
 
     [HttpGet("{systemName}")]
     public ActionResult<SystemDto> GetSystemByName(string systemName)
     {
-
         var system = _systemService.GetSystemByName(systemName);
         if (system == null)
         {
