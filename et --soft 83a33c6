@@ -1,0 +1,81 @@
+[33mb6aaa0b[m[33m ([m[1;36mHEAD[m[33m)[m HEAD@{0}: pull --rebase origin dev/Cyril (pick): Grading V3
+[33mc36f8f1[m[33m ([m[1;31morigin/dev/Cyril[m[33m)[m HEAD@{1}: pull --rebase origin dev/Cyril (start): checkout c36f8f1bc42eb064879b7d8b61ec87344ed0d56b
+[33m83a33c6[m[33m ([m[1;32mdev/Cyril[m[33m)[m HEAD@{2}: commit: Grading V4
+[33m60999c6[m HEAD@{3}: commit: passage de 78/79 system de cache ajouté avec succès mais problème de concurrence lors du déplacement des mes unité a retravaillé 1 échec et 2 qui échoue au 1er lancement avant de marché tout le temps
+[33mb428f87[m HEAD@{4}: commit: passage de 74/79 test in ne reste plus que a gérer la persistance des manipulation effectué sur le system
+[33mac58f60[m HEAD@{5}: commit: passage de 70/79 test in ne reste plus que la logique d'extraction a implémenter
+[33m6a2414c[m HEAD@{6}: commit (merge): passage de 68/79 test in ne reste plus que la logique d'extraction a implémenter
+[33m79f9c47[m HEAD@{7}: reset: moving to 79f9c47
+[33mcc4b13d[m[33m ([m[1;31mupstream/v4[m[33m)[m HEAD@{8}: reset: moving to cc4b13d
+[33mcc4b13d[m[33m ([m[1;31mupstream/v4[m[33m)[m HEAD@{9}: reset: moving to upstream/v4
+[33m79f9c47[m HEAD@{10}: reset: moving to HEAD
+[33m79f9c47[m HEAD@{11}: commit: Grading V3
+[33m5d199b8[m HEAD@{12}: commit: Grading V3
+[33m9779995[m HEAD@{13}: pull --rebase origin dev/Cyril (finish): returning to refs/heads/dev/Cyril
+[33m9779995[m HEAD@{14}: pull --rebase origin dev/Cyril (pick): Grading V3
+[33m0cd5283[m HEAD@{15}: pull --rebase origin dev/Cyril (pick): fix auto
+[33m8b247dd[m HEAD@{16}: pull --rebase origin dev/Cyril (pick): v3
+[33m7b71554[m HEAD@{17}: pull --rebase origin dev/Cyril (start): checkout 7b715541af8bec1e3761f6034aaaeaf34716f1a2
+[33m81d42ec[m HEAD@{18}: commit: Grading V3
+[33m533c1ef[m HEAD@{19}: checkout: moving from v2 to dev/Cyril
+[33mc7e436b[m[33m ([m[1;31morigin/v2[m[33m, [m[1;32mv2[m[33m)[m HEAD@{20}: checkout: moving from dev/Cyril to v2
+[33m533c1ef[m HEAD@{21}: pull upstream v3: Merge made by the 'ort' strategy.
+[33mddda058[m[33m ([m[1;32mv3[m[33m)[m HEAD@{22}: checkout: moving from v3 to dev/Cyril
+[33mddda058[m[33m ([m[1;32mv3[m[33m)[m HEAD@{23}: checkout: moving from dev/Cyril to v3
+[33mddda058[m[33m ([m[1;32mv3[m[33m)[m HEAD@{24}: checkout: moving from v2 to dev/Cyril
+[33mc7e436b[m[33m ([m[1;31morigin/v2[m[33m, [m[1;32mv2[m[33m)[m HEAD@{25}: pull origin dev/Cyril: Fast-forward
+[33md718ef1[m[33m ([m[1;31mupstream/v2[m[33m)[m HEAD@{26}: checkout: moving from dev/Cyril to v2
+[33mddda058[m[33m ([m[1;32mv3[m[33m)[m HEAD@{27}: pull --rebase origin dev/Cyril (finish): returning to refs/heads/dev/Cyril
+[33mddda058[m[33m ([m[1;32mv3[m[33m)[m HEAD@{28}: pull --rebase origin dev/Cyril (pick): Grading V2
+[33mf0fa4cf[m HEAD@{29}: pull --rebase origin dev/Cyril (pick): Shard Project Update according to Mr Paumier recomendation
+[33m1be3a3c[m HEAD@{30}: pull --rebase origin dev/Cyril (start): checkout 1be3a3ccda3f0fba383dd965871e3955f250bc9c
+[33m5c990b6[m HEAD@{31}: commit: Grading V2
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{32}: checkout: moving from v1 to dev/Cyril
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{33}: checkout: moving from dev/Cyril to v1
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{34}: checkout: moving from v1 to dev/Cyril
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{35}: checkout: moving from v1 to v1
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{36}: checkout: moving from dev/Cyril to v1
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{37}: checkout: moving from v1 to dev/Cyril
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{38}: checkout: moving from dev/Cyril to v1
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{39}: checkout: moving from v1 to dev/Cyril
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{40}: checkout: moving from dev/Cyril to v1
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{41}: checkout: moving from v1 to dev/Cyril
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{42}: checkout: moving from dev/Cyril to v1
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{43}: checkout: moving from v1 to dev/Cyril
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{44}: checkout: moving from dev/Cyril to v1
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{45}: checkout: moving from v1 to dev/Cyril
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{46}: rebase (finish): returning to refs/heads/v1
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{47}: rebase (start): checkout dev/Cyril
+[33m0e210a7[m[33m ([m[1;31mupstream/v1[m[33m, [m[1;31mupstream/prod[m[33m, [m[1;31mupstream/main[m[33m)[m HEAD@{48}: checkout: moving from dev/Cyril to v1
+[33mebf410f[m[33m ([m[1;31morigin/v1[m[33m, [m[1;32mv1[m[33m)[m HEAD@{49}: commit: Shard Project Update according to Mr Paumier recomendation
+[33m2dcc4cc[m HEAD@{50}: pull: Merge made by the 'ort' strategy.
+[33m0f15f00[m HEAD@{51}: checkout: moving from v2 to dev/Cyril
+[33md718ef1[m[33m ([m[1;31mupstream/v2[m[33m)[m HEAD@{52}: checkout: moving from v2 to v2
+[33md718ef1[m[33m ([m[1;31mupstream/v2[m[33m)[m HEAD@{53}: checkout: moving from dev/Cyril to v2
+[33m0f15f00[m HEAD@{54}: pull upstream v2: Merge made by the 'ort' strategy.
+[33ma75e4bb[m HEAD@{55}: checkout: moving from v2 to dev/Cyril
+[33md718ef1[m[33m ([m[1;31mupstream/v2[m[33m)[m HEAD@{56}: checkout: moving from main to v2
+[33m0d8f4fa[m[33m ([m[1;32mmain[m[33m)[m HEAD@{57}: checkout: moving from prod to main
+[33m864745d[m[33m ([m[1;32mprod[m[33m)[m HEAD@{58}: reset: moving to origin/prod
+[33m864745d[m[33m ([m[1;32mprod[m[33m)[m HEAD@{59}: reset: moving to HEAD
+[33m864745d[m[33m ([m[1;32mprod[m[33m)[m HEAD@{60}: checkout: moving from dev/Cyril to prod
+[33ma75e4bb[m HEAD@{61}: checkout: moving from v1 to dev/Cyril
+[33m0e210a7[m[33m ([m[1;31mupstream/v1[m[33m, [m[1;31mupstream/prod[m[33m, [m[1;31mupstream/main[m[33m)[m HEAD@{62}: checkout: moving from 0e2ca4aafea79e733dda4c942393a390ba970384 to v1
+[33m0e2ca4a[m HEAD@{63}: merge 961caaa5f5461fb0dd9ce96c6a338736aac0ec32: Merge made by the 'ort' strategy.
+[33m0e210a7[m[33m ([m[1;31mupstream/v1[m[33m, [m[1;31mupstream/prod[m[33m, [m[1;31mupstream/main[m[33m)[m HEAD@{64}: checkout: moving from 961caaa5f5461fb0dd9ce96c6a338736aac0ec32 to origin/v1
+[33m961caaa[m HEAD@{65}: merge dev/Cyril: Merge made by the 'ort' strategy.
+[33m0e210a7[m[33m ([m[1;31mupstream/v1[m[33m, [m[1;31mupstream/prod[m[33m, [m[1;31mupstream/main[m[33m)[m HEAD@{66}: checkout: moving from dev/Cyril to origin/v1
+[33ma75e4bb[m HEAD@{67}: reset: moving to HEAD
+[33ma75e4bb[m HEAD@{68}: checkout: moving from main to dev/Cyril
+[33m0d8f4fa[m[33m ([m[1;32mmain[m[33m)[m HEAD@{69}: reset: moving to origin/main
+[33ma75e4bb[m HEAD@{70}: checkout: moving from dev/Cyril to main
+[33ma75e4bb[m HEAD@{71}: checkout: moving from main to dev/Cyril
+[33ma75e4bb[m HEAD@{72}: pull origin prod: Merge made by the 'ort' strategy.
+[33m0d8f4fa[m[33m ([m[1;32mmain[m[33m)[m HEAD@{73}: checkout: moving from prod to main
+[33m864745d[m[33m ([m[1;32mprod[m[33m)[m HEAD@{74}: checkout: moving from main to prod
+[33m0d8f4fa[m[33m ([m[1;32mmain[m[33m)[m HEAD@{75}: commit: Merged master into prod
+[33mea1e37f[m HEAD@{76}: reset: moving to ea1e37f
+[33mea1e37f[m HEAD@{77}: reset: moving to ea1e37f
+[33mea1e37f[m HEAD@{78}: reset: moving to HEAD
+[33mea1e37f[m HEAD@{79}: reset: moving to HEAD
+[33mea1e37f[m HEAD@{80}: 
