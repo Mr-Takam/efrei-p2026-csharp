@@ -12,7 +12,7 @@ var sectorspecification = new MapGenerator(new MapGeneratorOptions()
     Seed = "Enzo"
 }).Generate();
 builder.Services.AddSingleton(sectorspecification);
-
+builder.Services.AddSingleton<IBuildingService, BuildingService>();
 builder.Services.AddSingleton<ISystemService, SystemService>();
 builder.Services.AddSingleton<IUserService, UserService>();
 builder.Services.AddSingleton<MapGenerator>();   

@@ -9,4 +9,5 @@ public interface ISystemService
     SystemDto GetSystemByName(string systemName);
     IEnumerable<PlanetDto> GetPlanetsBySystemName(string systemName);
     PlanetDto GetPlanetByName(string systemName, string planetName);
+    IEnumerable<SystemDto> GetUnivers();
 }

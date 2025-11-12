@@ -1,9 +1,19 @@
-﻿namespace Shard.Takam.Sisinni.Api.Models.Dtos
+﻿namespace Shard.Takam.Sisinni.Api.Models.Dtos;
+
+public class UnitLocationDto
 {
-    public class UnitLocationDto
+    public string System { get; set; }
+    public string? Planet { get; set; }
+    public IReadOnlyDictionary<string, int>? ResourcesQuantity { get; set; }
+
+    public UnitLocationDto(string system, string? planet = null, Dictionary<string, int>? resourcesQuantity = null)
     {
-        public string System { get; set; }
-        public string? Planet { get; set; }
-        public Dictionary<string, int>? ResourcesQuantity { get; set; }
+        System = system ?? throw new ArgumentNullException(nameof(system));
+        Planet = planet;
+        ResourcesQuantity = resourcesQuantity == null ? null : new Dictionary<string, int>(resourcesQuantity);
     }
+    
+    public UnitLocationDto(){}
 }
+
+
