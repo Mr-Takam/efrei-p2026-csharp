@@ -1,23 +1,55 @@
-using Microsoft.OpenApi.Models;
 using Shard.Shared.Core;
-using Shard.Takam.Sisini.Api.Services.Interfaces;
-using Shard.Takam.Sisinni.Api.Services.Implementations;
+using Shard.Takam.Sisinni.Api.Managers.Building.Implementations;
+using Shard.Takam.Sisinni.Api.Managers.Building.Interfaces;
+using Shard.Takam.Sisinni.Api.Managers.System.Implementations;
+using Shard.Takam.Sisinni.Api.Managers.System.Interfaces;
+using Shard.Takam.Sisinni.Api.Managers.Unit.Implementations;
+using Shard.Takam.Sisinni.Api.Managers.Unit.Interfaces;
+using Shard.Takam.Sisinni.Api.Managers.User.Implementations;
+using Shard.Takam.Sisinni.Api.Managers.User.Interfaces;
+using Shard.Takam.Sisinni.Api.Services.Building.Implementations;
+using Shard.Takam.Sisinni.Api.Services.Building.Interfaces;
 using Shard.Takam.Sisinni.Api.Services.Interfaces;
+using Shard.Takam.Sisinni.Api.Services.Implementations;
+using Shard.Takam.Sisinni.Api.Services.Unit.Implementations;
+using Shard.Takam.Sisinni.Api.Services.Unit.Interfaces;
+using Shard.Takam.Sisinni.Api.Services.User.Implementations;
+using Shard.Takam.Sisinni.Api.Services.User.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Registering setup
+var configuration = new ConfigurationManager();
+builder.Services.Configure<MapGeneratorOptions>(configuration.GetSection("shard:MapGenerator")); //revoir...
+builder.Services.AddMemoryCache();
 
-var sectorspecification = new MapGenerator(new MapGeneratorOptions()
-{
-    Seed = "Enzo"
-}).Generate();
-builder.Services.AddSingleton(sectorspecification);
+// Registering Shared Entity
+builder.Services.AddSingleton<MapGenerator>();
+builder.Services.AddSingleton<SectorSpecification>(provider => provider.GetRequiredService<MapGenerator>().Generate());
+builder.Services.AddSingleton<IClock, SystemClock>();
 
+// Registering services
 builder.Services.AddSingleton<ISystemService, SystemService>();
 builder.Services.AddSingleton<IUserService, UserService>();
-builder.Services.AddSingleton<MapGenerator>();   
 builder.Services.AddSingleton<IUnitService, UnitService>();
+builder.Services.AddSingleton<IBuildingService, BuildingService>();
+
+// Registering managers
+builder.Services.AddSingleton<ISystemManager, SystemManager>();
+builder.Services.AddSingleton<IResourceManager, ResourceManager>();
+builder.Services.AddSingleton<ICacheManager, CacheManager>();
+builder.Services.AddSingleton<IBuildingManager, BuildingManager>();
+builder.Services.AddSingleton<IUnitManager, UnitManager>();
+builder.Services.AddSingleton<ITravelManager, TravelManager>();
+builder.Services.AddSingleton<IUserManager, UserManager>();
+
+// Registering validator
+builder.Services.AddSingleton<IUserValidator, UserValidator>();
+builder.Services.AddSingleton<IUnitValidator, UnitValidator>();
+builder.Services.AddSingleton<IBuildingValidator, BuildingValidator>();
+
 builder.Services.AddControllers();
+
 
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
